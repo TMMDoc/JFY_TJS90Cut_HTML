@@ -1,0 +1,244 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="../res/fonts/fonts.css">
+  <link rel="stylesheet" href="../res/bento.css">
+  <link rel="stylesheet" href="../res/site.css">
+  <link rel="stylesheet" href="../res/tree.css">
+  <link rel="stylesheet" href="../res/sibling.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="icon" type="image/x-icon" href="../img/flux-icon.png">
+  <title>Simuleringskörning</title>
+</head>
+<body id="site-body" onload="sLoaded()">
+    <script>
+        // Restore the TOC panel state before first paint (default: collapsed).
+        try { if (localStorage.getItem("bento-toc") == "open") document.body.classList.add("toc-open"); } catch (e) { }
+    </script>
+    <header id="site-header">
+        <div id="header-logo"><img src="../img/logo.png" width="100" height="37" /></div>
+        <div><p>TJS Cut-90 reference manual</p></div>
+    </header>
+    <div id="site-main">
+        <nav id="site-nav">
+            <div class="treesite">
+ <ul>
+  <li><button class="tree blank"></button><a href="../Index.html">Välkommen till TJS Cut-90</a></li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../Intro/Index.html">Inledning</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../Intro/Home.html">Användarsnittställe</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/Workflow.html">Arbetsflöde</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/Jog.html">Maskinens drift</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/ControlPanel.html">Kontrollpanelen</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree open"></button>
+   <a href="Index.html">Produktionsflöde</a>
+   <ul>
+    <li><button class="tree blank"></button><a href="Preparation.html">Preparation</a></li>
+    <li><button class="tree blank"></button><a href="Create.html">Skapa</a></li>
+    <li><button class="tree blank"></button><a href="FileManager.html">Filhantering</a></li>
+    <li><button class="tree blank"></button><a href="Programs.html">Välj program</a></li>
+    <li><button class="tree blank"></button><a href="Edit.html">Redigera NC-program</a></li>
+    <li><button class="tree blank"></button><a href="LaserFunct.html">Redigera laserteknologi</a></li>
+    <li><button class="tree blank"></button><a href="Layout.html">Redigera layout</a></li>
+    <li><button class="tree blank"></button><a class="active" href="Simulation.html">Simuleringskörning</a></li>
+    <li><button class="tree blank"></button><a href="Offset.html">Arbetsavräkningar</a></li>
+    <li><button class="tree blank"></button><a href="Run.html">Kör</a></li>
+    <li><button class="tree blank"></button><a href="Reentry.html">Återaktivering</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../LTT/Index.html">Laserteknologitabell för skärning (LTT)</a>
+   <ul class="hide">
+    <li>
+     <button class="tree closed"></button>
+     <a href="../LTT/LaserData/Index.html">Laserdata-artikel</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../LTT/LaserData/Piercing.html">Piercing</a></li>
+      <li><button class="tree blank"></button><a href="../LTT/LaserData/Cutting.html">Skärning</a></li>
+      <li><button class="tree blank"></button><a href="../LTT/LaserData/Special.html">Särskilda processer</a></li>
+     </ul>
+    </li>
+    <li><button class="tree blank"></button><a href="../LTT/Selection.html">Redigera laserdata</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/Export.html">Laserteknologitabell för skärning</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/Rampcycles.html">Rampcykel</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/DCA.html">Acceleration control (DCA)</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../Controls/Index.html">Reglage</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../Controls/LubricationCycle.html">Smörjcykel</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/Protective.html">Skyddsglasövervakning</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/ScrapCut.html">Skrotklipp</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/SheetOrigin.html">Gå till arket ”Origin”</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/HeightSensorCal.html">Kalibrering av höjdsensor</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/NozzleCentre.html">Munstyckscentrum</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/TargetShot.html">Målskott</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/GasPurge.html">Gasspolning</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/HCManualSet.html">HC-manuell börvärdesinställning</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/ParkPosition.html">Gå till parkeringsposition</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/NozzleClean.html">Rengöring av dysa och kalibrering av höjdsensorn</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/EdgeDetection.html">Kantidentifiering</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/FocusComb.html">Fokuskam</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/FocalDistance.html">Brännvidd</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/PilotDiodePos.html">Placering av pilotdioden</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../ProductionPlan/Index.html">Produktionsplan</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Create.html">Skapa en produktionsplan</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Lock.html">Ändring</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Run.html">Kör en produktionsplan</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Loading.html">Inläsning av ark</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Material.html">Materiallager</a></li>
+   </ul>
+  </li>
+  <li><button class="tree blank"></button><a href="../DropnCut/Index.html">SmartRemnant</a></li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../Troubleshooting/Index.html">Felsökning</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../Troubleshooting/Collisions.html">Ofta förekommande kollisioner</a></li>
+    <li><button class="tree blank"></button><a href="../Troubleshooting/WorkOffset.html">Arbetsförskjutning</a></li>
+    <li><button class="tree blank"></button><a href="../Troubleshooting/Extreme.html">Extremt små konturer</a></li>
+   </ul>
+  </li>
+  <li><button class="tree blank"></button><a href="../Impressum.html">Företagsinformation</a></li>
+ </ul>
+</div>
+
+        </nav>
+        <div id="site-nav-right">
+            <nav id="site-crumb">
+ <div>
+  <button>
+   <img src="../res/home.png">
+  </button>
+ </div>
+ <div>
+  <a href="Index.html">Produktionsflöde</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="Simulation.html">Simuleringskörning</a>
+ </div>
+</nav>
+
+            <div id="site-crumb-below">
+                <div id="site-toc-left">
+                    <article id="article">
+                        <h1>Simuleringskörning</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>För detaljerad information om hur processsekvensen definierades kan du köra en simulering.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_hmi_simulering">HMI-simulering</h2>
+<div class="sectionbody">
+<div class="imageblock">
+<div class="content">
+<img src="img/image40.jpeg" alt="Simulation page" width="500">
+</div>
+</div>
+<div class="paragraph">
+<p>På den här sidan kör vi simuleringen för programmet. Programnamn och dess mått visas högst upp. Vi kan starta, pausa och återställa simuleringen. Skjutreglaget visar simuleringens förlopp. Det går att dra åt vänster för att spola tillbaka eller åt höger för att spola framåt i simuleringen.</p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="img/image41.png" alt="zoom" width="25"></span> Den här knappen används för att förstora programmet.</p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="img/image42.png" alt="original position" width="25"></span> Den här knappen används för att återställa programmet till dess utgångspunkt.</p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="img/image43.png" alt="zoom out" width="25"></span> Den här knappen används för att förminska programmet.</p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="img/image44.png" alt="move left" width="25"></span> Den här knappen används för att flytta programmet åt vänster.</p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="img/image45.png" alt="move right" width="25"></span> Den här knappen används för att flytta programmet åt höger.</p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="img/image46.png" alt="move top" width="25"></span> Den här knappen används för att flytta programmet till förgrunden.</p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="img/image47.png" alt="move bottom" width="25"></span> Den här knappen används för att flytta sidan till underkanten.</p>
+</div>
+<div class="paragraph">
+<p>Om du väljer ”<strong>Done</strong>” stängs simuleringsfönstret.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_del_simulering">Del-simulering</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Med laserdioden i lasertestdriften kan du också se var på plåten delen kommer att skäras. Välj bara optionen medan delen körs i lasertestdriften.</p>
+</div>
+</div>
+</div>
+
+                    </article>
+                </div>
+                <div id="site-toc-holder">
+                    <aside id="site-toc">
+ <h3>Contents</h3>
+ <ul>
+  <li level="1">
+   <a href="#_hmi_simulering">HMI-simulering</a>
+  </li>
+  <li level="1">
+   <a href="#_del_simulering">Del-simulering</a>
+  </li>
+ </ul>
+</aside>
+
+                    <button id="toc-toggle" type="button" onclick="sTocToggle()" title="Show contents" aria-controls="site-toc" aria-expanded="false"><i class="fa fa-angle-double-left"></i></button>
+                </div>
+            </div>
+            <nav class="pagination">
+ <span class="prev"><a href="Layout.html">Redigera layout</a></span>
+ <span class="next"><a href="Offset.html">Arbetsavräkningar</a></span>
+</nav>
+
+        </div>
+        <div id="searchbox">
+          <input id="searchinput" type="search" placeholder="Search... (Key: F)" autocomplete="false" size="30" />
+          <ul id="results"></ul>
+        </div>
+    </div>
+    <footer id="site-footer">
+        <div class="left">
+            <p>&nbsp;&nbsp;Copyright &copy; 2026 JFY International. All rights reserved.</p>
+        </div>
+        <div class="middle"></div>
+        <div class="right">
+            <p>Compiled by Bento</p>
+            <img src="../res/bento.png" />
+        </div>
+    </footer>
+    <script>
+        // The baseLevel is used to assign the search result pages.
+        var baseLevel = "../res".replace("res", "");
+    </script>
+    <script src="https://unpkg.com/lunr/lunr.js"></script>
+    <script src="../res/index.js"></script>
+    <script src="../res/files.js"></script>
+    <script src="../res/site.js"></script>
+
+    
+</body>
+</html>

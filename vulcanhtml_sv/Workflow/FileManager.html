@@ -1,0 +1,277 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="../res/fonts/fonts.css">
+  <link rel="stylesheet" href="../res/bento.css">
+  <link rel="stylesheet" href="../res/site.css">
+  <link rel="stylesheet" href="../res/tree.css">
+  <link rel="stylesheet" href="../res/sibling.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="icon" type="image/x-icon" href="../img/flux-icon.png">
+  <title>Filhantering</title>
+</head>
+<body id="site-body" onload="sLoaded()">
+    <script>
+        // Restore the TOC panel state before first paint (default: collapsed).
+        try { if (localStorage.getItem("bento-toc") == "open") document.body.classList.add("toc-open"); } catch (e) { }
+    </script>
+    <header id="site-header">
+        <div id="header-logo"><img src="../img/logo.png" width="100" height="37" /></div>
+        <div><p>TJS Cut-90 reference manual</p></div>
+    </header>
+    <div id="site-main">
+        <nav id="site-nav">
+            <div class="treesite">
+ <ul>
+  <li><button class="tree blank"></button><a href="../Index.html">Välkommen till TJS Cut-90</a></li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../Intro/Index.html">Inledning</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../Intro/Home.html">Användarsnittställe</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/Workflow.html">Arbetsflöde</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/Jog.html">Maskinens drift</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/ControlPanel.html">Kontrollpanelen</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree open"></button>
+   <a href="Index.html">Produktionsflöde</a>
+   <ul>
+    <li><button class="tree blank"></button><a href="Preparation.html">Preparation</a></li>
+    <li><button class="tree blank"></button><a href="Create.html">Skapa</a></li>
+    <li><button class="tree blank"></button><a class="active" href="FileManager.html">Filhantering</a></li>
+    <li><button class="tree blank"></button><a href="Programs.html">Välj program</a></li>
+    <li><button class="tree blank"></button><a href="Edit.html">Redigera NC-program</a></li>
+    <li><button class="tree blank"></button><a href="LaserFunct.html">Redigera laserteknologi</a></li>
+    <li><button class="tree blank"></button><a href="Layout.html">Redigera layout</a></li>
+    <li><button class="tree blank"></button><a href="Simulation.html">Simuleringskörning</a></li>
+    <li><button class="tree blank"></button><a href="Offset.html">Arbetsavräkningar</a></li>
+    <li><button class="tree blank"></button><a href="Run.html">Kör</a></li>
+    <li><button class="tree blank"></button><a href="Reentry.html">Återaktivering</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../LTT/Index.html">Laserteknologitabell för skärning (LTT)</a>
+   <ul class="hide">
+    <li>
+     <button class="tree closed"></button>
+     <a href="../LTT/LaserData/Index.html">Laserdata-artikel</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../LTT/LaserData/Piercing.html">Piercing</a></li>
+      <li><button class="tree blank"></button><a href="../LTT/LaserData/Cutting.html">Skärning</a></li>
+      <li><button class="tree blank"></button><a href="../LTT/LaserData/Special.html">Särskilda processer</a></li>
+     </ul>
+    </li>
+    <li><button class="tree blank"></button><a href="../LTT/Selection.html">Redigera laserdata</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/Export.html">Laserteknologitabell för skärning</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/Rampcycles.html">Rampcykel</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/DCA.html">Acceleration control (DCA)</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../Controls/Index.html">Reglage</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../Controls/LubricationCycle.html">Smörjcykel</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/Protective.html">Skyddsglasövervakning</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/ScrapCut.html">Skrotklipp</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/SheetOrigin.html">Gå till arket ”Origin”</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/HeightSensorCal.html">Kalibrering av höjdsensor</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/NozzleCentre.html">Munstyckscentrum</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/TargetShot.html">Målskott</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/GasPurge.html">Gasspolning</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/HCManualSet.html">HC-manuell börvärdesinställning</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/ParkPosition.html">Gå till parkeringsposition</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/NozzleClean.html">Rengöring av dysa och kalibrering av höjdsensorn</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/EdgeDetection.html">Kantidentifiering</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/FocusComb.html">Fokuskam</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/FocalDistance.html">Brännvidd</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/PilotDiodePos.html">Placering av pilotdioden</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../ProductionPlan/Index.html">Produktionsplan</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Create.html">Skapa en produktionsplan</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Lock.html">Ändring</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Run.html">Kör en produktionsplan</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Loading.html">Inläsning av ark</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Material.html">Materiallager</a></li>
+   </ul>
+  </li>
+  <li><button class="tree blank"></button><a href="../DropnCut/Index.html">SmartRemnant</a></li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../Troubleshooting/Index.html">Felsökning</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../Troubleshooting/Collisions.html">Ofta förekommande kollisioner</a></li>
+    <li><button class="tree blank"></button><a href="../Troubleshooting/WorkOffset.html">Arbetsförskjutning</a></li>
+    <li><button class="tree blank"></button><a href="../Troubleshooting/Extreme.html">Extremt små konturer</a></li>
+   </ul>
+  </li>
+  <li><button class="tree blank"></button><a href="../Impressum.html">Företagsinformation</a></li>
+ </ul>
+</div>
+
+        </nav>
+        <div id="site-nav-right">
+            <nav id="site-crumb">
+ <div>
+  <button>
+   <img src="../res/home.png">
+  </button>
+ </div>
+ <div>
+  <a href="Index.html">Produktionsflöde</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="FileManager.html">Filhantering</a>
+ </div>
+</nav>
+
+            <div id="site-crumb-below">
+                <div id="site-toc-left">
+                    <article id="article">
+                        <h1>Filhantering</h1>
+<div class="sect1">
+<h2 id="_importera">Importera</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>För att importera filer kan du använda importknappsatsen längst upp till höger på skärmen. På så sätt kan du <strong>import</strong>era med ett minimalt antal klick.</p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="img/import.png" alt="import"></span></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_file_manager">file manager</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Alla övriga filåtgärder utförs med hjälp av optionen ”<strong>file manager</strong>” (som är tillgänglig på skärmsidan).</p>
+</div>
+<div class="paragraph">
+<p>Följande funktioner finns tillgängliga vid filhantering:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>rename</strong>: Med det här kommandot kan du ändra benämningen på det markerade programmet.
+Du kan skriva in den nya benämningen i dialogrutan som dyker upp.</p>
+</li>
+<li>
+<p><strong>delete</strong>: Använd den här funktionen för att ta bort det väljade programmet.</p>
+</li>
+<li>
+<p><strong>clone</strong> Med det här kommandot kan du skapa en exakt kopia av de program du har väljat. Välj ett eller flera program och tryck sedan på den här knappsatsen för att skapa en kopia av de valda programmen. När fler än ett program klonas visas dialogrutan <strong>”Klonfiler”</strong>, där du får ange om du vill klona det valda antalet filer. När du trycker på OK klonas filerna. Vanligtvis får den klonade filen ett nummer efter komponentnamnet, åtskilt med en tilde (t.ex. om du klonar en komponent som heter P5 blir benämningen på den klonade komponenten P5~1).</p>
+</li>
+<li>
+<p><strong>export</strong>: När du klickar på det här kommandot öppnas dialogrutan ”<strong>Export File</strong>”, där du väljer var de markerade filerna ska exporteras.</p>
+</li>
+<li>
+<p><strong>import</strong>: Du kan importera program med hjälp av den här funktionen. Den här knappen öppnar dialogrutan ”Importera filer”, där du kan välja ett eller flera program eller Direct-programfiler som ska importeras. När filerna har välts trycker du på OK-knappen i dialogrutan för att importera filerna. Om benämningen på den eller de filer du försöker importera redan finns visas en varning, som på bilden nedan, där du tillfrågas om du vill ersätta den eller de befintliga filerna. //Denna option finns utanför filhanterarens meny.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="img/image48.jpg" alt="Overwrite window" width="300"></span></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Organisera:</strong> Du väljer detta alternativ genom att klicka på programrubriken högst upp. När du trycker på den här knappen visas en dialog som den på bilden nedan.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="img/image49.jpeg" alt="Programs sorting window" width="450"></span></p>
+</div>
+<div class="paragraph">
+<p>Redigeringssidan visar alla program från mappen ”Program”. Du kan skapa mappar och strukturera dina data inom denna mapp. Du kan skapa nya mappar med kommandot ”<strong>new folder</strong>”. Detta skapar en ny mapp inom mappen ”Program”. Till vänster ser du avsnittet ”<strong>Select Folder</strong>” som visar katalogstrukturen. Du kan välja en mapp i trädet, varpå innehållet i den valda mappen visas på redigeringssidan.</p>
+</div>
+<div class="paragraph">
+<p>Du kan också sortera filerna i mappen med hjälp av optionerna under avsnittet ”<strong>Sort By</strong>”.</p>
+</div>
+<div class="paragraph">
+<p>För att sortera efter benämning i stigande ordning väljer du ”<strong>Name [A..Z]</strong>” och för att sortera efter benämning i fallande ordning väljer du ”<strong>Name [Z..A]</strong>”.</p>
+</div>
+<div class="paragraph">
+<p>”<strong>Newest first</strong>” visar alla program som skapats nyligen, medan ”<strong>Oldest first</strong>” visar programmen sorterade i stigande ordning efter skapandedatum.</p>
+</div>
+<div class="paragraph">
+<p>Med funktionen ”<strong>Show Thumbnails</strong>” kan du aktivera eller inaktivera visningen av miniatyrbilder för programmen på redigeringssidan. Använd knappen ”<strong>delete</strong>” för att ta bort en underkatalog.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+Endast en tom underkatalog kan raderas.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>Tryck på ”<strong>done</strong>” för att spara ändringarna och avsluta.</p>
+</div>
+</div>
+</div>
+
+                    </article>
+                </div>
+                <div id="site-toc-holder">
+                    <aside id="site-toc">
+ <h3>Contents</h3>
+ <ul>
+  <li level="1">
+   <a href="#_importera">Importera</a>
+  </li>
+  <li level="1">
+   <a href="#_file_manager">file manager</a>
+  </li>
+ </ul>
+</aside>
+
+                    <button id="toc-toggle" type="button" onclick="sTocToggle()" title="Show contents" aria-controls="site-toc" aria-expanded="false"><i class="fa fa-angle-double-left"></i></button>
+                </div>
+            </div>
+            <nav class="pagination">
+ <span class="prev"><a href="Create.html">Skapa</a></span>
+ <span class="next"><a href="Programs.html">Välj program</a></span>
+</nav>
+
+        </div>
+        <div id="searchbox">
+          <input id="searchinput" type="search" placeholder="Search... (Key: F)" autocomplete="false" size="30" />
+          <ul id="results"></ul>
+        </div>
+    </div>
+    <footer id="site-footer">
+        <div class="left">
+            <p>&nbsp;&nbsp;Copyright &copy; 2026 JFY International. All rights reserved.</p>
+        </div>
+        <div class="middle"></div>
+        <div class="right">
+            <p>Compiled by Bento</p>
+            <img src="../res/bento.png" />
+        </div>
+    </footer>
+    <script>
+        // The baseLevel is used to assign the search result pages.
+        var baseLevel = "../res".replace("res", "");
+    </script>
+    <script src="https://unpkg.com/lunr/lunr.js"></script>
+    <script src="../res/index.js"></script>
+    <script src="../res/files.js"></script>
+    <script src="../res/site.js"></script>
+
+    
+</body>
+</html>

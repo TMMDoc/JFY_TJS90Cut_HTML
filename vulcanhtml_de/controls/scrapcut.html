@@ -2,9 +2,7 @@
 <html>
 <head>
   <meta charset="utf-8">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../res/fonts/fonts.css">
   <link rel="stylesheet" href="../res/bento.css">
   <link rel="stylesheet" href="../res/site.css">
   <link rel="stylesheet" href="../res/tree.css">
@@ -14,6 +12,10 @@
   <title>Schrottschnitt</title>
 </head>
 <body id="site-body" onload="sLoaded()">
+    <script>
+        // Restore the TOC panel state before first paint (default: collapsed).
+        try { if (localStorage.getItem("bento-toc") == "open") document.body.classList.add("toc-open"); } catch (e) { }
+    </script>
     <header id="site-header">
         <div id="header-logo"><img src="../img/logo.png" width="100" height="37" /></div>
         <div><p>TJS Cut-90 reference manual</p></div>
@@ -22,111 +24,96 @@
         <nav id="site-nav">
             <div class="treesite">
  <ul>
-  <li><button class="tree blank"></button><a href="../index.html">Willkommen bei TJS Cut-90</a></li>
+  <li><button class="tree blank"></button><a href="../Index.html">Willkommen bei TJS Cut-90</a></li>
   <li>
    <button class="tree closed"></button>
-   <a href="../intro/index.html">Einführung</a>
+   <a href="../Intro/Index.html">Einleitung</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../intro/home.html">Bedienoberfläche</a></li>
-    <li><button class="tree blank"></button><a href="../intro/workflow.html">Workflow</a></li>
-    <li><button class="tree blank"></button><a href="../intro/jog.html">Maschinenbedienung</a></li>
-    <li><button class="tree blank"></button><a href="../intro/controlpanel.html">Bedienpult</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/Home.html">Bedienoberfläche</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/Workflow.html">Arbeitsablauf</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/Jog.html">Maschinenbetrieb</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/ControlPanel.html">Bedienfeld</a></li>
    </ul>
   </li>
   <li>
    <button class="tree closed"></button>
-   <a href="../workflow/index.html">Produktions-Workflow</a>
+   <a href="../Workflow/Index.html">Produktionsablauf</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../workflow/preparation.html">Vorbereitung</a></li>
-    <li><button class="tree blank"></button><a href="../workflow/create.html">Anlegen</a></li>
-    <li><button class="tree blank"></button><a href="../workflow/filemanager.html">Dateiverwaltung</a></li>
-    <li><button class="tree blank"></button><a href="../workflow/programs.html">Programm wählen</a></li>
-    <li><button class="tree blank"></button><a href="../workflow/edit.html">NC-Programm bearbeiten</a></li>
-    <li><button class="tree blank"></button><a href="../workflow/laserfunct.html">Lasertechnologie bearbeiten</a></li>
-    <li><button class="tree blank"></button><a href="../workflow/layout.html">Layout bearbeiten</a></li>
-    <li><button class="tree blank"></button><a href="../workflow/simulation.html">Simulationslauf</a></li>
-    <li><button class="tree blank"></button><a href="../workflow/offset.html">Arbeitsversatzmaße</a></li>
-    <li><button class="tree blank"></button><a href="../workflow/run.html">Ausführen</a></li>
-    <li><button class="tree blank"></button><a href="../workflow/reentry.html">Wiedereinstieg</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Preparation.html">Preparation</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Create.html">Erstellen</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/FileManager.html">Dateiverwaltung</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Programs.html">Programm wählen</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Edit.html">NC-Programm bearbeiten</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/LaserFunct.html">Laser-Technologie bearbeiten</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Layout.html">Layout bearbeiten</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Simulation.html">Simulationslauf</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Offset.html">Arbeitsausgleich</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Run.html">Laufen</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Reentry.html">Wiedereinstieg</a></li>
    </ul>
   </li>
   <li>
    <button class="tree closed"></button>
-   <a href="../ltt/index.html">Lasertechnologietabellen (LTT)</a>
+   <a href="../LTT/Index.html">Lasertechnologietabelle (LTT)</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../ltt/general.html">Terminologie</a></li>
     <li>
      <button class="tree closed"></button>
-     <a href="../ltt/laserdata/index.html">Laserdatenelemente</a>
+     <a href="../LTT/LaserData/Index.html">Laserdaten-Artikel</a>
      <ul class="hide">
-      <li><button class="tree blank"></button><a href="../ltt/laserdata/piercing.html">Einstechen</a></li>
-      <li><button class="tree blank"></button><a href="../ltt/laserdata/multistage.html">Mehrstufiges Einstechen</a></li>
-      <li><button class="tree blank"></button><a href="../ltt/laserdata/cutting.html">Schneiden</a></li>
-      <li><button class="tree blank"></button><a href="../ltt/laserdata/special.html">Spezielle Prozesse</a></li>
+      <li><button class="tree blank"></button><a href="../LTT/LaserData/Piercing.html">Piercing</a></li>
+      <li><button class="tree blank"></button><a href="../LTT/LaserData/Cutting.html">Schneiden</a></li>
+      <li><button class="tree blank"></button><a href="../LTT/LaserData/Special.html">Sonderverfahren</a></li>
      </ul>
     </li>
-    <li><button class="tree blank"></button><a href="../ltt/selection.html">Ändern von Laserdaten</a></li>
-    <li><button class="tree blank"></button><a href="../ltt/export.html">LTT-Verwaltung</a></li>
-    <li><button class="tree blank"></button><a href="../ltt/rampcycles.html">Rampenzyklen</a></li>
-    <li><button class="tree blank"></button><a href="../ltt/flyline.html">FlyLine</a></li>
-    <li><button class="tree blank"></button><a href="../ltt/dca.html">Beschleunigungssteuerung (DCA)</a></li>
-   </ul>
-  </li>
-  <li>
-   <button class="tree closed"></button>
-   <a href="../technology/index.html">Technologiefunktionen</a>
-   <ul class="hide">
-    <li><button class="tree blank"></button><a href="../technology/vaporize.html">Tafel abdampfen</a></li>
-    <li><button class="tree blank"></button><a href="../technology/nano.html">Nanojoints</a></li>
-    <li><button class="tree blank"></button><a href="../technology/pierceline.html">PierceLine-Sensor</a></li>
-    <li><button class="tree blank"></button><a href="../technology/frog.html">Springen</a></li>
-    <li><button class="tree blank"></button><a href="../technology/cuttingtools.html">Schneidwerkzeuge</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/Selection.html">Laserdaten bearbeiten</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/Export.html">Lasertechnologietabelle zum Schneiden</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/Rampcycles.html">Rampenzyklus</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/DCA.html">Beschleunigungskontrolle (DCA)</a></li>
    </ul>
   </li>
   <li>
    <button class="tree open"></button>
-   <a href="index.html">Steuerelemente</a>
+   <a href="Index.html">Bedienelemente</a>
    <ul>
-    <li><button class="tree blank"></button><a href="lubricationcycle.html">Schmierzyklus</a></li>
-    <li><button class="tree blank"></button><a href="protective.html">Schutzglasüberwachung</a></li>
-    <li><button class="tree blank"></button><a class="active" href="scrapcut.html">Schrottschnitt</a></li>
-    <li><button class="tree blank"></button><a href="sheetorigin.html">Tafelursprungspunkt anfahren</a></li>
-    <li><button class="tree blank"></button><a href="heightsensorcal.html">Höhensensor-Kalibrierung</a></li>
-    <li><button class="tree blank"></button><a href="nozzlecentre.html">Düsenzentrierung</a></li>
-    <li><button class="tree blank"></button><a href="targetshot.html">Zielschuss</a></li>
-    <li><button class="tree blank"></button><a href="gaspurge.html">Gasspülung</a></li>
-    <li><button class="tree blank"></button><a href="hcmanualset.html">Manueller Sollwert für Höhenregelung</a></li>
-    <li><button class="tree blank"></button><a href="parkposition.html">In Parkposition fahren</a></li>
-    <li><button class="tree blank"></button><a href="nozzleclean.html">Düsenreinigung und Höhensensor-Kalibrierung</a></li>
-    <li><button class="tree blank"></button><a href="edgedetection.html">Kantenerkennung</a></li>
-    <li><button class="tree blank"></button><a href="focuscomb.html">Fokuskamm</a></li>
-    <li><button class="tree blank"></button><a href="focaldistance.html">Fokuslage</a></li>
-    <li><button class="tree blank"></button><a href="pilotdiodepos.html">Positionierung der Pilotdiode</a></li>
+    <li><button class="tree blank"></button><a href="LubricationCycle.html">Schmierzyklus</a></li>
+    <li><button class="tree blank"></button><a href="Protective.html">Schutzglasüberwachung</a></li>
+    <li><button class="tree blank"></button><a class="active" href="ScrapCut.html">Schrottschnitt</a></li>
+    <li><button class="tree blank"></button><a href="SheetOrigin.html">Zum Ursprungspunkt des Blattes wechseln</a></li>
+    <li><button class="tree blank"></button><a href="HeightSensorCal.html">Kalibrierung des Höhensensors</a></li>
+    <li><button class="tree blank"></button><a href="NozzleCentre.html">Düsenmitte</a></li>
+    <li><button class="tree blank"></button><a href="TargetShot.html">Zielschuss</a></li>
+    <li><button class="tree blank"></button><a href="GasPurge.html">Gasspülen</a></li>
+    <li><button class="tree blank"></button><a href="HCManualSet.html">HC-Manual-Sollwert</a></li>
+    <li><button class="tree blank"></button><a href="ParkPosition.html">In die Parkposition fahren</a></li>
+    <li><button class="tree blank"></button><a href="NozzleClean.html">Reinigung der Düse und Kalibrierung des Höhensensors</a></li>
+    <li><button class="tree blank"></button><a href="EdgeDetection.html">Kantenerkennung</a></li>
+    <li><button class="tree blank"></button><a href="FocusComb.html">Fokuskamm</a></li>
+    <li><button class="tree blank"></button><a href="FocalDistance.html">Fokuslage</a></li>
+    <li><button class="tree blank"></button><a href="PilotDiodePos.html">Positionierung der Pilotdiode</a></li>
    </ul>
   </li>
   <li>
    <button class="tree closed"></button>
-   <a href="../productionplan/index.html">Produktionsplan</a>
+   <a href="../ProductionPlan/Index.html">Produktionsplan</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../productionplan/create.html">Produktionsplan erstellen</a></li>
-    <li><button class="tree blank"></button><a href="../productionplan/lock.html">Änderung</a></li>
-    <li><button class="tree blank"></button><a href="../productionplan/run.html">Produktionsplan ausführen</a></li>
-    <li><button class="tree blank"></button><a href="../productionplan/sequence.html">Ablaufsequenz</a></li>
-    <li><button class="tree blank"></button><a href="../productionplan/loading.html">Tafelbeladung</a></li>
-    <li><button class="tree blank"></button><a href="../productionplan/material.html">Materialbestand</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Create.html">Einen Produktionsplan erstellen</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Lock.html">Änderung</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Run.html">Einen Produktionsplan ausführen</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Loading.html">Einlegen von Blättern</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Material.html">Materialbestand</a></li>
    </ul>
   </li>
-  <li><button class="tree blank"></button><a href="../dropncut/index.html">SmartRemnant</a></li>
+  <li><button class="tree blank"></button><a href="../DropnCut/Index.html">SmartRemnant</a></li>
   <li>
    <button class="tree closed"></button>
-   <a href="../troubleshooting/index.html">Fehlerbehebung</a>
+   <a href="../Troubleshooting/Index.html">Fehlerbehebung</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../troubleshooting/collisions.html">Häufige Kollisionen</a></li>
-    <li><button class="tree blank"></button><a href="../troubleshooting/workoffset.html">Arbeitsversatz</a></li>
-    <li><button class="tree blank"></button><a href="../troubleshooting/extreme.html">Extrem kleine Konturen</a></li>
+    <li><button class="tree blank"></button><a href="../Troubleshooting/Collisions.html">Häufige Zusammenstöße</a></li>
+    <li><button class="tree blank"></button><a href="../Troubleshooting/WorkOffset.html">Arbeitsversatz</a></li>
+    <li><button class="tree blank"></button><a href="../Troubleshooting/Extreme.html">Extrem kleine Konturen</a></li>
    </ul>
   </li>
-  <li><button class="tree blank"></button><a href="../impressum.html">Impressum</a></li>
+  <li><button class="tree blank"></button><a href="../Impressum.html">Unternehmensinformationen</a></li>
  </ul>
 </div>
 
@@ -139,11 +126,11 @@
   </button>
  </div>
  <div>
-  <a href="index.html">Steuerelemente</a>
+  <a href="Index.html">Bedienelemente</a>
  </div>
  <div>/</div>
  <div>
-  <a href="scrapcut.html">Schrottschnitt</a>
+  <a href="ScrapCut.html">Schrottschnitt</a>
  </div>
 </nav>
 
@@ -152,60 +139,59 @@
                     <article id="article">
                         <h1>Schrottschnitt</h1>
 <div class="paragraph">
-<p>Die Schrottschnittfunktion wird verwendet, um den verbleibenden ungenutzten Bereich der Tafel manuell zu schneiden. Diese Funktion ist nützlich, um restliches Material von einem Dünnblech zu schneiden, um eine rechteckige Tafel einfacher handhaben zu können.</p>
+<p>Die Funktion <strong>Scrap Cut</strong> dient dazu, den verbleibenden, ungenutzten Bereich der Platte manuell abzuschneiden. Diese Funktion ist nützlich, um überschüssiges Material von einer dünnen Platte abzuschneiden und so die Handhabung einer rechteckigen Platte zu erleichtern.</p>
 </div>
 <div class="paragraph">
-<p>Wenn dieses Programm aktiviert ist, muss der Bediener die Schnittlänge entweder entlang der X-Achse oder entlang der Y-Achse eingeben. Die Maschine beginnt mit dem Schneiden von der aktuellen Position des Schneidkopfes aus und fährt bis zur angegebenen Länge entlang der gewählten
-Achse fort.</p>
+<p>Wenn dieses Programm aktiviert wird, muss der Benutzer die Schnittlänge entlang der X- oder der Y-Achse eingeben. Die Maschine beginnt den Schnitt an der aktuellen Position des Schneidkopfes und fährt entlang der gewählten Achse bis zur angegebenen Länge fort.</p>
 </div>
 <div class="paragraph">
-<p>Zusätzlich kann der Bediener in der entsprechenden Technologietabelle den gewünschten Versatzmodus für den Arbeitsgang auswählen.</p>
+<p>Zudem kann der Benutzer die bestimmungsgemäße Technologietabelle wählen und den gewünschten Offset-Modus für den Vorgang festlegen.</p>
 </div>
 <div class="paragraph">
-<p>Der Höheneinfrierabstand bestimmt, wann die Höhensteuerung mit dem Justieren aufhören soll. Es sollte ein Wert zwischen 1-10 mm eingestellt werden, der angibt, wie weit im Voraus die Höhensteuerung einfriert. Es ist ratsam, diesen Wert innerhalb des 10-mm-Bereichs zu wählen. Der Bediener kann diesen Wert den Schneidanforderungen entsprechend je nach ändern.</p>
+<p>Der <strong>Height freeze distance</strong> legt fest, wann die Höhenregelung die Justierung beenden soll. Es sollte ein Wert zwischen 1 und 10 mm eingestellt werden, der angibt, wie weit im Voraus die Höhenregelung eingefroren wird. Es wird empfohlen, diesen Wert innerhalb des Bereichs von 10 mm einzustellen. Der Bediener kann diesen Wert je nach Schnittanforderungen bei Bedarf anpassen.</p>
 </div>
 <div class="imageblock">
 <div class="content">
-<img src="img/scrapcut.png" alt="ScrapCut" width="600">
+<img src="img/ScrapCut.png" alt="ScrapCut" width="600">
 </div>
 </div>
 <div class="paragraph">
-<p><strong>Vorgehensweise:</strong></p>
+<p><strong>Serviceanleitung:</strong></p>
 </div>
 <div class="ulist">
 <ul>
 <li>
-<p>Verwenden Sie die Düsenmitte/Pilotdiode zum Erfassen des Arbeitsversatzes. (Wählen Sie die Ecke der Tafel mit einer Toleranz von 5 mm.)</p>
+<p>Verwenden Sie „<strong>Nozzle center</strong>/“/<strong>Pilot diode</strong>, um den Arbeitsversatz zu erfassen (wählen Sie eine Ecke des Blattes mit einer Toleranz von 5 mm aus).</p>
 </li>
 <li>
 <p>Führen Sie das Programm aus.</p>
 </li>
 <li>
-<p>Gemäß dem Höheneinfrierabstand von 10 mm friert es die Höhensteuerung aus dem Arbeitsversatz ein, d. h. das Einfrieren erfolgt in einem Abstand von 5 mm innerhalb und 5 mm außerhalb, was einen Abstand von insgesamt 10 mm ergibt. Sobald der Einfrierabstand von 10 mm abgeschlossen ist, wird der Strahl außerhalb von 5 mm fortgesetzt und gelangt in einen Laserfluss nach innen, bis die Schnittlänge konfiguriert ist.</p>
+<p>Entsprechend dem <strong>Height freeze distance</strong> von 10 mm wird die Höhensteuerung ab dem Werkstückversatz eingefroren. Das heißt, sie wird ab einem Abstand von 5 mm innen und 5 mm außen, also insgesamt 10 mm, eingefroren. Sobald der 10-mm-Sperrabstand erreicht ist, wird der Laserstrahl von außen 5 mm entfernt weitergeführt und bewegt sich in einem Laserstrahl-Durchfluss nach innen, bis die konfigurierte Schnittlänge erreicht ist.</p>
 </li>
 <li>
-<p>Es wurde die Option hinzugefügt, die automatische Kantenerkennung durchzuführen, um die genaue Kante der Tafel zu finden und dann den Schrottschnitt zu starten:</p>
+<p>Es wurde die Option hinzugefügt, die automatische Kantenerkennung durchzuführen, um die genaue Kante des Bogens zu suchen und anschließend mit dem Zuschneiden der Reststücke zu beginnen:</p>
 <div class="imageblock">
 <div class="content">
-<img src="img/scrapcut1.png" alt="ScrapCut1" width="400">
+<img src="img/ScrapCut1.png" alt="ScrapCut1" width="400">
 </div>
 </div>
 </li>
 <li>
-<p>Wenn <strong>Nein</strong> ausgewählt ist, wird das Programm mit der aktuellen Position fortgesetzt.</p>
+<p>Wenn <strong>Nein</strong> gewählt wird, fährt das Programm an der aktuellen Position weiter.</p>
 </li>
 <li>
-<p>Wenn <strong>Ja</strong> ausgewählt ist, wird die Kantenerkennung von der aktuellen Position aus durch eine Bewegung von 20 mm in die Gegenrichtung durchgeführt.</p>
+<p>Wenn <strong>Ja</strong> gewählt wird, erfolgt die Erkennung der Kanten ausgehend von der aktuellen Position, indem 20 mm in die entgegengesetzte Richtung gefahren wird.</p>
 <div class="ulist">
 <ul>
 <li>
-<p>Wenn die Kante innerhalb dieses Abstands gefunden werden kann, wird die aktuelle Position angepasst und der Schnitt gestartet.</p>
+<p>Wenn die Kante innerhalb dieser Entfernung gefunden werden kann, wird die aktuelle Position justiert und der Schnitt ingangsgesetzt.</p>
 </li>
 <li>
-<p>Wenn die Kante innerhalb dieses Abstands nicht gefunden werden kann, wird wird das Programm mit der folgenden Meldung abgebrochen:</p>
+<p>Wenn die Kante innerhalb dieser Entfernung nicht gesucht werden kann, wird das Programm mit folgender Meldung abgebrochen:</p>
 <div class="imageblock">
 <div class="content">
-<img src="img/scrapcuterror.png" alt="ScrapCutError" width="500">
+<img src="img/ScrapCutError.png" alt="ScrapCutError" width="500">
 </div>
 </div>
 </li>
@@ -213,7 +199,7 @@ Achse fort.</p>
 </div>
 </li>
 <li>
-<p>Für die Kunden, die eine Überformattafel (Tafelformattoleranz) verwenden, könnte es beim Schrottschnittprozess zu Grenzwertfehlern auf der Y-Achse kommen. Erwägen Sie, die den Einfrierabstand der Höhensteuerung zu reduzieren, um einen solchen Fall zu vermeiden.</p>
+<p>Bei Kunden, die Überformattafeln verwenden (Toleranz bei der Blechgröße), kann es beim Ausschneidevorgang zu Fehlern bei den Y-Grenzwerten kommen. Um dies zu vermeiden, sollten Sie erwägen, den HC-Sperrabstand zu verringern.</p>
 </li>
 </ul>
 </div>
@@ -222,11 +208,12 @@ Achse fort.</p>
                 </div>
                 <div id="site-toc-holder">
                     <aside id="site-toc"></aside>
+                    <button id="toc-toggle" type="button" onclick="sTocToggle()" title="Show contents" aria-controls="site-toc" aria-expanded="false"><i class="fa fa-angle-double-left"></i></button>
                 </div>
             </div>
             <nav class="pagination">
- <span class="prev"><a href="protective.html">Schutzglasüberwachung</a></span>
- <span class="next"><a href="sheetorigin.html">Tafelursprungspunkt anfahren</a></span>
+ <span class="prev"><a href="Protective.html">Schutzglasüberwachung</a></span>
+ <span class="next"><a href="SheetOrigin.html">Zum Ursprungspunkt des Blattes wechseln</a></span>
 </nav>
 
         </div>

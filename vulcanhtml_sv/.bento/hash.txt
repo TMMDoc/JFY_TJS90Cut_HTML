@@ -1,0 +1,101 @@
+Version=59
+APPNAME=TJS Cut-90
+BRAND=JFY
+CUTTINGUNIT=Cutting Unit
+DFC=SteadyFocus
+DROPNCUT=SmartRemnant
+FLAVOR=JFY
+JFY=
+LANGUAGE=EN
+Folders=9
+Pages=55
+UIXlate=False, DebugUIXlate=False, Language=EN
+
+contents.txt • 265915.055921
+impressum.JFY.adoc • Företagsinformation
+Impressum.TRUMPF.adoc • Företagsinformation
+Index.adoc • Välkommen till {APPNAME}
+manifest.txt • 265026.075035
+Configure\contents.txt • 265704.035729
+Configure\index.adoc • Maskinkonfiguration
+Configure\LaserDB.adoc • Laserdatabas
+Configure\setting.adoc • Maskininställningar
+Controls\contents.txt • 255901.025913
+Controls\EdgeDetection.adoc • Kantidentifiering
+Controls\FocalDistance.adoc • Brännvidd
+Controls\FocusComb.adoc • Fokuskam
+Controls\GasPurge.adoc • Gasspolning
+Controls\HCManualSet.adoc • HC-manuell börvärdesinställning
+Controls\HeightSensorCal.adoc • Kalibrering av höjdsensor
+Controls\index.adoc • Reglage
+Controls\LubricationCycle.adoc • Smörjcykel
+Controls\NozzleCentre.adoc • Munstyckscentrum
+Controls\NozzleClean.adoc • Rengöring av dysa och kalibrering av höjdsensorn
+Controls\ParkPosition.adoc • Gå till parkeringsposition
+Controls\PilotDiodePos.adoc • Placering av pilotdioden
+Controls\Protective.adoc • Skyddsglasövervakning
+Controls\ScrapCut.adoc • Skrotklipp
+Controls\SheetOrigin.adoc • Gå till arket ”Origin”
+Controls\TargetShot.adoc • Målskott
+Controls\traversal.adoc • Genombrottsslag
+DropnCut\contents.txt • 264301.024352
+DropnCut\index.adoc • {DROPNCUT}
+Intro\contents.txt • 255909.065930
+Intro\ControlPanel.adoc • Kontrollpanelen
+Intro\Home.adoc • Användarsnittställe
+Intro\index.adoc • Inledning
+Intro\Jog.adoc • Maskinens drift
+Intro\Workflow.adoc • Arbetsflöde
+LTT\contents.txt • 263605.053612
+LTT\DCA.adoc • Acceleration control (DCA)
+LTT\export.adoc • Laserteknologitabell för skärning
+LTT\Index.adoc • Laserteknologitabell för skärning (LTT)
+LTT\rampCycles.adoc • Rampcykel
+LTT\selection.adoc • Redigera laserdata
+Modify\contents.txt • 265704.035730
+Modify\Index.adoc • Ändring av ett program
+Modify\microjoints.adoc • Ändra microjoints
+Modify\renest.adoc • Omplacera
+ProductionPlan\contents.txt • 263605.053612
+ProductionPlan\create.adoc • Skapa en produktionsplan
+ProductionPlan\index.adoc • Produktionsplan
+ProductionPlan\loading.adoc • Inläsning av ark
+ProductionPlan\lock.adoc • Ändring
+ProductionPlan\material.adoc • Materiallager
+ProductionPlan\run.adoc • Kör en produktionsplan
+Troubleshooting\collisions.adoc • Ofta förekommande kollisioner
+Troubleshooting\contents.txt • 255909.065930
+Troubleshooting\Diagnostics.adoc • Felinformation, säkerhetskopia och återlagring
+Troubleshooting\Extreme.adoc • Extremt små konturer
+Troubleshooting\Index.adoc • Felsökning
+Troubleshooting\Laserissues.adoc • Laserproblem
+Troubleshooting\Workoffset.adoc • Arbetsförskjutning
+UIXlate\BR.txt
+UIXlate\CN.txt
+UIXlate\CS.txt
+UIXlate\DE.txt
+UIXlate\EN.txt
+UIXlate\ES.txt
+UIXlate\FR.txt
+UIXlate\JP.txt
+UIXlate\KO.txt
+UIXlate\Prefixes.txt
+Workflow\contents.txt • 255909.065930
+Workflow\Create.adoc • Skapa
+Workflow\Edit.adoc • Redigera NC-program
+Workflow\filemanager.adoc • Filhantering
+Workflow\Index.adoc • Produktionsflöde
+Workflow\Laserfunct.adoc • Redigera laserteknologi
+Workflow\layout.adoc • Redigera layout
+Workflow\offset.adoc • Arbetsavräkningar
+Workflow\Preparation.adoc • Preparation
+Workflow\Programs.adoc • Välj program
+Workflow\reentry.adoc • Återaktivering
+Workflow\Run.adoc • Kör
+Workflow\Simulation.adoc • Simuleringskörning
+LTT\LaserData\contents.txt • 263605.053612
+LTT\LaserData\Cutting.adoc • Skärning
+LTT\LaserData\index.adoc • Laserdata-artikel
+LTT\LaserData\piercing.adoc • Piercing
+LTT\LaserData\special.adoc • Särskilda processer
+Workflow\img\2pt.svg

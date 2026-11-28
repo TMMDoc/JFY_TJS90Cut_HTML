@@ -2,18 +2,20 @@
 <html>
 <head>
   <meta charset="utf-8">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../res/fonts/fonts.css">
   <link rel="stylesheet" href="../res/bento.css">
   <link rel="stylesheet" href="../res/site.css">
   <link rel="stylesheet" href="../res/tree.css">
   <link rel="stylesheet" href="../res/sibling.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
   <link rel="icon" type="image/x-icon" href="../img/flux-icon.png">
-  <title>Vorbereitung</title>
+  <title>Preparation</title>
 </head>
 <body id="site-body" onload="sLoaded()">
+    <script>
+        // Restore the TOC panel state before first paint (default: collapsed).
+        try { if (localStorage.getItem("bento-toc") == "open") document.body.classList.add("toc-open"); } catch (e) { }
+    </script>
     <header id="site-header">
         <div id="header-logo"><img src="../img/logo.png" width="100" height="37" /></div>
         <div><p>TJS Cut-90 reference manual</p></div>
@@ -22,111 +24,96 @@
         <nav id="site-nav">
             <div class="treesite">
  <ul>
-  <li><button class="tree blank"></button><a href="../index.html">Willkommen bei TJS Cut-90</a></li>
+  <li><button class="tree blank"></button><a href="../Index.html">Willkommen bei TJS Cut-90</a></li>
   <li>
    <button class="tree closed"></button>
-   <a href="../intro/index.html">Einführung</a>
+   <a href="../Intro/Index.html">Einleitung</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../intro/home.html">Bedienoberfläche</a></li>
-    <li><button class="tree blank"></button><a href="../intro/workflow.html">Workflow</a></li>
-    <li><button class="tree blank"></button><a href="../intro/jog.html">Maschinenbedienung</a></li>
-    <li><button class="tree blank"></button><a href="../intro/controlpanel.html">Bedienpult</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/Home.html">Bedienoberfläche</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/Workflow.html">Arbeitsablauf</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/Jog.html">Maschinenbetrieb</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/ControlPanel.html">Bedienfeld</a></li>
    </ul>
   </li>
   <li>
    <button class="tree open"></button>
-   <a href="index.html">Produktions-Workflow</a>
+   <a href="Index.html">Produktionsablauf</a>
    <ul>
-    <li><button class="tree blank"></button><a class="active" href="preparation.html">Vorbereitung</a></li>
-    <li><button class="tree blank"></button><a href="create.html">Anlegen</a></li>
-    <li><button class="tree blank"></button><a href="filemanager.html">Dateiverwaltung</a></li>
-    <li><button class="tree blank"></button><a href="programs.html">Programm wählen</a></li>
-    <li><button class="tree blank"></button><a href="edit.html">NC-Programm bearbeiten</a></li>
-    <li><button class="tree blank"></button><a href="laserfunct.html">Lasertechnologie bearbeiten</a></li>
-    <li><button class="tree blank"></button><a href="layout.html">Layout bearbeiten</a></li>
-    <li><button class="tree blank"></button><a href="simulation.html">Simulationslauf</a></li>
-    <li><button class="tree blank"></button><a href="offset.html">Arbeitsversatzmaße</a></li>
-    <li><button class="tree blank"></button><a href="run.html">Ausführen</a></li>
-    <li><button class="tree blank"></button><a href="reentry.html">Wiedereinstieg</a></li>
+    <li><button class="tree blank"></button><a class="active" href="Preparation.html">Preparation</a></li>
+    <li><button class="tree blank"></button><a href="Create.html">Erstellen</a></li>
+    <li><button class="tree blank"></button><a href="FileManager.html">Dateiverwaltung</a></li>
+    <li><button class="tree blank"></button><a href="Programs.html">Programm wählen</a></li>
+    <li><button class="tree blank"></button><a href="Edit.html">NC-Programm bearbeiten</a></li>
+    <li><button class="tree blank"></button><a href="LaserFunct.html">Laser-Technologie bearbeiten</a></li>
+    <li><button class="tree blank"></button><a href="Layout.html">Layout bearbeiten</a></li>
+    <li><button class="tree blank"></button><a href="Simulation.html">Simulationslauf</a></li>
+    <li><button class="tree blank"></button><a href="Offset.html">Arbeitsausgleich</a></li>
+    <li><button class="tree blank"></button><a href="Run.html">Laufen</a></li>
+    <li><button class="tree blank"></button><a href="Reentry.html">Wiedereinstieg</a></li>
    </ul>
   </li>
   <li>
    <button class="tree closed"></button>
-   <a href="../ltt/index.html">Lasertechnologietabellen (LTT)</a>
+   <a href="../LTT/Index.html">Lasertechnologietabelle (LTT)</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../ltt/general.html">Terminologie</a></li>
     <li>
      <button class="tree closed"></button>
-     <a href="../ltt/laserdata/index.html">Laserdatenelemente</a>
+     <a href="../LTT/LaserData/Index.html">Laserdaten-Artikel</a>
      <ul class="hide">
-      <li><button class="tree blank"></button><a href="../ltt/laserdata/piercing.html">Einstechen</a></li>
-      <li><button class="tree blank"></button><a href="../ltt/laserdata/multistage.html">Mehrstufiges Einstechen</a></li>
-      <li><button class="tree blank"></button><a href="../ltt/laserdata/cutting.html">Schneiden</a></li>
-      <li><button class="tree blank"></button><a href="../ltt/laserdata/special.html">Spezielle Prozesse</a></li>
+      <li><button class="tree blank"></button><a href="../LTT/LaserData/Piercing.html">Piercing</a></li>
+      <li><button class="tree blank"></button><a href="../LTT/LaserData/Cutting.html">Schneiden</a></li>
+      <li><button class="tree blank"></button><a href="../LTT/LaserData/Special.html">Sonderverfahren</a></li>
      </ul>
     </li>
-    <li><button class="tree blank"></button><a href="../ltt/selection.html">Ändern von Laserdaten</a></li>
-    <li><button class="tree blank"></button><a href="../ltt/export.html">LTT-Verwaltung</a></li>
-    <li><button class="tree blank"></button><a href="../ltt/rampcycles.html">Rampenzyklen</a></li>
-    <li><button class="tree blank"></button><a href="../ltt/flyline.html">FlyLine</a></li>
-    <li><button class="tree blank"></button><a href="../ltt/dca.html">Beschleunigungssteuerung (DCA)</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/Selection.html">Laserdaten bearbeiten</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/Export.html">Lasertechnologietabelle zum Schneiden</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/Rampcycles.html">Rampenzyklus</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/DCA.html">Beschleunigungskontrolle (DCA)</a></li>
    </ul>
   </li>
   <li>
    <button class="tree closed"></button>
-   <a href="../technology/index.html">Technologiefunktionen</a>
+   <a href="../Controls/Index.html">Bedienelemente</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../technology/vaporize.html">Tafel abdampfen</a></li>
-    <li><button class="tree blank"></button><a href="../technology/nano.html">Nanojoints</a></li>
-    <li><button class="tree blank"></button><a href="../technology/pierceline.html">PierceLine-Sensor</a></li>
-    <li><button class="tree blank"></button><a href="../technology/frog.html">Springen</a></li>
-    <li><button class="tree blank"></button><a href="../technology/cuttingtools.html">Schneidwerkzeuge</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/LubricationCycle.html">Schmierzyklus</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/Protective.html">Schutzglasüberwachung</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/ScrapCut.html">Schrottschnitt</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/SheetOrigin.html">Zum Ursprungspunkt des Blattes wechseln</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/HeightSensorCal.html">Kalibrierung des Höhensensors</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/NozzleCentre.html">Düsenmitte</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/TargetShot.html">Zielschuss</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/GasPurge.html">Gasspülen</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/HCManualSet.html">HC-Manual-Sollwert</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/ParkPosition.html">In die Parkposition fahren</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/NozzleClean.html">Reinigung der Düse und Kalibrierung des Höhensensors</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/EdgeDetection.html">Kantenerkennung</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/FocusComb.html">Fokuskamm</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/FocalDistance.html">Fokuslage</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/PilotDiodePos.html">Positionierung der Pilotdiode</a></li>
    </ul>
   </li>
   <li>
    <button class="tree closed"></button>
-   <a href="../controls/index.html">Steuerelemente</a>
+   <a href="../ProductionPlan/Index.html">Produktionsplan</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../controls/lubricationcycle.html">Schmierzyklus</a></li>
-    <li><button class="tree blank"></button><a href="../controls/protective.html">Schutzglasüberwachung</a></li>
-    <li><button class="tree blank"></button><a href="../controls/scrapcut.html">Schrottschnitt</a></li>
-    <li><button class="tree blank"></button><a href="../controls/sheetorigin.html">Tafelursprungspunkt anfahren</a></li>
-    <li><button class="tree blank"></button><a href="../controls/heightsensorcal.html">Höhensensor-Kalibrierung</a></li>
-    <li><button class="tree blank"></button><a href="../controls/nozzlecentre.html">Düsenzentrierung</a></li>
-    <li><button class="tree blank"></button><a href="../controls/targetshot.html">Zielschuss</a></li>
-    <li><button class="tree blank"></button><a href="../controls/gaspurge.html">Gasspülung</a></li>
-    <li><button class="tree blank"></button><a href="../controls/hcmanualset.html">Manueller Sollwert für Höhenregelung</a></li>
-    <li><button class="tree blank"></button><a href="../controls/parkposition.html">In Parkposition fahren</a></li>
-    <li><button class="tree blank"></button><a href="../controls/nozzleclean.html">Düsenreinigung und Höhensensor-Kalibrierung</a></li>
-    <li><button class="tree blank"></button><a href="../controls/edgedetection.html">Kantenerkennung</a></li>
-    <li><button class="tree blank"></button><a href="../controls/focuscomb.html">Fokuskamm</a></li>
-    <li><button class="tree blank"></button><a href="../controls/focaldistance.html">Fokuslage</a></li>
-    <li><button class="tree blank"></button><a href="../controls/pilotdiodepos.html">Positionierung der Pilotdiode</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Create.html">Einen Produktionsplan erstellen</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Lock.html">Änderung</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Run.html">Einen Produktionsplan ausführen</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Loading.html">Einlegen von Blättern</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Material.html">Materialbestand</a></li>
    </ul>
   </li>
+  <li><button class="tree blank"></button><a href="../DropnCut/Index.html">SmartRemnant</a></li>
   <li>
    <button class="tree closed"></button>
-   <a href="../productionplan/index.html">Produktionsplan</a>
+   <a href="../Troubleshooting/Index.html">Fehlerbehebung</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../productionplan/create.html">Produktionsplan erstellen</a></li>
-    <li><button class="tree blank"></button><a href="../productionplan/lock.html">Änderung</a></li>
-    <li><button class="tree blank"></button><a href="../productionplan/run.html">Produktionsplan ausführen</a></li>
-    <li><button class="tree blank"></button><a href="../productionplan/sequence.html">Ablaufsequenz</a></li>
-    <li><button class="tree blank"></button><a href="../productionplan/loading.html">Tafelbeladung</a></li>
-    <li><button class="tree blank"></button><a href="../productionplan/material.html">Materialbestand</a></li>
+    <li><button class="tree blank"></button><a href="../Troubleshooting/Collisions.html">Häufige Zusammenstöße</a></li>
+    <li><button class="tree blank"></button><a href="../Troubleshooting/WorkOffset.html">Arbeitsversatz</a></li>
+    <li><button class="tree blank"></button><a href="../Troubleshooting/Extreme.html">Extrem kleine Konturen</a></li>
    </ul>
   </li>
-  <li><button class="tree blank"></button><a href="../dropncut/index.html">SmartRemnant</a></li>
-  <li>
-   <button class="tree closed"></button>
-   <a href="../troubleshooting/index.html">Fehlerbehebung</a>
-   <ul class="hide">
-    <li><button class="tree blank"></button><a href="../troubleshooting/collisions.html">Häufige Kollisionen</a></li>
-    <li><button class="tree blank"></button><a href="../troubleshooting/workoffset.html">Arbeitsversatz</a></li>
-    <li><button class="tree blank"></button><a href="../troubleshooting/extreme.html">Extrem kleine Konturen</a></li>
-   </ul>
-  </li>
-  <li><button class="tree blank"></button><a href="../impressum.html">Impressum</a></li>
+  <li><button class="tree blank"></button><a href="../Impressum.html">Unternehmensinformationen</a></li>
  </ul>
 </div>
 
@@ -139,58 +126,58 @@
   </button>
  </div>
  <div>
-  <a href="index.html">Produktions-Workflow</a>
+  <a href="Index.html">Produktionsablauf</a>
  </div>
  <div>/</div>
  <div>
-  <a href="preparation.html">Vorbereitung</a>
+  <a href="Preparation.html">Preparation</a>
  </div>
 </nav>
 
             <div id="site-crumb-below">
                 <div id="site-toc-left">
                     <article id="article">
-                        <h1>Vorbereitung</h1>
+                        <h1>Preparation</h1>
 <div class="sect1">
-<h2 id="_maschine_einschalten">Maschine einschalten</h2>
+<h2 id="_die_maschine_einschalten">Die Maschine einschalten</h2>
 <div class="sectionbody">
 <div class="sect2">
-<h3 id="_not_halt_schlagtaster_entriegeln">Not-Halt-Schlagtaster entriegeln</h3>
+<h3 id="_entriegelung_des_not_halt_druckknopfes">Entriegelung des Not-Halt-Druckknopfes</h3>
 <div class="paragraph">
-<p>Die Not-Halt-Schlagtaster befinden sich am Bedienpult der Lasermaschine und am Sicherheitspfosten des Palettenwechslers.</p>
+<p>Die Not-Halt-Schlagtaster befinden sich am Bedienfeld der Lasermaschine und am Sicherheitspfosten des Palettenwechslers.</p>
 </div>
 <div class="paragraph">
-<p>Um den Not-Halt-Schlagtaster zu entriegeln, drehen Sie den gedrückten Schlagtaster im Uhrzeigersinn.</p>
+<p>Um den Not-Halt-Schlagtaster zu lösen, drücken Sie ihn hinein und drehen Sie ihn im Uhrzeigersinn.</p>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_türe_schließen">Türe schließen</h3>
+<h3 id="_schließ_das_tor">Schließ das Tor</h3>
 <div class="paragraph">
-<p>Die Maschine kann nur gestartet werden, wenn der Türschalter eingerastet ist. Wenn die Türtaste nicht durchgehend zu leuchten beginnt, überprüfen Sie bitte die Justierung des Türschalters.</p>
+<p>Die Maschine kann nur gestartet werden, wenn der Türschalter eingerastet ist. Sollte die Türtaste nicht dauerhaft leuchten, überprüfen Sie bitte die Ausrichtung des Türschalters.</p>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_antriebe_einschalten">Antriebe einschalten</h3>
+<h3 id="_schalten_sie_die_laufwerke_ein">Schalten Sie die Laufwerke ein</h3>
 <div class="paragraph">
-<p>Verwenden Sie die Antriebsfreigabetaste.</p>
+<p>Verwenden Sie den Schlüssel zur Freigabe des Antriebs.</p>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_referenzpunktfahrt_der_achse">Referenzpunktfahrt der Achse</h3>
+<h3 id="_ausrichtung_der_a_achse">Ausrichtung der A-Achse</h3>
 <div class="paragraph">
-<p>Beim Einschalten der Maschine müssen die Achsen referenziert werden. Dies geschieht durch Drücken der Taste <strong>Referenzpunktfahrt &#8594; Automatik</strong> in der Bedienoberfläche. Die Achsen werden dann zum Referenzpunkt gefahren.</p>
+<p>Beim Einschalten der Maschine müssen die Achsen in die Ausgangsposition gebracht werden. Dies geschieht durch Drücken der <strong>Taste HOME &#8594; Automatisch</strong> in der HMI-Schnittstelle. Die Achsen werden dann zum Referenzpunkt bewegt.</p>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_laser_einschalten">Laser einschalten</h3>
+<h3 id="_den_laser_einschalten">Den Laser einschalten</h3>
 <div class="paragraph">
-<p>Verwenden Sie den Lasertaste, um den Laser einzuschalten.</p>
+<p>Schalten Sie den Laser mit dem Laserschlüssel ein.</p>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_höhensteuerung_kalibrieren_düse_zentrieren">Höhensteuerung kalibrieren, Düse zentrieren</h3>
+<h3 id="_kalibrierung_der_höhenregelung_düsenmittigkeit">Kalibrierung der Höhenregelung, Düsenmittigkeit</h3>
 <div class="paragraph">
-<p>Es ist wichtig, dass die Höhensteuerung nach dem Start und jedes Mal, wenn Sie die Maschinenkonfiguration ändern, kalibriert wird. Das präzise Kalibrieren der Maschine führt zu höherer Schnittqualität und reduziert Kollisionen, was die Lebensdauer Ihrer Komponenten verlängert.</p>
+<p>Es ist wichtig, dass die Höhensteuerung nach der Inbetriebnahme und bei jeder Änderung der Maschinenaufstellung kalibriert wird. Eine präzise kalibrierte Maschine sorgt für eine höhere Schnittqualität und verringert Kollisionen, was die Lebensdauer Ihrer Bauteile verlängert.</p>
 </div>
 <div class="paragraph">
 <p>Bitte beachten Sie die entsprechenden Abschnitte in der Betriebsanleitung.</p>
@@ -198,10 +185,10 @@
 <div class="ulist">
 <ul>
 <li>
-<p><a href="..\controls\heightsensorcal">Höhensensor-Kalibrierung</a>.</p>
+<p><a href="../Controls/HeightSensorCal.html">Kalibrierung des Höhensensors</a>.</p>
 </li>
 <li>
-<p><a href="..\controls\nozzlecentre">Düsenzentrierung</a>.</p>
+<p><a href="../Controls/NozzleCentre.html">Düsenmitte</a>.</p>
 </li>
 </ul>
 </div>
@@ -209,14 +196,14 @@
 <div class="sect2">
 <h3 id="_fehlermeldungen_löschen">Fehlermeldungen löschen</h3>
 <div class="paragraph">
-<p>Bei jeder Kommunikation von der PLC werden dem Bediener die Nachrichten in der linken unteren Ecke angezeigt.</p>
+<p>Sobald eine Meldung von der SPS eingeht, kann der Benutzer die Meldungen in der unteren linken Ecke einsehen.</p>
 </div>
 <div class="paragraph">
 <p><span class="image"><img src="img/image67.jpeg" alt="PLC static messages" width="850"></span></p>
 </div>
-<h2 id="_maschine_ausschalten" class="discrete">Maschine ausschalten</h2>
+<h2 id="_die_maschine_ausschalten" class="discrete">Die Maschine ausschalten</h2>
 <div class="paragraph">
-<p>Bitte fahren Sie die Bedienoberfläche herunter, bevor Sie die Stromversorgung des Systems ausschalten, um einen möglichen Datenverlust zu verhindern.</p>
+<p>Bitte führen Sie die Stillsetzung der HMI durch, bevor Sie die Stromversorgung der Anlage ausschalten, um einen möglichen Datenverlust zu vermeiden.</p>
 </div>
 </div>
 </div>
@@ -229,25 +216,25 @@
  <h3>Contents</h3>
  <ul>
   <li level="1">
-   <a href="#_maschine_einschalten">Maschine einschalten</a>
+   <a href="#_die_maschine_einschalten">Die Maschine einschalten</a>
   </li>
   <li level="2">
-   <a href="#_not_halt_schlagtaster_entriegeln">Not-Halt-Schlagtaster entriegeln</a>
+   <a href="#_entriegelung_des_not_halt_druckknopfes">Entriegelung des Not-Halt-Druckknopfes</a>
   </li>
   <li level="2">
-   <a href="#_türe_schließen">Türe schließen</a>
+   <a href="#_schließ_das_tor">Schließ das Tor</a>
   </li>
   <li level="2">
-   <a href="#_antriebe_einschalten">Antriebe einschalten</a>
+   <a href="#_schalten_sie_die_laufwerke_ein">Schalten Sie die Laufwerke ein</a>
   </li>
   <li level="2">
-   <a href="#_referenzpunktfahrt_der_achse">Referenzpunktfahrt der Achse</a>
+   <a href="#_ausrichtung_der_a_achse">Ausrichtung der A-Achse</a>
   </li>
   <li level="2">
-   <a href="#_laser_einschalten">Laser einschalten</a>
+   <a href="#_den_laser_einschalten">Den Laser einschalten</a>
   </li>
   <li level="2">
-   <a href="#_höhensteuerung_kalibrieren_düse_zentrieren">Höhensteuerung kalibrieren, Düse zentrieren</a>
+   <a href="#_kalibrierung_der_höhenregelung_düsenmittigkeit">Kalibrierung der Höhenregelung, Düsenmittigkeit</a>
   </li>
   <li level="2">
    <a href="#_fehlermeldungen_löschen">Fehlermeldungen löschen</a>
@@ -255,11 +242,12 @@
  </ul>
 </aside>
 
+                    <button id="toc-toggle" type="button" onclick="sTocToggle()" title="Show contents" aria-controls="site-toc" aria-expanded="false"><i class="fa fa-angle-double-left"></i></button>
                 </div>
             </div>
             <nav class="pagination">
- <span class="prev"><a href="index.html">Produktions-Workflow</a></span>
- <span class="next"><a href="create.html">Anlegen</a></span>
+ <span class="prev"><a href="Index.html">Produktionsablauf</a></span>
+ <span class="next"><a href="Create.html">Erstellen</a></span>
 </nav>
 
         </div>

@@ -1,0 +1,286 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="../res/fonts/fonts.css">
+  <link rel="stylesheet" href="../res/bento.css">
+  <link rel="stylesheet" href="../res/site.css">
+  <link rel="stylesheet" href="../res/tree.css">
+  <link rel="stylesheet" href="../res/sibling.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="icon" type="image/x-icon" href="../img/flux-icon.png">
+  <title>Modifica</title>
+</head>
+<body id="site-body" onload="sLoaded()">
+    <script>
+        // Restore the TOC panel state before first paint (default: collapsed).
+        try { if (localStorage.getItem("bento-toc") == "open") document.body.classList.add("toc-open"); } catch (e) { }
+    </script>
+    <header id="site-header">
+        <div id="header-logo"><img src="../img/logo.png" width="100" height="37" /></div>
+        <div><p>TJS Cut-90 reference manual</p></div>
+    </header>
+    <div id="site-main">
+        <nav id="site-nav">
+            <div class="treesite">
+ <ul>
+  <li><button class="tree blank"></button><a href="../Index.html">Benvenuto su TJS Cut-90</a></li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../Intro/Index.html">Introduzione</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../Intro/Home.html">Interfaccia utente</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/Workflow.html">Flusso di lavoro</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/Jog.html">Funzionamento della macchina</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/ControlPanel.html">Pannello di controllo</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../Workflow/Index.html">Flusso di lavoro di produzione</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../Workflow/Preparation.html">Preparation</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Create.html">Crea</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/FileManager.html">Gestione file</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Programs.html">Seleziona il programma</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Edit.html">Modifica programma NC</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/LaserFunct.html">Modifica: Tecnologia laser</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Layout.html">Modifica layout</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Simulation.html">Corsa di simulazione</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Offset.html">Compensazioni lavorative</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Run.html">Esegui</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Reentry.html">Rientro</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../LTT/Index.html">Tavole tecnologiche laser per il taglio (LTT)</a>
+   <ul class="hide">
+    <li>
+     <button class="tree closed"></button>
+     <a href="../LTT/LaserData/Index.html">Elementi dei dati laser</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../LTT/LaserData/Piercing.html">Piercing</a></li>
+      <li><button class="tree blank"></button><a href="../LTT/LaserData/Cutting.html">Taglio</a></li>
+      <li><button class="tree blank"></button><a href="../LTT/LaserData/Special.html">Processi speciali</a></li>
+     </ul>
+    </li>
+    <li><button class="tree blank"></button><a href="../LTT/Selection.html">Modifica dei dati laser</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/Export.html">Direzione della tabella tecnologica laser per il taglio</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/Rampcycles.html">Ciclo a rampa</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/DCA.html">Controllo dell'accelerazione (DCA)</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../Controls/Index.html">Comandi</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../Controls/LubricationCycle.html">Ciclo di lubrificazione</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/Protective.html">Monitoraggio del vetro di protezione</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/ScrapCut.html">Taglio di scarti</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/SheetOrigin.html">Vai al punto di origine del foglio</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/HeightSensorCal.html">Calibrazione del sensore di altezza d'ingombro</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/NozzleCentre.html">Centro dell'ugello</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/TargetShot.html">Tiro al bersaglio</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/GasPurge.html">Lavaggio con gas</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/HCManualSet.html">Punto di regolazione manuale HC</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/ParkPosition.html">Vai alla posizione di parcheggio "Park"</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/NozzleClean.html">Pulizia degli ugelli e calibrazione del sensore di altezza d'ingombro</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/EdgeDetection.html">Riconoscimento dei bordi</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/FocusComb.html">Pettine di focalizzazione</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/FocalDistance.html">Distanza focale</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/PilotDiodePos.html">Posizionamento del diodo pilota</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree open"></button>
+   <a href="Index.html">Piano di produzione</a>
+   <ul>
+    <li><button class="tree blank"></button><a href="Create.html">Creare un piano di produzione</a></li>
+    <li><button class="tree blank"></button><a class="active" href="Lock.html">Modifica</a></li>
+    <li><button class="tree blank"></button><a href="Run.html">Eseguire un piano di produzione</a></li>
+    <li><button class="tree blank"></button><a href="Loading.html">Caricamento dei fogli</a></li>
+    <li><button class="tree blank"></button><a href="Material.html">Scorte di materiale</a></li>
+   </ul>
+  </li>
+  <li><button class="tree blank"></button><a href="../DropnCut/Index.html">SmartRemnant</a></li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../Troubleshooting/Index.html">Risoluzione dei problemi</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../Troubleshooting/Collisions.html">Incidenti frequenti</a></li>
+    <li><button class="tree blank"></button><a href="../Troubleshooting/WorkOffset.html">Compensazione del lavoro</a></li>
+    <li><button class="tree blank"></button><a href="../Troubleshooting/Extreme.html">Contorni estremamente piccoli</a></li>
+   </ul>
+  </li>
+  <li><button class="tree blank"></button><a href="../Impressum.html">Informazioni sull'azienda</a></li>
+ </ul>
+</div>
+
+        </nav>
+        <div id="site-nav-right">
+            <nav id="site-crumb">
+ <div>
+  <button>
+   <img src="../res/home.png">
+  </button>
+ </div>
+ <div>
+  <a href="Index.html">Piano di produzione</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="Lock.html">Modifica</a>
+ </div>
+</nav>
+
+            <div id="site-crumb-below">
+                <div id="site-toc-left">
+                    <article id="article">
+                        <h1>Modifica</h1>
+<div class="sect1">
+<h2 id="_bloccasblocca_ilproduction_plano_di_produzione">Blocca/Sblocca ilProduction plano di produzione</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><span class="image"><img src="img/l0.png" alt="l0"></span></p>
+</div>
+<div class="paragraph">
+<p>Questa funzione serve a bloccare/sbloccare il pacchetto Production plan.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Una volta importato il pacchetto Production plan, questo verrà bloccato come impostazione predefinita.</p>
+</li>
+<li>
+<p>Seleziona un&#8217;Production plan e clicca sul pulsante con il lucchetto per sbloccare l&#8217;Production plan; ciò significa che questa Production plan è ora un&#8217;Production plan attiva.</p>
+</li>
+<li>
+<p>Una volta attivato il pacchetto Production plan, è necessario caricare tutti i programmi in esso contenuti (facendo clic sul pulsante “Esegui”), in modo che vengano lette le informazioni generali e visualizzati i disegni di anteprima.</p>
+</li>
+<li>
+<p>La funzione di blocco/sblocco influisce sull&#8217;Production plan; non è possibile impostarla per un programma singolo.
+(Nella fase iniziale, non è consentito modificare la sequenza, pertanto bloccare l&#8217;accesso a questo programma singolo)</p>
+</li>
+<li>
+<p>È possibile importare e sbloccare contemporaneamente più pacchetti Production plan.
+Tuttavia, solo il programma attualmente in esecuzione verrà evidenziato in colore scuro.</p>
+</li>
+<li>
+<p>L&#8217;Production plan attivo non può essere cancellato immediatamente; per eseguire qualsiasi altra operazione è necessario prima bloccare l&#8217;Production plan.</p>
+</li>
+<li>
+<p>Ci sarà una variabile che indicherà se ilProduction plan è attivo o inattivo.
+Quando la pagina principale viene reindirizzata a un&#8217;altra pagina (non presente nel "Production plan di produzione"), la variabile assume il valore False; quando invece la pagina torna al "Production plan di produzione", la variabile ritorna allo stato precedente.</p>
+</li>
+<li>
+<p>Se la macchina viene riavviata, lo stato delProduction plan dovrebbe essere mantenuto.
+Quando si accede alla pagina Production plan, l&#8217;immagine Production plan precedentemente attiva rimane attiva.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_regolazione_della_sequenza">Regolazione della sequenza</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Questa funzione serve a registrare la priorità del pacchetto Production plan nell&#8217;elenco Production plan, modificando così la sequenza di lavorazione.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Seleziona unProduction plan e utilizza questo simbolo (su/giù) per registrare la sequenza.</p>
+</li>
+<li>
+<p>Quella in alto ha la priorità maggiore.</p>
+</li>
+<li>
+<p>Ogni elemento Production plan sbloccato verrà eseguito in sequenza dall&#8217;alto verso il basso. (Nella fase iniziale è possibile eseguire solo un elemento Production plan; in futuro si potrebbe arrivare a un&#8217;automazione di processi uno per uno)</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="img/ppmov.png" alt="ppmov"></span></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_cancella_unproduction_plan">Cancella unProduction plan</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Questa funzione serve a cancellare l&#8217;elemento Production plan dall&#8217;elenco Production plan.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Selezionare un Production plan e utilizzare questo simbolo “X” per cancellare il pacchetto Production plan.</p>
+</li>
+<li>
+<p>L&#8217;intero pacchetto selezionato verrà cancellato; non sarà possibile cancellare un programma singolo.</p>
+</li>
+<li>
+<p>Rimuove solo il tag Production plan dall&#8217;elenco Production plan, senza cancellare i programmi suddivisi nella pagina originale del programma. Pertanto, l&#8217;operatore potrà comunque utilizzare i programmi per eseguire ordini singoli.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="img/ld.png" alt="ld"></span></p>
+</div>
+</div>
+</div>
+
+                    </article>
+                </div>
+                <div id="site-toc-holder">
+                    <aside id="site-toc">
+ <h3>Contents</h3>
+ <ul>
+  <li level="1">
+   <a href="#_bloccasblocca_ilproduction_plano_di_produzione">Blocca/Sblocca ilProduction plano di produzione</a>
+  </li>
+  <li level="1">
+   <a href="#_regolazione_della_sequenza">Regolazione della sequenza</a>
+  </li>
+  <li level="1">
+   <a href="#_cancella_unproduction_plan">Cancella unProduction plan</a>
+  </li>
+ </ul>
+</aside>
+
+                    <button id="toc-toggle" type="button" onclick="sTocToggle()" title="Show contents" aria-controls="site-toc" aria-expanded="false"><i class="fa fa-angle-double-left"></i></button>
+                </div>
+            </div>
+            <nav class="pagination">
+ <span class="prev"><a href="Create.html">Creare un piano di produzione</a></span>
+ <span class="next"><a href="Run.html">Eseguire un piano di produzione</a></span>
+</nav>
+
+        </div>
+        <div id="searchbox">
+          <input id="searchinput" type="search" placeholder="Search... (Key: F)" autocomplete="false" size="30" />
+          <ul id="results"></ul>
+        </div>
+    </div>
+    <footer id="site-footer">
+        <div class="left">
+            <p>&nbsp;&nbsp;Copyright &copy; 2026 JFY International. All rights reserved.</p>
+        </div>
+        <div class="middle"></div>
+        <div class="right">
+            <p>Compiled by Bento</p>
+            <img src="../res/bento.png" />
+        </div>
+    </footer>
+    <script>
+        // The baseLevel is used to assign the search result pages.
+        var baseLevel = "../res".replace("res", "");
+    </script>
+    <script src="https://unpkg.com/lunr/lunr.js"></script>
+    <script src="../res/index.js"></script>
+    <script src="../res/files.js"></script>
+    <script src="../res/site.js"></script>
+
+    
+</body>
+</html>

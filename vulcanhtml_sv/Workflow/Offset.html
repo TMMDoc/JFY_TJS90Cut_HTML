@@ -1,0 +1,342 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="../res/fonts/fonts.css">
+  <link rel="stylesheet" href="../res/bento.css">
+  <link rel="stylesheet" href="../res/site.css">
+  <link rel="stylesheet" href="../res/tree.css">
+  <link rel="stylesheet" href="../res/sibling.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="icon" type="image/x-icon" href="../img/flux-icon.png">
+  <title>Arbetsavräkningar</title>
+</head>
+<body id="site-body" onload="sLoaded()">
+    <script>
+        // Restore the TOC panel state before first paint (default: collapsed).
+        try { if (localStorage.getItem("bento-toc") == "open") document.body.classList.add("toc-open"); } catch (e) { }
+    </script>
+    <header id="site-header">
+        <div id="header-logo"><img src="../img/logo.png" width="100" height="37" /></div>
+        <div><p>TJS Cut-90 reference manual</p></div>
+    </header>
+    <div id="site-main">
+        <nav id="site-nav">
+            <div class="treesite">
+ <ul>
+  <li><button class="tree blank"></button><a href="../Index.html">Välkommen till TJS Cut-90</a></li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../Intro/Index.html">Inledning</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../Intro/Home.html">Användarsnittställe</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/Workflow.html">Arbetsflöde</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/Jog.html">Maskinens drift</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/ControlPanel.html">Kontrollpanelen</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree open"></button>
+   <a href="Index.html">Produktionsflöde</a>
+   <ul>
+    <li><button class="tree blank"></button><a href="Preparation.html">Preparation</a></li>
+    <li><button class="tree blank"></button><a href="Create.html">Skapa</a></li>
+    <li><button class="tree blank"></button><a href="FileManager.html">Filhantering</a></li>
+    <li><button class="tree blank"></button><a href="Programs.html">Välj program</a></li>
+    <li><button class="tree blank"></button><a href="Edit.html">Redigera NC-program</a></li>
+    <li><button class="tree blank"></button><a href="LaserFunct.html">Redigera laserteknologi</a></li>
+    <li><button class="tree blank"></button><a href="Layout.html">Redigera layout</a></li>
+    <li><button class="tree blank"></button><a href="Simulation.html">Simuleringskörning</a></li>
+    <li><button class="tree blank"></button><a class="active" href="Offset.html">Arbetsavräkningar</a></li>
+    <li><button class="tree blank"></button><a href="Run.html">Kör</a></li>
+    <li><button class="tree blank"></button><a href="Reentry.html">Återaktivering</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../LTT/Index.html">Laserteknologitabell för skärning (LTT)</a>
+   <ul class="hide">
+    <li>
+     <button class="tree closed"></button>
+     <a href="../LTT/LaserData/Index.html">Laserdata-artikel</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../LTT/LaserData/Piercing.html">Piercing</a></li>
+      <li><button class="tree blank"></button><a href="../LTT/LaserData/Cutting.html">Skärning</a></li>
+      <li><button class="tree blank"></button><a href="../LTT/LaserData/Special.html">Särskilda processer</a></li>
+     </ul>
+    </li>
+    <li><button class="tree blank"></button><a href="../LTT/Selection.html">Redigera laserdata</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/Export.html">Laserteknologitabell för skärning</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/Rampcycles.html">Rampcykel</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/DCA.html">Acceleration control (DCA)</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../Controls/Index.html">Reglage</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../Controls/LubricationCycle.html">Smörjcykel</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/Protective.html">Skyddsglasövervakning</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/ScrapCut.html">Skrotklipp</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/SheetOrigin.html">Gå till arket ”Origin”</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/HeightSensorCal.html">Kalibrering av höjdsensor</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/NozzleCentre.html">Munstyckscentrum</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/TargetShot.html">Målskott</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/GasPurge.html">Gasspolning</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/HCManualSet.html">HC-manuell börvärdesinställning</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/ParkPosition.html">Gå till parkeringsposition</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/NozzleClean.html">Rengöring av dysa och kalibrering av höjdsensorn</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/EdgeDetection.html">Kantidentifiering</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/FocusComb.html">Fokuskam</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/FocalDistance.html">Brännvidd</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/PilotDiodePos.html">Placering av pilotdioden</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../ProductionPlan/Index.html">Produktionsplan</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Create.html">Skapa en produktionsplan</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Lock.html">Ändring</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Run.html">Kör en produktionsplan</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Loading.html">Inläsning av ark</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Material.html">Materiallager</a></li>
+   </ul>
+  </li>
+  <li><button class="tree blank"></button><a href="../DropnCut/Index.html">SmartRemnant</a></li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../Troubleshooting/Index.html">Felsökning</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../Troubleshooting/Collisions.html">Ofta förekommande kollisioner</a></li>
+    <li><button class="tree blank"></button><a href="../Troubleshooting/WorkOffset.html">Arbetsförskjutning</a></li>
+    <li><button class="tree blank"></button><a href="../Troubleshooting/Extreme.html">Extremt små konturer</a></li>
+   </ul>
+  </li>
+  <li><button class="tree blank"></button><a href="../Impressum.html">Företagsinformation</a></li>
+ </ul>
+</div>
+
+        </nav>
+        <div id="site-nav-right">
+            <nav id="site-crumb">
+ <div>
+  <button>
+   <img src="../res/home.png">
+  </button>
+ </div>
+ <div>
+  <a href="Index.html">Produktionsflöde</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="Offset.html">Arbetsavräkningar</a>
+ </div>
+</nav>
+
+            <div id="site-crumb-below">
+                <div id="site-toc-left">
+                    <article id="article">
+                        <h1>Arbetsavräkningar</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>Maskinen kunde bestämma <strong>work offset</strong>en på flera olika sätt.</p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="img/WO.png" alt="WO"></span></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_positioning_diode">Positioning diode</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Det vanligaste sättet är att rikta den gröna laserpekaren mot önskad position och trycka på knappen <strong>”Set</strong>”. Maskinen använder den då som
+work offset.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_nozzle_center">Nozzle center</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Särskilt i situationer där maskinen redan har placerat munstycket vid nollpunkten kan det här alternativet vara användbart. Maskinen kommer att använda ”Nozzle center” som
+work offset.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_manual">Manual</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Vid specialuppdrag eller om du arbetar med fixturer ger det här alternativet dig möjlighet att ställa in arbetsförskjutningen (work offset) manuellt.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_2_point_edge_detection">2-point edge detection</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Den här optionen är användbar när du behöver ställa in arbetsavståndet (work offset) vid materialets kant. Maskinen kommer att be dig att flytta dysa till den första punkten och automatiskt fastställa arkets hörn. Denna option är snabb och avsedd för små delar som ska placeras i ett hörn av arket.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+Noggrannheten hos 2-punktsstrategin begränsas av maskinens noggrannhet och bör därför inte användas på ett helt ark som ska skäras.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>Logiken fungerar på följande sätt:</p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="img/2pt.svg" alt="2pt" width="650"></span></p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Du väljer med lasern en position nära det önskade nollläget.</p>
+</li>
+<li>
+<p>Maskinen utför en hörnsökning i X-ledet från den position där du började.</p>
+</li>
+<li>
+<p>Maskinen utför en hörnsökning på <strong>det närmaste mittpunkten mellan två lameller</strong>.
+Detta kommer att maximera noggrannheten vid hörnmätningen.</p>
+</li>
+<li>
+<p>Maskinen förflyttar sig till det hörn den har sökt och skär ut delen efter bekräftelse.</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="test">3-point edge detection</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>3-punktsmetoden är betydligt mer exakt och utför tre mätningar på ett helt ark. Den utgår från att vi har ett helt ark (&gt;1000x2000) på bordet och utför tre hörnsökningar vid x300, x1500 och y300 för att söka efter nollpunkten. Det är den rekommenderade metoden för att skära ett helt ark.</p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="img/3pt.png" alt="3pt" width="650"></span></p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+Om kantdetekteringen utförs ovanpå en lamell ger det felaktiga resultat. Därför väljer maskinen automatiskt en position mellan två lameller.
+</td>
+</tr>
+</table>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+Innan man använder 3-point edge detection-funktionen i lasermaskinen måste plåtformats storlek anges i Flux-programvaran. Se till att den plåtformat som anges i programmet stämmer överens med den faktiska plåten som är isatt i maskinen. Se till att pilotdioden är placerad i ett hörn av plåten.
+</td>
+</tr>
+</table>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="img/3point.png" alt="3point" width="650">
+</div>
+</div>
+<div class="paragraph">
+<p>Om man väljer ”3-point edge detection” i menyn ”work offset” kommer följande åtgärd att utföras:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Flytta först skärhuvudet till styrdioden vid positionen (0,0) på arkets kant.</p>
+</li>
+<li>
+<p>Skärhuvudet kommer att förflytta sig till denna position för att söka arkets första kant.</p>
+</li>
+<li>
+<p>När den första kanten har identifierats kommer skärhuvudet sedan att förflytta sig till den andra positionen för att söka arkets andra kant.</p>
+</li>
+<li>
+<p>Efter att ha genomfört identifieringen av den andra kanten kommer skärhuvudet att söka arkets tredje kant (för att bestämma arkets lutning).</p>
+</li>
+<li>
+<p>När bekräftelsen har skett flyttas skärhuvudet automatiskt till startpositionen och skärprocessen köras.</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+
+                    </article>
+                </div>
+                <div id="site-toc-holder">
+                    <aside id="site-toc">
+ <h3>Contents</h3>
+ <ul>
+  <li level="1">
+   <a href="#_positioning_diode">Positioning diode</a>
+  </li>
+  <li level="1">
+   <a href="#_nozzle_center">Nozzle center</a>
+  </li>
+  <li level="1">
+   <a href="#_manual">Manual</a>
+  </li>
+  <li level="1">
+   <a href="#_2_point_edge_detection">2-point edge detection</a>
+  </li>
+  <li level="1">
+   <a href="#test">3-point edge detection</a>
+  </li>
+ </ul>
+</aside>
+
+                    <button id="toc-toggle" type="button" onclick="sTocToggle()" title="Show contents" aria-controls="site-toc" aria-expanded="false"><i class="fa fa-angle-double-left"></i></button>
+                </div>
+            </div>
+            <nav class="pagination">
+ <span class="prev"><a href="Simulation.html">Simuleringskörning</a></span>
+ <span class="next"><a href="Run.html">Kör</a></span>
+</nav>
+
+        </div>
+        <div id="searchbox">
+          <input id="searchinput" type="search" placeholder="Search... (Key: F)" autocomplete="false" size="30" />
+          <ul id="results"></ul>
+        </div>
+    </div>
+    <footer id="site-footer">
+        <div class="left">
+            <p>&nbsp;&nbsp;Copyright &copy; 2026 JFY International. All rights reserved.</p>
+        </div>
+        <div class="middle"></div>
+        <div class="right">
+            <p>Compiled by Bento</p>
+            <img src="../res/bento.png" />
+        </div>
+    </footer>
+    <script>
+        // The baseLevel is used to assign the search result pages.
+        var baseLevel = "../res".replace("res", "");
+    </script>
+    <script src="https://unpkg.com/lunr/lunr.js"></script>
+    <script src="../res/index.js"></script>
+    <script src="../res/files.js"></script>
+    <script src="../res/site.js"></script>
+
+    
+</body>
+</html>

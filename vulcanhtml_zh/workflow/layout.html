@@ -2,18 +2,20 @@
 <html>
 <head>
   <meta charset="utf-8">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../res/fonts/fonts.css">
   <link rel="stylesheet" href="../res/bento.css">
   <link rel="stylesheet" href="../res/site.css">
   <link rel="stylesheet" href="../res/tree.css">
   <link rel="stylesheet" href="../res/sibling.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
   <link rel="icon" type="image/x-icon" href="../img/flux-icon.png">
-  <title>编辑布局</title>
+  <title>编辑版式</title>
 </head>
 <body id="site-body" onload="sLoaded()">
+    <script>
+        // Restore the TOC panel state before first paint (default: collapsed).
+        try { if (localStorage.getItem("bento-toc") == "open") document.body.classList.add("toc-open"); } catch (e) { }
+    </script>
     <header id="site-header">
         <div id="header-logo"><img src="../img/logo.png" width="100" height="37" /></div>
         <div><p>TJS Cut-90 reference manual</p></div>
@@ -22,111 +24,96 @@
         <nav id="site-nav">
             <div class="treesite">
  <ul>
-  <li><button class="tree blank"></button><a href="../index.html">欢迎来到 TJS Cut-90</a></li>
+  <li><button class="tree blank"></button><a href="../Index.html">欢迎使用TJS Cut-90</a></li>
   <li>
    <button class="tree closed"></button>
-   <a href="../intro/index.html">介绍</a>
+   <a href="../Intro/Index.html">導言</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../intro/home.html">用户界面</a></li>
-    <li><button class="tree blank"></button><a href="../intro/workflow.html">工作流程</a></li>
-    <li><button class="tree blank"></button><a href="../intro/jog.html">机床操作</a></li>
-    <li><button class="tree blank"></button><a href="../intro/controlpanel.html">控制面板</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/Home.html">介面</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/Workflow.html">工作流程</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/Jog.html">機台操作</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/ControlPanel.html">控制面板</a></li>
    </ul>
   </li>
   <li>
    <button class="tree open"></button>
-   <a href="index.html">生产工作流程</a>
+   <a href="Index.html">制作工作流程</a>
    <ul>
-    <li><button class="tree blank"></button><a href="preparation.html">准备</a></li>
-    <li><button class="tree blank"></button><a href="create.html">创建</a></li>
-    <li><button class="tree blank"></button><a href="filemanager.html">文件管理</a></li>
-    <li><button class="tree blank"></button><a href="programs.html">选择程序</a></li>
-    <li><button class="tree blank"></button><a href="edit.html">编辑NC代码</a></li>
-    <li><button class="tree blank"></button><a href="laserfunct.html">编辑激光工艺</a></li>
-    <li><button class="tree blank"></button><a class="active" href="layout.html">编辑布局</a></li>
-    <li><button class="tree blank"></button><a href="simulation.html">模拟运行</a></li>
-    <li><button class="tree blank"></button><a href="offset.html">工作偏移</a></li>
-    <li><button class="tree blank"></button><a href="run.html">运行</a></li>
-    <li><button class="tree blank"></button><a href="reentry.html">重入</a></li>
+    <li><button class="tree blank"></button><a href="Preparation.html">Preparation</a></li>
+    <li><button class="tree blank"></button><a href="Create.html">创建</a></li>
+    <li><button class="tree blank"></button><a href="FileManager.html">文件管理</a></li>
+    <li><button class="tree blank"></button><a href="Programs.html">选择项目</a></li>
+    <li><button class="tree blank"></button><a href="Edit.html">编辑數控程式</a></li>
+    <li><button class="tree blank"></button><a href="LaserFunct.html">编辑激光製程</a></li>
+    <li><button class="tree blank"></button><a class="active" href="Layout.html">编辑版式</a></li>
+    <li><button class="tree blank"></button><a href="Simulation.html">模擬運行</a></li>
+    <li><button class="tree blank"></button><a href="Offset.html">工作抵消</a></li>
+    <li><button class="tree blank"></button><a href="Run.html">运行</a></li>
+    <li><button class="tree blank"></button><a href="Reentry.html">重新進入</a></li>
    </ul>
   </li>
   <li>
    <button class="tree closed"></button>
-   <a href="../ltt/index.html">激光工艺表（LTT）</a>
+   <a href="../LTT/Index.html">雷射製程資料表（LTT）</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../ltt/general.html">术语</a></li>
     <li>
      <button class="tree closed"></button>
-     <a href="../ltt/laserdata/index.html">激光数据项目</a>
+     <a href="../LTT/LaserData/Index.html">激光数据项</a>
      <ul class="hide">
-      <li><button class="tree blank"></button><a href="../ltt/laserdata/piercing.html">穿刺</a></li>
-      <li><button class="tree blank"></button><a href="../ltt/laserdata/multistage.html">多级穿刺</a></li>
-      <li><button class="tree blank"></button><a href="../ltt/laserdata/cutting.html">切割</a></li>
-      <li><button class="tree blank"></button><a href="../ltt/laserdata/special.html">特殊流程</a></li>
+      <li><button class="tree blank"></button><a href="../LTT/LaserData/Piercing.html">穿孔</a></li>
+      <li><button class="tree blank"></button><a href="../LTT/LaserData/Cutting.html">切割</a></li>
+      <li><button class="tree blank"></button><a href="../LTT/LaserData/Special.html">特殊處理</a></li>
      </ul>
     </li>
-    <li><button class="tree blank"></button><a href="../ltt/selection.html">修改激光数据</a></li>
-    <li><button class="tree blank"></button><a href="../ltt/export.html">LTT管理</a></li>
-    <li><button class="tree blank"></button><a href="../ltt/rampcycles.html">斜坡循环</a></li>
-    <li><button class="tree blank"></button><a href="../ltt/flyline.html">FlyLine</a></li>
-    <li><button class="tree blank"></button><a href="../ltt/dca.html">加速度控制（DCA）</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/Selection.html">修改激光数据</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/Export.html">LTT管理层</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/Rampcycles.html">Ramp Cycles</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/DCA.html">加速度控制（DCA）</a></li>
    </ul>
   </li>
   <li>
    <button class="tree closed"></button>
-   <a href="../technology/index.html">工艺功能</a>
+   <a href="../Controls/Index.html">控制</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../technology/vaporize.html">蒸发板材</a></li>
-    <li><button class="tree blank"></button><a href="../technology/nano.html">纳米连接</a></li>
-    <li><button class="tree blank"></button><a href="../technology/pierceline.html">PierceLine探针</a></li>
-    <li><button class="tree blank"></button><a href="../technology/frog.html">蛙跳</a></li>
-    <li><button class="tree blank"></button><a href="../technology/cuttingtools.html">切割工具</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/LubricationCycle.html">潤滑週期</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/Protective.html">保護鏡片監控</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/ScrapCut.html">废料切割</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/SheetOrigin.html">转到工作表起始位置</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/HeightSensorCal.html">高度传感器校準</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/NozzleCentre.html">噴嘴中心</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/TargetShot.html">瞄准射击</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/GasPurge.html">氣體吹噴</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/HCManualSet.html">HC 手动设定点</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/ParkPosition.html">转至驻车位置</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/NozzleClean.html">噴嘴清潔與高度传感器校準</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/EdgeDetection.html">边缘辨識</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/FocusComb.html">梳形焦點</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/FocalDistance.html">焦點位置</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/PilotDiodePos.html">导向二極體定位</a></li>
    </ul>
   </li>
   <li>
    <button class="tree closed"></button>
-   <a href="../controls/index.html">控制</a>
+   <a href="../ProductionPlan/Index.html">生產計劃</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../controls/lubricationcycle.html">润滑循环</a></li>
-    <li><button class="tree blank"></button><a href="../controls/protective.html">玻璃保护片监控</a></li>
-    <li><button class="tree blank"></button><a href="../controls/scrapcut.html">废料切割</a></li>
-    <li><button class="tree blank"></button><a href="../controls/sheetorigin.html">转到板材原点</a></li>
-    <li><button class="tree blank"></button><a href="../controls/heightsensorcal.html">高度探针校准</a></li>
-    <li><button class="tree blank"></button><a href="../controls/nozzlecentre.html">喷嘴中心</a></li>
-    <li><button class="tree blank"></button><a href="../controls/targetshot.html">目标射击</a></li>
-    <li><button class="tree blank"></button><a href="../controls/gaspurge.html">冲刷气体</a></li>
-    <li><button class="tree blank"></button><a href="../controls/hcmanualset.html">HC手动设定点</a></li>
-    <li><button class="tree blank"></button><a href="../controls/parkposition.html">转到停机位置</a></li>
-    <li><button class="tree blank"></button><a href="../controls/nozzleclean.html">喷嘴清洁和高度探针校准</a></li>
-    <li><button class="tree blank"></button><a href="../controls/edgedetection.html">边缘检测</a></li>
-    <li><button class="tree blank"></button><a href="../controls/focuscomb.html">焦点梳</a></li>
-    <li><button class="tree blank"></button><a href="../controls/focaldistance.html">焦距</a></li>
-    <li><button class="tree blank"></button><a href="../controls/pilotdiodepos.html">引导二极管定位</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Create.html">制定生產計劃</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Lock.html">更改</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Run.html">運行生產規劃</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Loading.html">图纸加载</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Material.html">材料库存</a></li>
    </ul>
   </li>
+  <li><button class="tree blank"></button><a href="../DropnCut/Index.html">SmartRemnant</a></li>
   <li>
    <button class="tree closed"></button>
-   <a href="../productionplan/index.html">生产计划</a>
+   <a href="../Troubleshooting/Index.html">故障排除</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../productionplan/create.html">创建生产计划</a></li>
-    <li><button class="tree blank"></button><a href="../productionplan/lock.html">修改</a></li>
-    <li><button class="tree blank"></button><a href="../productionplan/run.html">运行生产计划</a></li>
-    <li><button class="tree blank"></button><a href="../productionplan/sequence.html">运行顺序</a></li>
-    <li><button class="tree blank"></button><a href="../productionplan/loading.html">板材装载</a></li>
-    <li><button class="tree blank"></button><a href="../productionplan/material.html">材料库存</a></li>
+    <li><button class="tree blank"></button><a href="../Troubleshooting/Collisions.html">频繁的碰撞</a></li>
+    <li><button class="tree blank"></button><a href="../Troubleshooting/WorkOffset.html">工作偏移量</a></li>
+    <li><button class="tree blank"></button><a href="../Troubleshooting/Extreme.html">极细微的轮廓</a></li>
    </ul>
   </li>
-  <li><button class="tree blank"></button><a href="../dropncut/index.html">SmartRemnant</a></li>
-  <li>
-   <button class="tree closed"></button>
-   <a href="../troubleshooting/index.html">故障排除</a>
-   <ul class="hide">
-    <li><button class="tree blank"></button><a href="../troubleshooting/collisions.html">频繁碰撞</a></li>
-    <li><button class="tree blank"></button><a href="../troubleshooting/workoffset.html">工作偏移</a></li>
-    <li><button class="tree blank"></button><a href="../troubleshooting/extreme.html">极小轮廓</a></li>
-   </ul>
-  </li>
-  <li><button class="tree blank"></button><a href="../impressum.html">版本说明</a></li>
+  <li><button class="tree blank"></button><a href="../Impressum.html">公司信息</a></li>
  </ul>
 </div>
 
@@ -139,47 +126,49 @@
   </button>
  </div>
  <div>
-  <a href="index.html">生产工作流程</a>
+  <a href="Index.html">制作工作流程</a>
  </div>
  <div>/</div>
  <div>
-  <a href="layout.html">编辑布局</a>
+  <a href="Layout.html">编辑版式</a>
  </div>
 </nav>
 
             <div id="site-crumb-below">
                 <div id="site-toc-left">
                     <article id="article">
-                        <h1>编辑布局</h1>
+                        <h1>编辑版式</h1>
 <div id="preamble">
 <div class="sectionbody">
 <div class="paragraph">
-<p>TJS Cut-90 支持 Flux 的 FXLYT 格式。使用 FXLYT 文件的好处在于它具有灵活性，操作员可以用此类文件做的工作比用固化的 DIN 文件多得多。
-用户需要选择一个布局文件，然后按编辑转到编辑布局页面。它有五个选项，如下所示：</p>
+<p>TJS Cut-90支持Flux的FXLYT格式。使用FXLYT文件的优势在于其可塑性强，操作員利用此类文件所能实现的功能，远比使用經淬火處理的DIN文件要多得多。</p>
+</div>
+<div class="paragraph">
+<p>用户需要选择一个布局文件，然后点击“编辑”进入“编辑布局”页面。该页面包含以下五个選項：</p>
 </div>
 <div class="ulist">
 <ul>
 <li>
-<p>零件</p>
+<p><strong>Part</strong></p>
 </li>
 <li>
-<p>轮廓</p>
+<p><strong>Contour</strong></p>
 </li>
 <li>
-<p>装备</p>
+<p><strong>Tooling</strong></p>
 </li>
 <li>
-<p>骨架</p>
+<p><strong>Skeleton</strong></p>
 </li>
 <li>
-<p>顺序</p>
+<p><strong>Sequence</strong></p>
 </li>
 </ul>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="_零件">零件</h2>
+<h2 id="_part">Part</h2>
 <div class="sectionbody">
 <div class="imageblock">
 <div class="content">
@@ -187,60 +176,60 @@
 </div>
 </div>
 <div class="paragraph">
-<p><span class="image right"><img src="img/image22.png" alt="Move dialog" width="85"></span></p>
+<p><strong>add</strong>：用户可以在布局中添加 DXF 零件。</p>
 </div>
 <div class="paragraph">
-<p><strong>添加：</strong> 用户可以在布局中添加DXF零件。</p>
+<p><strong>Move</strong>：可使用此選項移動布局中選中的部分。</p>
 </div>
 <div class="paragraph">
-<p><strong>移动：</strong> 可以使用此选项移动布局中的选定零件。</p>
+<p><span class="image"><img src="img/image22.png" alt="Move dialog" width="85"></span></p>
 </div>
 <div class="olist arabic">
 <ol class="arabic">
 <li>
-<p>向左移动：零件向左移动。</p>
+<p><strong>move left</strong>：该部件向左移动。</p>
 </li>
 <li>
-<p>向右移动：零件向右移动。</p>
+<p><strong>move right</strong>：该部件向右移动。</p>
 </li>
 <li>
-<p>上移：零件移至顶部。</p>
+<p><strong>move up</strong>：该部分移至上緣。</p>
 </li>
 <li>
-<p>下移：零件移到底部。</p>
+<p><strong>move down</strong>：该部分移至下緣。</p>
 </li>
 </ol>
 </div>
 <div class="paragraph">
-<p>零件移动的量取决于所选的步长。</p>
+<p>零件的移动量取决于所选的<strong>step size</strong>。</p>
 </div>
 <div class="paragraph">
-<p><span class="image right"><img src="img/image23.png" alt="Rotate dialog" width="85"></span></p>
+<p><strong>Rotate</strong>：使用此選項可旋轉布局中選中的部分。</p>
 </div>
 <div class="paragraph">
-<p><strong>旋转：</strong> 可以使用此选项旋转布局中的选定零件。</p>
+<p><span class="image"><img src="img/image23.png" alt="Rotate dialog" width="85"></span></p>
 </div>
 <div class="olist arabic">
 <ol class="arabic">
 <li>
-<p>向右旋转90度：零件沿顺时针方向旋转90度。</p>
+<p><strong>rotate 90° right</strong>：该部件顺时针旋轉90度。</p>
 </li>
 <li>
-<p>向左旋转90度：零件沿逆时针方向旋转90度。</p>
+<p><strong>rotate 90° left</strong>：该部件沿逆时针方向旋轉90度。</p>
 </li>
 <li>
-<p>向右旋转：零件顺时针旋转。</p>
+<p><strong>rotate right</strong>：该部件顺时针旋轉。</p>
 </li>
 <li>
-<p>向左旋转：零件逆时针旋转。</p>
+<p><strong>rotate left</strong>：该部件沿逆时针方向旋轉。</p>
 </li>
 </ol>
 </div>
 <div class="paragraph">
-<p>零件旋转的量取决于所选的步长。</p>
+<p>该部件的旋轉角度取决于所选的<strong>step size</strong>。</p>
 </div>
 <div class="paragraph">
-<p><strong>步长：</strong> 基于为移动和旋转的“小”、“中”和“大”给定的值，零件将相应地移动和旋转。用户可以根据自己的偏好编辑值。</p>
+<p><strong>step size</strong>：根据“移动”和“旋轉”中“小”、“中”和“大”的设定值，零件将相应地进行移动和旋轉。用户可根据个人喜好编辑这些数值。</p>
 </div>
 <div class="imageblock">
 <div class="content">
@@ -248,8 +237,8 @@
 </div>
 </div>
 <div class="paragraph">
-<p><strong>切换：</strong> 用户可以选择任何一个零件，然后单击切换选项以选择所有其他剩余零件。通过单击相应的零件可以选择多个零件。取消选择可以通过单击所选零件来完成。
-然后可以一起移动、旋转或删除。</p>
+<p><strong>toggle</strong>：用户可选中任意一个部件，然后点击“toggle”選項以选中所有其余部件。点击相应部件即可选中多个部件。点击已选中的部件即可取消选中。
+这样就可以将它们一起移动、旋轉或刪除。</p>
 </div>
 <div class="imageblock">
 <div class="content">
@@ -257,7 +246,7 @@
 </div>
 </div>
 <div class="paragraph">
-<p><strong>删除：</strong> 用户可以通过选择删除零件。在弹出窗口中单击“是”以删除。</p>
+<p><strong>Delete</strong>：用户可根据选定范围Delete该部分。在弹出窗口中点击“是”即可刪除。</p>
 </div>
 <div class="imageblock">
 <div class="content">
@@ -265,10 +254,12 @@
 </div>
 </div>
 <div class="paragraph">
-<p><strong>重新排样：</strong> 用户可以使用重新排样选项将布局中的所有零件排样。</p>
+<p><strong>Renest</strong>：用户可使用Renest選項將布局中的所有零件進行嵌套。</p>
 </div>
 <div class="paragraph">
-<p><strong>零件设置：</strong> 用户可以使用此选项更改板材大小、板材边距、轧制方向和零件间隙。</p>
+<p><strong>Part settings</strong>：用户可以使用此選項來更改
+<strong>Sheet size</strong>, <strong>Sheet margin</strong>,
+<strong>Rolling direction</strong>（滚动方向）和 <strong>Part gap</strong>（零件间隙）。</p>
 </div>
 <div class="imageblock">
 <div class="content">
@@ -276,8 +267,54 @@
 </div>
 </div>
 <div class="paragraph">
-<p><strong>激光数据库：</strong> 用户可以使用此选项更改激光数据页面，
-包含材料、厚度、喷嘴直径、气体类型、加工处理和薄膜。</p>
+<p><strong>Vaporize</strong>在處理覆箔金屬板之前會先去除箔層。此操作可直接在機台上的TJS Cut-90中完成。</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+“汽化器”選項僅適用於 <strong>FXLYT</strong> 文件格式。
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>要控制“汽化器”選項，请转到编辑页面：</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>选择<strong>Edit</strong>→<strong>part</strong>→
+<strong>settings</strong> &#8594; <strong>Vaporize</strong></p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>共有四种模式类型：</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>None</strong></p>
+</li>
+<li>
+<p><strong>Pierce</strong>（仅使刺穿点汽化）</p>
+</li>
+<li>
+<p><strong>Pierce &amp; approach</strong>（汽化器 Pierce &amp; 駛至）</p>
+</li>
+<li>
+<p><strong>Full laser path</strong>（汽化器全雷射軌跡）</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p><strong>Laser database</strong>：用户可使用此選項更改激光数据页面，该页面包含<strong>Material</strong>、<strong>Thickness</strong>、
+<strong>Nozzle Diameter</strong>, <strong>Gas type</strong>,
+<strong>Treatment</strong>和<strong>Film</strong>。</p>
 </div>
 <div class="paragraph">
 <p><span class="image"><img src="img/image28.jpg" alt="Laser database dialog" width="400"></span></p>
@@ -285,53 +322,49 @@
 </div>
 </div>
 <div class="sect1">
-<h2 id="_轮廓">轮廓</h2>
+<h2 id="_contour">Contour</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>在此页面中，用户可以选择轮廓，然后使用这些选项进行编辑。</p>
+<p>在此页面中，用户可以选择等高线，然后使用这些選項进行编辑。</p>
 </div>
 <div class="paragraph">
 <p><span class="image"><img src="img/image29.png" alt="Contour Edit option" width="275"></span></p>
 </div>
-<div class="ulist">
-<ul>
-<li>
-<p><strong>微连接：</strong>
-用户需要在选择以下任何选项之前先选择轮廓：</p>
+<div class="paragraph">
+<p><strong>Microjoint</strong>:
+用户在选择以下任何選項之前，需要先选择轮廓：</p>
+</div>
 <div class="olist arabic">
 <ol class="arabic">
 <li>
-<p>确保微连接：如果所选轮廓已有一个或多个微连接，则不执行操作；否则，插入一个微连接。</p>
+<p><strong>Ensure Microjoint</strong>：如果所选轮廓已经包含一个或多个微連，则不执行任何操作；否则，插入一个微連。</p>
 </li>
 <li>
-<p>添加微连接：此选项将多个微连接添加到所选轮廓。</p>
+<p><strong>Add microjoint</strong>：此選項可在选定的轮廓上添加多个微連。</p>
 </li>
 <li>
-<p>减少微连接：此选项可减少所选轮廓的微连接。</p>
+<p><strong>Reduce microjoint</strong>：此選項可縮小所選輪廓的微連。</p>
 </li>
 <li>
-<p>突出显示微连接：此选项突出显示布局中的微连接。</p>
+<p><strong>Highlight microjoint</strong>：此選項可突出顯示布局中的微連。</p>
 </li>
 </ol>
 </div>
-</li>
-<li>
-<p><strong>废料切割：</strong> 用户需要选择内轮廓以执行以下选项：</p>
+<div class="paragraph">
+<p><strong>Scrap cut</strong>：用户需要选择內輪廓才能执行以下選項：</p>
+</div>
 <div class="olist arabic">
 <ol class="arabic">
 <li>
-<p>创建废料切割：此选项用于创建废料切割。</p>
+<p><strong>create scrap cut</strong>：此選項用于創建切削廢料。</p>
 </li>
 <li>
-<p>删除废料切割：此选项删除所选的废料切割。</p>
+<p><strong>Delete scrap cut</strong>：此選項用于刪除所選的廢料切割。</p>
 </li>
 </ol>
 </div>
-</li>
-<li>
-<p><strong>轮廓设置</strong>：此选项用于更改微连接宽度、废料切割网格尺寸和废料切割进刀长度。</p>
-</li>
-</ul>
+<div class="paragraph">
+<p><strong>Contour settings</strong>：此選項用于更改微連寬度、廢料切割網格尺寸和廢料切割進給長度。</p>
 </div>
 <div class="imageblock">
 <div class="content">
@@ -341,29 +374,21 @@
 </div>
 </div>
 <div class="sect1">
-<h2 id="_装备">装备</h2>
+<h2 id="_tooling">Tooling</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>使用此选项，用户可以将进刀移动到目标点，并可以通过选择轮廓来编辑装备参数。</p>
+<p>使用此選項，用戶可將進給路徑移動到目標點，並通過選擇輪廓來編輯刀具參數。</p>
 </div>
-<div class="ulist">
-<ul>
-<li>
-<p><strong>移动进刀：</strong> 此选项用于通过选择进刀点并移动到新的目标点来移动进刀。</p>
-</li>
-</ul>
+<div class="paragraph">
+<p><strong>Move approach</strong>：此選項用于移動進近線，方法是選擇進近點并將其移動到新的目標點。</p>
 </div>
 <div class="imageblock">
 <div class="content">
 <img src="img/image33.jpg" alt="Move approach option" width="75">
 </div>
 </div>
-<div class="ulist">
-<ul>
-<li>
-<p><strong>激光切割：</strong> 通过选择装备，对话框打开。用户可以更改激光装备。</p>
-</li>
-</ul>
+<div class="paragraph">
+<p><strong>Laser cut</strong>：选择裝備后，将弹出對話視窗。用户可以更改激光裝備。</p>
 </div>
 <div class="imageblock">
 <div class="content">
@@ -373,105 +398,97 @@
 <div class="ulist">
 <ul>
 <li>
-<p>用户可以将切割方向从顺时针翻转到逆时针，反之亦然。</p>
+<p>用户可以将切割方向从顺时针建立鏡像为逆时针，反之亦然。</p>
 </li>
 <li>
-<p>根据要求选择穿刺类型。</p>
+<p>根据前提條件选择刺穿方式。</p>
 </li>
 <li>
-<p>根据要求选择切割条件。</p>
+<p>根据前提條件选择切削条件。</p>
 </li>
 <li>
-<p>根据要求更改进刀参数——长度、半径和角度。</p>
+<p>根據前提條件更改進刀參數——<strong>Length</strong>、<strong>Radius</strong> 和 <strong>Angle</strong>。</p>
 </li>
 <li>
-<p>启用/禁用微连接并根据要求更改其宽度。</p>
+<p>根据前提條件启用/禁用微連，并更改其宽度。</p>
 </li>
 </ul>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="_骨架">骨架</h2>
+<h2 id="_skeleton">Skeleton</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>在此页面中，一旦创建板材切割从 <strong>设置</strong> 中启用，用户可以移动和删除切片线。</p>
+<p>在此页面中，只要在<strong>Settings</strong>中启用了“板料切割”，用户即可移动和刪除切片線條。</p>
 </div>
 <div class="paragraph">
-<p><span class="image"><img src="img/image35.png" alt="Skeleton options" width="80"></span>
-<span class="image"><img src="img/image36.jpeg" alt="Move slice line dialog" width="175"></span></p>
+<p><span class="image"><img src="img/image35.png" alt="Skeleton options" width="80"></span> <span class="image"><img src="img/image36.jpeg" alt="Move slice line dialog" width="175"></span></p>
 </div>
-<div class="ulist">
-<ul>
-<li>
-<p><strong>移动切片线：</strong> 用户需要启用创建板材切割选项来创建切片线，然后根据步长中给出的距离选择要向左或向右移动的切片线。</p>
-</li>
-<li>
-<p><strong>删除切片线：</strong> 用户需要选择切片线，然后使用删除切片线选项将其删除。</p>
-</li>
-<li>
-<p><strong>骨架设置：</strong></p>
-</li>
-</ul>
+<div class="paragraph">
+<p><strong>Move slice line</strong>：先创建剖切线，然后选中该剖切线，根据“步长”中指定的距离将其向左或向右移动。</p>
+</div>
+<div class="paragraph">
+<p><strong>Delete slice line</strong>：用户需要先选择切片線條，然后使用“刪除切片線條”選項将其刪除。</p>
+</div>
+<div class="paragraph">
+<p><strong>Skeleton settings</strong>:</p>
 </div>
 <div class="imageblock">
 <div class="content">
 <img src="img/image37.jpg" alt="Skeleton settings dialog" width="400">
 </div>
 </div>
+<div class="paragraph">
+<p><strong>Create sheet cut</strong>：是否必须对餘料骨架进行切片。</p>
+</div>
 <div class="ulist">
 <ul>
 <li>
-<p><strong>创建板材切割：</strong> 是否必须对残料骨架进行切片。</p>
+<p><strong>X 和 Y 间距：</strong>分别指垂直和水平切片線條之间的间距。</p>
 </li>
 <li>
-<p><strong>X 和 Y 间距</strong>：这是垂直和水平切块线之间的间距。</p>
+<p><strong>Create remainder sheet</strong>：启用或禁用“剩餘板材”，分别用于创建或刪除剩余板料切割件。</p>
 </li>
 <li>
-<p><strong>创建剩余板材：</strong> 启用或禁用剩余板材以相应地创建或删除残留物切割。</p>
+<p><strong>Minimum reminder sheet width</strong>：即使勾选了上述选项，也只有当板料切割后产生的未使用纸张宽度大于或等于此值时，才会添加最终切割线。</p>
 </li>
 <li>
-<p><strong>最小余料宽度</strong>：即使上述选项
-被选中，也只有在切割所创建的未使用板材的宽度
-大于或等于该值时，才会添加最终切割。</p>
+<p><strong>Final cut X offset</strong>：这是从工件加工区域的最右端到形成边角料的最终垂直切割线之间的距离。</p>
 </li>
 <li>
-<p><strong>最终切割 X 偏移</strong>：这是零件加工的最右边到创建余料的最终垂直切割的距离。</p>
+<p><strong>Process slice lines after all parts</strong>：启用此选项后，系统将先切割零件，然后切割板材。以下参数会影响每个切片切割的編程設定方式：</p>
 </li>
 <li>
-<p><strong>在所有零件之后加工切片线：</strong> 打开它将首先切割零件，然后是板材。以下参数会影响每个单独的切块切割进行编程的方式：</p>
+<p><strong>Microjoint gap at sheet edge</strong>：如果希望在切片切割面与板材边缘相交的点处保留一小段边条，请将此参数设置为大于零的值。</p>
 </li>
 <li>
-<p><strong>板料边缘的微接缝间隙</strong>：如果您希望在切块切割接触板料边缘的点位留下小搭边，请将此处设置为大于零的值。</p>
+<p><strong>Microjoint gap at part edge</strong>：如果希望在切片切割面接触零件边缘的点处保留一小段连接筋，请将此参数设置为大于零的值。</p>
 </li>
 <li>
-<p><strong>零件边缘的微接缝间隙</strong>：如果您希望在切块切割接触零件边缘的点位留下小搭边，请将此处设置为大于零的值。</p>
+<p><strong>Pierce distance from part edge</strong>：这是穿孔点到零件边缘的距离。</p>
 </li>
 <li>
-<p><strong>到零件边缘的穿刺距离：</strong> 这是穿刺点到零件边缘的距离。</p>
+<p><strong>Measure distance from sheet edge</strong>：该参数指定在距板材邊緣一定距离处，雷射頭高度被鎖定，且間距調節器被關閉。</p>
 </li>
 <li>
-<p><strong>到板材边缘的测量距离：</strong> 此参数标识板材边缘之前的距离，在此处激光头高度被锁定，间距调节器被关闭。</p>
-</li>
-<li>
-<p><strong>板料边缘后的超程量：</strong> 这是
-机头超出板料边缘的量，此时激光打开但间距调节器关闭。</p>
+<p><strong>Overtravel after sheet edge</strong>：这是在激光开启但間距調節器关闭的情况下，机头超出板材边缘的移动量。</p>
 </li>
 </ul>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="_顺序">顺序</h2>
+<h2 id="_sequence">Sequence</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>它显示了布局的切割顺序。</p>
+<p>它显示了该布局的裁切Sequence。</p>
 </div>
 <div class="paragraph">
-<p><strong>取消：</strong> 所做的所有更改都将丢失。将回到程序页面。</p>
+<p><strong>Cancel</strong>：所有已做的更改都将丢失。系统将返回“程序”页面。</p>
 </div>
 <div class="paragraph">
-<p><strong>保存：</strong> 保存所有更改。</p>
+<p><strong>Save</strong>：保存所有更改。</p>
 </div>
 <div class="imageblock">
 <div class="content">
@@ -488,28 +505,29 @@
  <h3>Contents</h3>
  <ul>
   <li level="1">
-   <a href="#_零件">零件</a>
+   <a href="#_part">Part</a>
   </li>
   <li level="1">
-   <a href="#_轮廓">轮廓</a>
+   <a href="#_contour">Contour</a>
   </li>
   <li level="1">
-   <a href="#_装备">装备</a>
+   <a href="#_tooling">Tooling</a>
   </li>
   <li level="1">
-   <a href="#_骨架">骨架</a>
+   <a href="#_skeleton">Skeleton</a>
   </li>
   <li level="1">
-   <a href="#_顺序">顺序</a>
+   <a href="#_sequence">Sequence</a>
   </li>
  </ul>
 </aside>
 
+                    <button id="toc-toggle" type="button" onclick="sTocToggle()" title="Show contents" aria-controls="site-toc" aria-expanded="false"><i class="fa fa-angle-double-left"></i></button>
                 </div>
             </div>
             <nav class="pagination">
- <span class="prev"><a href="laserfunct.html">编辑激光工艺</a></span>
- <span class="next"><a href="simulation.html">模拟运行</a></span>
+ <span class="prev"><a href="LaserFunct.html">编辑激光製程</a></span>
+ <span class="next"><a href="Simulation.html">模擬運行</a></span>
 </nav>
 
         </div>

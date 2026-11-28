@@ -1,0 +1,560 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="../res/fonts/fonts.css">
+  <link rel="stylesheet" href="../res/bento.css">
+  <link rel="stylesheet" href="../res/site.css">
+  <link rel="stylesheet" href="../res/tree.css">
+  <link rel="stylesheet" href="../res/sibling.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="icon" type="image/x-icon" href="../img/flux-icon.png">
+  <title>Redigera layout</title>
+</head>
+<body id="site-body" onload="sLoaded()">
+    <script>
+        // Restore the TOC panel state before first paint (default: collapsed).
+        try { if (localStorage.getItem("bento-toc") == "open") document.body.classList.add("toc-open"); } catch (e) { }
+    </script>
+    <header id="site-header">
+        <div id="header-logo"><img src="../img/logo.png" width="100" height="37" /></div>
+        <div><p>TJS Cut-90 reference manual</p></div>
+    </header>
+    <div id="site-main">
+        <nav id="site-nav">
+            <div class="treesite">
+ <ul>
+  <li><button class="tree blank"></button><a href="../Index.html">Välkommen till TJS Cut-90</a></li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../Intro/Index.html">Inledning</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../Intro/Home.html">Användarsnittställe</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/Workflow.html">Arbetsflöde</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/Jog.html">Maskinens drift</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/ControlPanel.html">Kontrollpanelen</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree open"></button>
+   <a href="Index.html">Produktionsflöde</a>
+   <ul>
+    <li><button class="tree blank"></button><a href="Preparation.html">Preparation</a></li>
+    <li><button class="tree blank"></button><a href="Create.html">Skapa</a></li>
+    <li><button class="tree blank"></button><a href="FileManager.html">Filhantering</a></li>
+    <li><button class="tree blank"></button><a href="Programs.html">Välj program</a></li>
+    <li><button class="tree blank"></button><a href="Edit.html">Redigera NC-program</a></li>
+    <li><button class="tree blank"></button><a href="LaserFunct.html">Redigera laserteknologi</a></li>
+    <li><button class="tree blank"></button><a class="active" href="Layout.html">Redigera layout</a></li>
+    <li><button class="tree blank"></button><a href="Simulation.html">Simuleringskörning</a></li>
+    <li><button class="tree blank"></button><a href="Offset.html">Arbetsavräkningar</a></li>
+    <li><button class="tree blank"></button><a href="Run.html">Kör</a></li>
+    <li><button class="tree blank"></button><a href="Reentry.html">Återaktivering</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../LTT/Index.html">Laserteknologitabell för skärning (LTT)</a>
+   <ul class="hide">
+    <li>
+     <button class="tree closed"></button>
+     <a href="../LTT/LaserData/Index.html">Laserdata-artikel</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../LTT/LaserData/Piercing.html">Piercing</a></li>
+      <li><button class="tree blank"></button><a href="../LTT/LaserData/Cutting.html">Skärning</a></li>
+      <li><button class="tree blank"></button><a href="../LTT/LaserData/Special.html">Särskilda processer</a></li>
+     </ul>
+    </li>
+    <li><button class="tree blank"></button><a href="../LTT/Selection.html">Redigera laserdata</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/Export.html">Laserteknologitabell för skärning</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/Rampcycles.html">Rampcykel</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/DCA.html">Acceleration control (DCA)</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../Controls/Index.html">Reglage</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../Controls/LubricationCycle.html">Smörjcykel</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/Protective.html">Skyddsglasövervakning</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/ScrapCut.html">Skrotklipp</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/SheetOrigin.html">Gå till arket ”Origin”</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/HeightSensorCal.html">Kalibrering av höjdsensor</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/NozzleCentre.html">Munstyckscentrum</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/TargetShot.html">Målskott</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/GasPurge.html">Gasspolning</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/HCManualSet.html">HC-manuell börvärdesinställning</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/ParkPosition.html">Gå till parkeringsposition</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/NozzleClean.html">Rengöring av dysa och kalibrering av höjdsensorn</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/EdgeDetection.html">Kantidentifiering</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/FocusComb.html">Fokuskam</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/FocalDistance.html">Brännvidd</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/PilotDiodePos.html">Placering av pilotdioden</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../ProductionPlan/Index.html">Produktionsplan</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Create.html">Skapa en produktionsplan</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Lock.html">Ändring</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Run.html">Kör en produktionsplan</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Loading.html">Inläsning av ark</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Material.html">Materiallager</a></li>
+   </ul>
+  </li>
+  <li><button class="tree blank"></button><a href="../DropnCut/Index.html">SmartRemnant</a></li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../Troubleshooting/Index.html">Felsökning</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../Troubleshooting/Collisions.html">Ofta förekommande kollisioner</a></li>
+    <li><button class="tree blank"></button><a href="../Troubleshooting/WorkOffset.html">Arbetsförskjutning</a></li>
+    <li><button class="tree blank"></button><a href="../Troubleshooting/Extreme.html">Extremt små konturer</a></li>
+   </ul>
+  </li>
+  <li><button class="tree blank"></button><a href="../Impressum.html">Företagsinformation</a></li>
+ </ul>
+</div>
+
+        </nav>
+        <div id="site-nav-right">
+            <nav id="site-crumb">
+ <div>
+  <button>
+   <img src="../res/home.png">
+  </button>
+ </div>
+ <div>
+  <a href="Index.html">Produktionsflöde</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="Layout.html">Redigera layout</a>
+ </div>
+</nav>
+
+            <div id="site-crumb-below">
+                <div id="site-toc-left">
+                    <article id="article">
+                        <h1>Redigera layout</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>TJS Cut-90 stöder FXLYT-formatet från Flux. Fördelen med att använda FXLYT-filer är att de är flexibla och att operatören kan göra mycket mer med sådana filer än med härdade DIN-filer.</p>
+</div>
+<div class="paragraph">
+<p>Användaren måste välja en layoutfil och sedan klicka på ”Redigera” för att komma till sidan ”Redigera layout”. Där finns fem optioner enligt nedan:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Part</strong></p>
+</li>
+<li>
+<p><strong>Contour</strong></p>
+</li>
+<li>
+<p><strong>Tooling</strong></p>
+</li>
+<li>
+<p><strong>Skeleton</strong></p>
+</li>
+<li>
+<p><strong>Sequence</strong></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_part">Part</h2>
+<div class="sectionbody">
+<div class="imageblock">
+<div class="content">
+<img src="img/image21.png" alt="Layout part page" width="850">
+</div>
+</div>
+<div class="paragraph">
+<p><strong>add</strong>: Användaren kan lägga till DXF-delar i layouten.</p>
+</div>
+<div class="paragraph">
+<p><strong>Move</strong> (Flytta): Den väljda delen i layouten kan flyttas med hjälp av den här optionen.</p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="img/image22.png" alt="Move dialog" width="85"></span></p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>move left</strong>: Delen flyttas åt vänster.</p>
+</li>
+<li>
+<p><strong>move right</strong>: Delen förflyttas åt höger.</p>
+</li>
+<li>
+<p><strong>move up</strong>: Delen flyttas upp till övre kanten.</p>
+</li>
+<li>
+<p><strong>move down</strong>: Delen flyttas till underkanten.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>Hur mycket delen förflyttas beror på den väljade <strong>step size</strong>.</p>
+</div>
+<div class="paragraph">
+<p><strong>Rotate</strong>: Den väljda delen i layouten kan vridas med hjälp av den här optionen.</p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="img/image23.png" alt="Rotate dialog" width="85"></span></p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>rotate 90° right</strong> (vrida 90° åt höger): Delen vridas 90 grader medurs.</p>
+</li>
+<li>
+<p><strong>rotate 90° left</strong>: Delen vrider sig 90 grader moturs.</p>
+</li>
+<li>
+<p><strong>rotate right</strong> (vrider åt höger): Delen vrider medurs.</p>
+</li>
+<li>
+<p><strong>rotate left</strong> (vrida åt vänster): Delen vrids moturs.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>Hur mycket delen vridser beror på den väljade <strong>step size</strong>.</p>
+</div>
+<div class="paragraph">
+<p><strong>step size</strong>: Utifrån de värden som anges för ”Small”, ”Medium” och ”Large” för funktionerna ”Move” och ”Rotate” kommer delen att flyttas och vridas i enlighet därmed. Användaren kan ändra värdet efter egna önskemål.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="img/image24.jpg" alt="Step size dialog" width="350">
+</div>
+</div>
+<div class="paragraph">
+<p><strong>toggle</strong>:  Användaren kan välja en valfri del och klicka på optionen ”toggle” för att välja alla övriga delar. Man kan välja flera delar genom att klicka på respektive del. För att avmarkera delarna klickar man på de väljda delarna.
+Då kan de flyttas, vridas eller raderas samtidigt.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="img/image25.png" alt="Toggle function" width="850">
+</div>
+</div>
+<div class="paragraph">
+<p><strong>Delete</strong>: Användaren kan Delete den delen enligt det valda området. Klicka på JA i popup-fönstret för att radera.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="img/image26.jpg" alt="Delete popup" width="300">
+</div>
+</div>
+<div class="paragraph">
+<p><strong>Renest</strong>: Användaren kan använda optionen Renest för att kapsla in alla delar i layouten.</p>
+</div>
+<div class="paragraph">
+<p><strong>Part settings</strong> (Delinställningar): Användaren kan använda den här optionen för att utföra en ändring
+<strong>Sheet size</strong>, <strong>Sheet margin</strong>,
+<strong>Rolling direction</strong> och <strong>Part gap</strong>.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="img/image27.jpg" alt="Settings dialog" width="300">
+</div>
+</div>
+<div class="paragraph">
+<p><strong>Vaporize</strong> tar bort folielagret innan plåt med foliebeläggning bearbetas. Detta kan göras direkt i TJS Cut-90, direkt på maskinen.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+Optionen ”vaporize” gäller endast för filformatet <strong>FXLYT</strong>.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>För att aktivera optionen ”förångare” går du till redigeringssidan:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Välj ”<strong>Edit</strong>” (Redigera) &#8594; ”<strong>part</strong>” (del) &#8594;
+<strong>settings</strong> &#8594; <strong>Vaporize</strong></p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Det finns fyra olika lägen:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>None</strong></p>
+</li>
+<li>
+<p><strong>Pierce</strong> (endast förångning av piercingspunkterna)</p>
+</li>
+<li>
+<p><strong>Pierce &amp; approach</strong> (Förångare och närvaro)</p>
+</li>
+<li>
+<p><strong>Full laser path</strong> (Förångare med full laser)</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p><strong>Laser database</strong>: Användaren kan använda denna option för att göra en ändring på sidan med laserdata, som innehåller <strong>Material</strong>, <strong>Thickness</strong>,
+<strong>Nozzle Diameter</strong>, <strong>Gas type</strong>,
+<strong>Treatment</strong> och <strong>Film</strong>.</p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="img/image28.jpg" alt="Laser database dialog" width="400"></span></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_contour">Contour</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>På den här sidan kan användaren välja konturerna och sedan använda dessa optioner för att redigera dem.</p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="img/image29.png" alt="Contour Edit option" width="275"></span></p>
+</div>
+<div class="paragraph">
+<p><strong>Microjoint</strong>:
+Användaren måste välja konturen innan hen väljer något av alternativen nedan:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>Ensure Microjoint</strong>: Om en väljda kontur redan har en eller flera microjoints, gör ingenting; i annat fall infoga en microjoint.</p>
+</li>
+<li>
+<p><strong>Add microjoint</strong> (Lägg till mikrofogar):  Med den här optionen läggs flera mikrofogar till den väljda konturen.</p>
+</li>
+<li>
+<p><strong>Reduce microjoint</strong>: Det här alternativet minskar microjointen för den väljda konturen.</p>
+</li>
+<li>
+<p><strong>Highlight microjoint</strong>: Det här alternativet framhäver microjointarna i layouten.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p><strong>Scrap cut</strong>: Användaren måste välja den inrekontur för att kunna utföra följande optioner:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>create scrap cut</strong>: Denna option används för att skapa skrotklipp.</p>
+</li>
+<li>
+<p><strong>Delete scrap cut</strong>: Med den här optionen raderas den väljda skrotbiten.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p><strong>Contour settings</strong> (Konturinställningar): Det här alternativet används för att utföra ändringar i bredden på mikrofogarna, storleken på skärrutnätet och körlängden för skärningen.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="img/image32.jpg" alt="Contour settings dialog" width="400">
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_tooling">Tooling</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Med det här alternativet kan användaren flytta inflygningen till den önskade målpunkten och redigera verktygsparametrarna genom att välja konturen.</p>
+</div>
+<div class="paragraph">
+<p><strong>Move approach</strong>: Det här alternativet används för att flytta inflygningsvägen genom att välja framkörningspunkten och flytta den till den nya målpunkten.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="img/image33.jpg" alt="Move approach option" width="75">
+</div>
+</div>
+<div class="paragraph">
+<p><strong>Laser cut</strong>: När du väljer verktyg öppnas en dialogruta. Användaren kan göra ändringar i laserverktygen.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="img/image34.png" alt="Laser cut dialogue" width="850">
+</div>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Användaren kan utföra en spegling av skärriktningen från medurs till moturs eller tvärtom.</p>
+</li>
+<li>
+<p>Välj typ av insticksätt utifrån förutsättningarna.</p>
+</li>
+<li>
+<p>Välj skärparametrar utifrån de olika förutsättningarna.</p>
+</li>
+<li>
+<p>Utföra ändringar i inflygningsparametrarna – <strong>Length</strong>, <strong>Radius</strong> och <strong>Angle</strong> – utifrån de uppställda förutsättningarna.</p>
+</li>
+<li>
+<p>Aktivera/inaktivera microjointen och utföra en ändring i dess bredd baserat på förutsättningarna.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_skeleton">Skeleton</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>På den här sidan kan användaren flytta och ta bort skärlinjer så snart funktionen ”Skapa arkavskärning” har aktiverats under ”<strong>Settings</strong>”.</p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="img/image35.png" alt="Skeleton options" width="80"></span> <span class="image"><img src="img/image36.jpeg" alt="Move slice line dialog" width="175"></span></p>
+</div>
+<div class="paragraph">
+<p><strong>Move slice line</strong> (Flytta snittlinje): Skapa snittlinjen och välj den sedan för att flytta den åt vänster eller höger med det avstånd som anges i stegsmåttet.</p>
+</div>
+<div class="paragraph">
+<p><strong>Delete slice line</strong>: Användaren måste välja snittlinjen och sedan ta bort den med hjälp av optionen ”delete slice line”.</p>
+</div>
+<div class="paragraph">
+<p><strong>Skeleton settings</strong>:</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="img/image37.jpg" alt="Skeleton settings dialog" width="400">
+</div>
+</div>
+<div class="paragraph">
+<p><strong>Create sheet cut</strong>: Om restgitteret för arket ska delas upp eller inte.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>X- och Y-avstånd:</strong> Detta är avståndet mellan de vertikala respektive horisontella snittlinjerna.</p>
+</li>
+<li>
+<p><strong>Create remainder sheet</strong>: Aktivera eller inaktivera restplåten för att skapa respektive ta bort restbitar.</p>
+</li>
+<li>
+<p><strong>Minimum reminder sheet width</strong> (Minsta bredd på restark): Även om ovanstående alternativ är markerat kommer en slutlig skärning endast att läggas till om bredden på det oanvända arket som skapas genom skärningen är större än eller lika med detta värde.</p>
+</li>
+<li>
+<p><strong>Final cut X offset</strong>: Detta är avståndet från den yttersta högra kanten av verktyget till det sista vertikala snittet som skapar restplåten.</p>
+</li>
+<li>
+<p><strong>Process slice lines after all parts</strong> (Bearbeta skivlinjer efter alla detaljer): Om denna funktion aktiveras skärs först detaljerna och därefter plåten. Följande parametrar påverkar hur varje enskild skivskärning programmeras:</p>
+</li>
+<li>
+<p><strong>Microjoint gap at sheet edge</strong> (Spalt vid arkets kant): Ställ in detta värde till ett tal större än noll om du vill att en liten remsa ska finnas kvar vid de ställen där skäret vidrör arkets kant.</p>
+</li>
+<li>
+<p><strong>Microjoint gap at part edge</strong> (Spalt vid komponentkanten): Ställ in detta värde till ett tal större än noll om du vill att en liten förbindningsremsa ska finnas kvar vid de punkter där snittet vidrör komponentkanten.</p>
+</li>
+<li>
+<p><strong>Pierce distance from part edge</strong> (Avstånd mellan genomborrningspunkten och detaljens kant): Detta är avståndet mellan genomborrningspunkten och detaljens kant.</p>
+</li>
+<li>
+<p><strong>Measure distance from sheet edge</strong> (Mät kantavståndet från arkets kant): Denna parameter anger det avstånd före arkets kant där laserhuvudets konstruktionshöjd låses och avståndsregleringen stängs av.</p>
+</li>
+<li>
+<p><strong>Overtravel after sheet edge</strong> (Överförflyttning efter arkets kant): Detta är det avstånd som maskinhuvudet förflyttar sig bortom arkets kant när lasern är påslagen men avståndsregleringen är avstängd.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_sequence">Sequence</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Den visar klippSequencen för layouten.</p>
+</div>
+<div class="paragraph">
+<p><strong>Cancel</strong>era: Alla ändringar som har gjorts kommer att gå förlorade. Du kommer att återgå till programsidan.</p>
+</div>
+<div class="paragraph">
+<p><strong>Save</strong> (Spara): Spara alla ändringar.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="img/image38.png" alt="Sequence page" width="850">
+</div>
+</div>
+</div>
+</div>
+
+                    </article>
+                </div>
+                <div id="site-toc-holder">
+                    <aside id="site-toc">
+ <h3>Contents</h3>
+ <ul>
+  <li level="1">
+   <a href="#_part">Part</a>
+  </li>
+  <li level="1">
+   <a href="#_contour">Contour</a>
+  </li>
+  <li level="1">
+   <a href="#_tooling">Tooling</a>
+  </li>
+  <li level="1">
+   <a href="#_skeleton">Skeleton</a>
+  </li>
+  <li level="1">
+   <a href="#_sequence">Sequence</a>
+  </li>
+ </ul>
+</aside>
+
+                    <button id="toc-toggle" type="button" onclick="sTocToggle()" title="Show contents" aria-controls="site-toc" aria-expanded="false"><i class="fa fa-angle-double-left"></i></button>
+                </div>
+            </div>
+            <nav class="pagination">
+ <span class="prev"><a href="LaserFunct.html">Redigera laserteknologi</a></span>
+ <span class="next"><a href="Simulation.html">Simuleringskörning</a></span>
+</nav>
+
+        </div>
+        <div id="searchbox">
+          <input id="searchinput" type="search" placeholder="Search... (Key: F)" autocomplete="false" size="30" />
+          <ul id="results"></ul>
+        </div>
+    </div>
+    <footer id="site-footer">
+        <div class="left">
+            <p>&nbsp;&nbsp;Copyright &copy; 2026 JFY International. All rights reserved.</p>
+        </div>
+        <div class="middle"></div>
+        <div class="right">
+            <p>Compiled by Bento</p>
+            <img src="../res/bento.png" />
+        </div>
+    </footer>
+    <script>
+        // The baseLevel is used to assign the search result pages.
+        var baseLevel = "../res".replace("res", "");
+    </script>
+    <script src="https://unpkg.com/lunr/lunr.js"></script>
+    <script src="../res/index.js"></script>
+    <script src="../res/files.js"></script>
+    <script src="../res/site.js"></script>
+
+    
+</body>
+</html>

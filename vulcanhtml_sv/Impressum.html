@@ -1,0 +1,234 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="res/fonts/fonts.css">
+  <link rel="stylesheet" href="res/bento.css">
+  <link rel="stylesheet" href="res/site.css">
+  <link rel="stylesheet" href="res/tree.css">
+  <link rel="stylesheet" href="res/sibling.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="icon" type="image/x-icon" href="img/flux-icon.png">
+  <title>Företagsinformation</title>
+</head>
+<body id="site-body" onload="sLoaded()">
+    <script>
+        // Restore the TOC panel state before first paint (default: collapsed).
+        try { if (localStorage.getItem("bento-toc") == "open") document.body.classList.add("toc-open"); } catch (e) { }
+    </script>
+    <header id="site-header">
+        <div id="header-logo"><img src="img/logo.png" width="100" height="37" /></div>
+        <div><p>TJS Cut-90 reference manual</p></div>
+    </header>
+    <div id="site-main">
+        <nav id="site-nav">
+            <div class="treesite">
+ <ul>
+  <li><button class="tree blank"></button><a href="Index.html">Välkommen till TJS Cut-90</a></li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="Intro/Index.html">Inledning</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="Intro/Home.html">Användarsnittställe</a></li>
+    <li><button class="tree blank"></button><a href="Intro/Workflow.html">Arbetsflöde</a></li>
+    <li><button class="tree blank"></button><a href="Intro/Jog.html">Maskinens drift</a></li>
+    <li><button class="tree blank"></button><a href="Intro/ControlPanel.html">Kontrollpanelen</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="Workflow/Index.html">Produktionsflöde</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="Workflow/Preparation.html">Preparation</a></li>
+    <li><button class="tree blank"></button><a href="Workflow/Create.html">Skapa</a></li>
+    <li><button class="tree blank"></button><a href="Workflow/FileManager.html">Filhantering</a></li>
+    <li><button class="tree blank"></button><a href="Workflow/Programs.html">Välj program</a></li>
+    <li><button class="tree blank"></button><a href="Workflow/Edit.html">Redigera NC-program</a></li>
+    <li><button class="tree blank"></button><a href="Workflow/LaserFunct.html">Redigera laserteknologi</a></li>
+    <li><button class="tree blank"></button><a href="Workflow/Layout.html">Redigera layout</a></li>
+    <li><button class="tree blank"></button><a href="Workflow/Simulation.html">Simuleringskörning</a></li>
+    <li><button class="tree blank"></button><a href="Workflow/Offset.html">Arbetsavräkningar</a></li>
+    <li><button class="tree blank"></button><a href="Workflow/Run.html">Kör</a></li>
+    <li><button class="tree blank"></button><a href="Workflow/Reentry.html">Återaktivering</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="LTT/Index.html">Laserteknologitabell för skärning (LTT)</a>
+   <ul class="hide">
+    <li>
+     <button class="tree closed"></button>
+     <a href="LTT/LaserData/Index.html">Laserdata-artikel</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="LTT/LaserData/Piercing.html">Piercing</a></li>
+      <li><button class="tree blank"></button><a href="LTT/LaserData/Cutting.html">Skärning</a></li>
+      <li><button class="tree blank"></button><a href="LTT/LaserData/Special.html">Särskilda processer</a></li>
+     </ul>
+    </li>
+    <li><button class="tree blank"></button><a href="LTT/Selection.html">Redigera laserdata</a></li>
+    <li><button class="tree blank"></button><a href="LTT/Export.html">Laserteknologitabell för skärning</a></li>
+    <li><button class="tree blank"></button><a href="LTT/Rampcycles.html">Rampcykel</a></li>
+    <li><button class="tree blank"></button><a href="LTT/DCA.html">Acceleration control (DCA)</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="Controls/Index.html">Reglage</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="Controls/LubricationCycle.html">Smörjcykel</a></li>
+    <li><button class="tree blank"></button><a href="Controls/Protective.html">Skyddsglasövervakning</a></li>
+    <li><button class="tree blank"></button><a href="Controls/ScrapCut.html">Skrotklipp</a></li>
+    <li><button class="tree blank"></button><a href="Controls/SheetOrigin.html">Gå till arket ”Origin”</a></li>
+    <li><button class="tree blank"></button><a href="Controls/HeightSensorCal.html">Kalibrering av höjdsensor</a></li>
+    <li><button class="tree blank"></button><a href="Controls/NozzleCentre.html">Munstyckscentrum</a></li>
+    <li><button class="tree blank"></button><a href="Controls/TargetShot.html">Målskott</a></li>
+    <li><button class="tree blank"></button><a href="Controls/GasPurge.html">Gasspolning</a></li>
+    <li><button class="tree blank"></button><a href="Controls/HCManualSet.html">HC-manuell börvärdesinställning</a></li>
+    <li><button class="tree blank"></button><a href="Controls/ParkPosition.html">Gå till parkeringsposition</a></li>
+    <li><button class="tree blank"></button><a href="Controls/NozzleClean.html">Rengöring av dysa och kalibrering av höjdsensorn</a></li>
+    <li><button class="tree blank"></button><a href="Controls/EdgeDetection.html">Kantidentifiering</a></li>
+    <li><button class="tree blank"></button><a href="Controls/FocusComb.html">Fokuskam</a></li>
+    <li><button class="tree blank"></button><a href="Controls/FocalDistance.html">Brännvidd</a></li>
+    <li><button class="tree blank"></button><a href="Controls/PilotDiodePos.html">Placering av pilotdioden</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="ProductionPlan/Index.html">Produktionsplan</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="ProductionPlan/Create.html">Skapa en produktionsplan</a></li>
+    <li><button class="tree blank"></button><a href="ProductionPlan/Lock.html">Ändring</a></li>
+    <li><button class="tree blank"></button><a href="ProductionPlan/Run.html">Kör en produktionsplan</a></li>
+    <li><button class="tree blank"></button><a href="ProductionPlan/Loading.html">Inläsning av ark</a></li>
+    <li><button class="tree blank"></button><a href="ProductionPlan/Material.html">Materiallager</a></li>
+   </ul>
+  </li>
+  <li><button class="tree blank"></button><a href="DropnCut/Index.html">SmartRemnant</a></li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="Troubleshooting/Index.html">Felsökning</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="Troubleshooting/Collisions.html">Ofta förekommande kollisioner</a></li>
+    <li><button class="tree blank"></button><a href="Troubleshooting/WorkOffset.html">Arbetsförskjutning</a></li>
+    <li><button class="tree blank"></button><a href="Troubleshooting/Extreme.html">Extremt små konturer</a></li>
+   </ul>
+  </li>
+  <li><button class="tree blank"></button><a class="active" href="Impressum.html">Företagsinformation</a></li>
+ </ul>
+</div>
+
+        </nav>
+        <div id="site-nav-right">
+            <nav id="site-crumb">
+ <div>
+  <button>
+   <img src="res/home.png">
+  </button>
+ </div>
+ <div>
+  <a href="Impressum.html">Företagsinformation</a>
+ </div>
+</nav>
+
+            <div id="site-crumb-below">
+                <div id="site-toc-left">
+                    <article id="article">
+                        <h1>Företagsinformation</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>JFY International GmbH Schulze-Delitzsch-Straße 41 70565 Stuttgart, Tyskland</p>
+</div>
+<div class="paragraph">
+<p>Telefon: +49 7156 303 30576 E-post: <a href="mailto:sales@jfy-international.com">sales@jfy-international.com</a></p>
+</div>
+<div class="paragraph">
+<p>Redaktionellt ansvar: Florian Schaede</p>
+</div>
+<div class="paragraph">
+<p>Verkställande direktör: Dr Andreas Aschenbrücker</p>
+</div>
+<div class="paragraph">
+<p>HRB (handelsregisternummer): 206070 vid tingsrätten i Stuttgart</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_dataskyddsombud">Dataskyddsombud</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Den utsedda dataskyddsombudet är:</p>
+</div>
+<div class="paragraph">
+<p>Kevin Koch E-post: <a href="mailto:data-protection@jfy-international.com">data-protection@jfy-international.com</a></p>
+</div>
+<div class="paragraph">
+<p>Den som vikarierar för dataskyddsombudet vid frånvaro är:</p>
+</div>
+<div class="paragraph">
+<p>Florian Schaede E-post: <a href="mailto:data-protection@jfy-international.com">data-protection@jfy-international.com</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_upphovsrätt_och_varumärken">Upphovsrätt och varumärken</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Alla texter, bilder, grafik, animationer, videor, missljud och övrigt innehåll på denna webbsida samt dess utformning skyddas av upphovsrätt och andra skyddslagar. Det ovannämnda innehållet får inte kopieras, ändras eller användas i andra elektroniska eller tryckta publikationer utan föregående medgivande från JFY International GmbH.</p>
+</div>
+<div class="paragraph">
+<p>Alla patent, varumärken och upphovsrättsskyddade verk som presenteras på denna webbsida utgör immateriell egendom tillhörande JFY International GmbH, om inte annat anges. Detta gäller i synnerhet JFY:s varumärken, logotyper, emblem och namnskyltar.</p>
+</div>
+</div>
+</div>
+
+                    </article>
+                </div>
+                <div id="site-toc-holder">
+                    <aside id="site-toc">
+ <h3>Contents</h3>
+ <ul>
+  <li level="1">
+   <a href="#_dataskyddsombud">Dataskyddsombud</a>
+  </li>
+  <li level="1">
+   <a href="#_upphovsrätt_och_varumärken">Upphovsrätt och varumärken</a>
+  </li>
+ </ul>
+</aside>
+
+                    <button id="toc-toggle" type="button" onclick="sTocToggle()" title="Show contents" aria-controls="site-toc" aria-expanded="false"><i class="fa fa-angle-double-left"></i></button>
+                </div>
+            </div>
+            <nav class="pagination">
+ <span class="prev"><a href="Troubleshooting/Extreme.html">Extremt små konturer</a></span>
+</nav>
+
+        </div>
+        <div id="searchbox">
+          <input id="searchinput" type="search" placeholder="Search... (Key: F)" autocomplete="false" size="30" />
+          <ul id="results"></ul>
+        </div>
+    </div>
+    <footer id="site-footer">
+        <div class="left">
+            <p>&nbsp;&nbsp;Copyright &copy; 2026 JFY International. All rights reserved.</p>
+        </div>
+        <div class="middle"></div>
+        <div class="right">
+            <p>Compiled by Bento</p>
+            <img src="res/bento.png" />
+        </div>
+    </footer>
+    <script>
+        // The baseLevel is used to assign the search result pages.
+        var baseLevel = "res".replace("res", "");
+    </script>
+    <script src="https://unpkg.com/lunr/lunr.js"></script>
+    <script src="res/index.js"></script>
+    <script src="res/files.js"></script>
+    <script src="res/site.js"></script>
+
+    
+</body>
+</html>

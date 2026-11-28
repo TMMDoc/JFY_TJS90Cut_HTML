@@ -2,130 +2,118 @@
 <html>
 <head>
   <meta charset="utf-8">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../res/fonts/fonts.css">
   <link rel="stylesheet" href="../res/bento.css">
   <link rel="stylesheet" href="../res/site.css">
   <link rel="stylesheet" href="../res/tree.css">
   <link rel="stylesheet" href="../res/sibling.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
   <link rel="icon" type="image/x-icon" href="../img/flux-icon.png">
-  <title>Pannello di comando</title>
+  <title>Pannello di controllo</title>
 </head>
 <body id="site-body" onload="sLoaded()">
+    <script>
+        // Restore the TOC panel state before first paint (default: collapsed).
+        try { if (localStorage.getItem("bento-toc") == "open") document.body.classList.add("toc-open"); } catch (e) { }
+    </script>
     <header id="site-header">
-        <div id="header-logo"><img src="../img/logo.png" width="200" height="78" /></div>
-        <div><p>Vulcan Reference Manual</p></div>
+        <div id="header-logo"><img src="../img/logo.png" width="100" height="37" /></div>
+        <div><p>TJS Cut-90 reference manual</p></div>
     </header>
     <div id="site-main">
         <nav id="site-nav">
             <div class="treesite">
  <ul>
-  <li><button class="tree blank"></button><a href="../index.html">Benvenuto in Vulcan Control</a></li>
+  <li><button class="tree blank"></button><a href="../Index.html">Benvenuto su TJS Cut-90</a></li>
   <li>
    <button class="tree open"></button>
-   <a href="index.html">Introduzione</a>
+   <a href="Index.html">Introduzione</a>
    <ul>
-    <li><button class="tree blank"></button><a href="home.html">Interfaccia utente</a></li>
-    <li><button class="tree blank"></button><a href="workflow.html">Workflow</a></li>
-    <li><button class="tree blank"></button><a href="jog.html">Funzionamento della macchina</a></li>
-    <li><button class="tree blank"></button><a class="active" href="controlpanel.html">Pannello di comando</a></li>
+    <li><button class="tree blank"></button><a href="Home.html">Interfaccia utente</a></li>
+    <li><button class="tree blank"></button><a href="Workflow.html">Flusso di lavoro</a></li>
+    <li><button class="tree blank"></button><a href="Jog.html">Funzionamento della macchina</a></li>
+    <li><button class="tree blank"></button><a class="active" href="ControlPanel.html">Pannello di controllo</a></li>
    </ul>
   </li>
   <li>
    <button class="tree closed"></button>
-   <a href="../workflow/index.html">Workflow di produzione</a>
+   <a href="../Workflow/Index.html">Flusso di lavoro di produzione</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../workflow/preparation.html">Preparazione</a></li>
-    <li><button class="tree blank"></button><a href="../workflow/create.html">Crea</a></li>
-    <li><button class="tree blank"></button><a href="../workflow/filemanager.html">Gestione file</a></li>
-    <li><button class="tree blank"></button><a href="../workflow/programs.html">Seleziona programma</a></li>
-    <li><button class="tree blank"></button><a href="../workflow/edit.html">Modifica programma NC</a></li>
-    <li><button class="tree blank"></button><a href="../workflow/laserfunct.html">Modifica tecnologia laser</a></li>
-    <li><button class="tree blank"></button><a href="../workflow/layout.html">Modifica layout</a></li>
-    <li><button class="tree blank"></button><a href="../workflow/simulation.html">Esegui simulazione</a></li>
-    <li><button class="tree blank"></button><a href="../workflow/offset.html">Offset di lavoro</a></li>
-    <li><button class="tree blank"></button><a href="../workflow/run.html">Esegui</a></li>
-    <li><button class="tree blank"></button><a href="../workflow/reentry.html">Ripresa</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Preparation.html">Preparation</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Create.html">Crea</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/FileManager.html">Gestione file</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Programs.html">Seleziona il programma</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Edit.html">Modifica programma NC</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/LaserFunct.html">Modifica: Tecnologia laser</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Layout.html">Modifica layout</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Simulation.html">Corsa di simulazione</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Offset.html">Compensazioni lavorative</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Run.html">Esegui</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Reentry.html">Rientro</a></li>
    </ul>
   </li>
   <li>
    <button class="tree closed"></button>
-   <a href="../ltt/index.html">Tabelle tecnologica laser (LTT)</a>
+   <a href="../LTT/Index.html">Tavole tecnologiche laser per il taglio (LTT)</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../ltt/general.html">Terminologia</a></li>
     <li>
      <button class="tree closed"></button>
-     <a href="../ltt/laserdata/index.html">Dati laser</a>
+     <a href="../LTT/LaserData/Index.html">Elementi dei dati laser</a>
      <ul class="hide">
-      <li><button class="tree blank"></button><a href="../ltt/laserdata/piercing.html">Incisione preliminare</a></li>
-      <li><button class="tree blank"></button><a href="../ltt/laserdata/multistage.html">Incisione preliminare multifase</a></li>
-      <li><button class="tree blank"></button><a href="../ltt/laserdata/cutting.html">Taglio</a></li>
-      <li><button class="tree blank"></button><a href="../ltt/laserdata/special.html">Processi speciali</a></li>
+      <li><button class="tree blank"></button><a href="../LTT/LaserData/Piercing.html">Piercing</a></li>
+      <li><button class="tree blank"></button><a href="../LTT/LaserData/Cutting.html">Taglio</a></li>
+      <li><button class="tree blank"></button><a href="../LTT/LaserData/Special.html">Processi speciali</a></li>
      </ul>
     </li>
-    <li><button class="tree blank"></button><a href="../ltt/selection.html">Modifica dei dati laser</a></li>
-    <li><button class="tree blank"></button><a href="../ltt/export.html">Gestione LTT</a></li>
-    <li><button class="tree blank"></button><a href="../ltt/rampcycles.html">Cicli a rampa</a></li>
-    <li><button class="tree blank"></button><a href="../ltt/flyline.html">FlyLine</a></li>
-    <li><button class="tree blank"></button><a href="../ltt/dca.html">Controllo dell'accelerazione (DCA)</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/Selection.html">Modifica dei dati laser</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/Export.html">Direzione della tabella tecnologica laser per il taglio</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/Rampcycles.html">Ciclo a rampa</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/DCA.html">Controllo dell'accelerazione (DCA)</a></li>
    </ul>
   </li>
   <li>
    <button class="tree closed"></button>
-   <a href="../technology/index.html">Funzioni tecnologiche</a>
+   <a href="../Controls/Index.html">Comandi</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../technology/vaporize.html">Vaporizzazione lamiera</a></li>
-    <li><button class="tree blank"></button><a href="../technology/nano.html">Nanogiunzioni</a></li>
-    <li><button class="tree blank"></button><a href="../technology/pierceline.html">Sensore PierceLine</a></li>
-    <li><button class="tree blank"></button><a href="../technology/frog.html">Salto</a></li>
-    <li><button class="tree blank"></button><a href="../technology/cuttingtools.html">Utensili da taglio</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/LubricationCycle.html">Ciclo di lubrificazione</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/Protective.html">Monitoraggio del vetro di protezione</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/ScrapCut.html">Taglio di scarti</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/SheetOrigin.html">Vai al punto di origine del foglio</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/HeightSensorCal.html">Calibrazione del sensore di altezza d'ingombro</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/NozzleCentre.html">Centro dell'ugello</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/TargetShot.html">Tiro al bersaglio</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/GasPurge.html">Lavaggio con gas</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/HCManualSet.html">Punto di regolazione manuale HC</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/ParkPosition.html">Vai alla posizione di parcheggio "Park"</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/NozzleClean.html">Pulizia degli ugelli e calibrazione del sensore di altezza d'ingombro</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/EdgeDetection.html">Riconoscimento dei bordi</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/FocusComb.html">Pettine di focalizzazione</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/FocalDistance.html">Distanza focale</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/PilotDiodePos.html">Posizionamento del diodo pilota</a></li>
    </ul>
   </li>
   <li>
    <button class="tree closed"></button>
-   <a href="../controls/index.html">Comandi</a>
+   <a href="../ProductionPlan/Index.html">Piano di produzione</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../controls/lubricationcycle.html">Ciclo di lubrificazione</a></li>
-    <li><button class="tree blank"></button><a href="../controls/protective.html">Monitoraggio del vetro di protezione</a></li>
-    <li><button class="tree blank"></button><a href="../controls/scrapcut.html">Taglio degli sfridi</a></li>
-    <li><button class="tree blank"></button><a href="../controls/sheetorigin.html">Vai al punto di origine lamiera</a></li>
-    <li><button class="tree blank"></button><a href="../controls/heightsensorcal.html">Calibratura sensore di altezza</a></li>
-    <li><button class="tree blank"></button><a href="../controls/nozzlecentre.html">Centro dell'ugello</a></li>
-    <li><button class="tree blank"></button><a href="../controls/targetshot.html">Colpo target</a></li>
-    <li><button class="tree blank"></button><a href="../controls/gaspurge.html">Lavaggio con gas</a></li>
-    <li><button class="tree blank"></button><a href="../controls/hcmanualset.html">Impostazione punto manuale HC</a></li>
-    <li><button class="tree blank"></button><a href="../controls/parkposition.html">Vai alla posizione di parcheggio</a></li>
-    <li><button class="tree blank"></button><a href="../controls/nozzleclean.html">Pulizia ugelli e calibratura sensore di altezza</a></li>
-    <li><button class="tree blank"></button><a href="../controls/edgedetection.html">Accertamento spigoli</a></li>
-    <li><button class="tree blank"></button><a href="../controls/focuscomb.html">Calibratura del fuoco mediante struttura a pettine</a></li>
-    <li><button class="tree blank"></button><a href="../controls/focaldistance.html">Distanza del fuoco</a></li>
-    <li><button class="tree blank"></button><a href="../controls/pilotdiodepos.html">Posizionamento diodo pilota</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Create.html">Creare un piano di produzione</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Lock.html">Modifica</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Run.html">Eseguire un piano di produzione</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Loading.html">Caricamento dei fogli</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Material.html">Scorte di materiale</a></li>
    </ul>
   </li>
+  <li><button class="tree blank"></button><a href="../DropnCut/Index.html">SmartRemnant</a></li>
   <li>
    <button class="tree closed"></button>
-   <a href="../productionplan/index.html">Piano di produzione</a>
+   <a href="../Troubleshooting/Index.html">Risoluzione dei problemi</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../productionplan/pp_activation.html">Attivazione/disattivazione</a></li>
-    <li><button class="tree blank"></button><a href="../productionplan/pp_buttons.html">Modifica</a></li>
-    <li><button class="tree blank"></button><a href="../productionplan/pp_stoponsheet.html">Arresto su lamiera</a></li>
-    <li><button class="tree blank"></button><a href="../productionplan/pp_machinesettings.html">Impostazioni della macchina</a></li>
-    <li><button class="tree blank"></button><a href="../productionplan/pp_materialstatusacknowledgement.html">Conferma stato materiale</a></li>
-    <li><button class="tree blank"></button><a href="../productionplan/pp_generalworkflow.html">Workflow</a></li>
+    <li><button class="tree blank"></button><a href="../Troubleshooting/Collisions.html">Incidenti frequenti</a></li>
+    <li><button class="tree blank"></button><a href="../Troubleshooting/WorkOffset.html">Compensazione del lavoro</a></li>
+    <li><button class="tree blank"></button><a href="../Troubleshooting/Extreme.html">Contorni estremamente piccoli</a></li>
    </ul>
   </li>
-  <li>
-   <button class="tree closed"></button>
-   <a href="../troubleshooting/index.html">Risoluzione dei problemi</a>
-   <ul class="hide">
-    <li><button class="tree blank"></button><a href="../troubleshooting/collisions.html">Collisioni frequenti</a></li>
-    <li><button class="tree blank"></button><a href="../troubleshooting/workoffset.html">Offset di lavoro</a></li>
-    <li><button class="tree blank"></button><a href="../troubleshooting/extreme.html">Contorni estremamente piccoli</a></li>
-   </ul>
-  </li>
-  <li><button class="tree blank"></button><a href="../impressum.html">Informazioni redazionali</a></li>
+  <li><button class="tree blank"></button><a href="../Impressum.html">Informazioni sull'azienda</a></li>
  </ul>
 </div>
 
@@ -138,44 +126,43 @@
   </button>
  </div>
  <div>
-  <a href="index.html">Introduzione</a>
+  <a href="Index.html">Introduzione</a>
  </div>
  <div>/</div>
  <div>
-  <a href="controlpanel.html">Pannello di comando</a>
+  <a href="ControlPanel.html">Pannello di controllo</a>
  </div>
 </nav>
 
             <div id="site-crumb-below">
                 <div id="site-toc-left">
                     <article id="article">
-                        <h1>Pannello di comando</h1>
+                        <h1>Pannello di controllo</h1>
 <div class="paragraph">
-<p>Il pannello di comando è un componente essenziale per preparare la macchina laser per
-il funzionamento. Fare riferimento alle istruzioni per l&#8217;esercizio per maggiori dettagli.</p>
+<p>Il pannello di controllo è un componente essenziale per preparare la macchina laser al funzionamento. Per ulteriori dettagli, consultare le Istruzioni per l&#8217;esercizio.</p>
 </div>
 <div class="paragraph">
 <p><span class="image"><img src="img/import1.png" alt="import1" width="850"></span></p>
 </div>
 <div class="paragraph">
-<p>Il pannello di comando è composto dai seguenti interruttori di controllo:</p>
+<p>Il pannello di controllo è composto dai seguenti interruttori:</p>
 </div>
 <div class="olist arabic">
 <ol class="arabic">
 <li>
-<p>Display</p>
+<p>Visualizza</p>
 </li>
 <li>
 <p>Arresto di emergenza</p>
 </li>
 <li>
-<p>Modalità test laser</p>
+<p>Funzionamento di prova laser</p>
 </li>
 <li>
-<p>Tasto abilitazione trasmissione</p>
+<p>Chiave di abilitazione della trasmissione</p>
 </li>
 <li>
-<p>Abilitazione laser</p>
+<p>Attiva laser</p>
 </li>
 <li>
 <p>Interruttore porta</p>
@@ -184,7 +171,7 @@ il funzionamento. Fare riferimento alle istruzioni per l&#8217;esercizio per mag
 <p>Override</p>
 </li>
 <li>
-<p>Porta USB</p>
+<p>Interfaccia USB</p>
 </li>
 </ol>
 </div>
@@ -197,35 +184,34 @@ il funzionamento. Fare riferimento alle istruzioni per l&#8217;esercizio per mag
 </colgroup>
 <thead>
 <tr>
-<th class="tableblock halign-left valign-top">Nome</th>
+<th class="tableblock halign-left valign-top">Designazione</th>
 <th class="tableblock halign-left valign-top">Elemento di comando</th>
-<th class="tableblock halign-left valign-top">Requisiti</th>
+<th class="tableblock halign-left valign-top">Presupposti</th>
 <th class="tableblock halign-left valign-top">Descrizione</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">ARRESTO DI EMERGENZA (pulsante)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ARRESTO DI EMERGENZA (pulsante ad urto)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="img/w1.png" alt="w1"></span></p></td>
 <td class="tableblock halign-left valign-top"></td>
-<td class="tableblock halign-left valign-top"><div class="content"><div id="h000074" class="ulist">
+<td class="tableblock halign-left valign-top"><div class="content"><div class="ulist">
 <ul>
 <li>
-<p>L&#8217;alimentazione elettrica dell&#8217;intero sistema è scollegata (la
-tensione di comando 24 V viene mantenuta).</p>
+<p>L&#8217;alimentazione dell&#8217;intero impianto viene interrotta (la tensione di comando a 24 V viene mantenuta).</p>
 <div class="ulist">
 <ul>
 <li>
-<p>Tutti i movimenti degli assi si fermano.<br></p>
+<p>Tutti i movimenti degli assi si arrestano.<br></p>
 </li>
 <li>
-<p>Tutte le trasmissioni sono spente elettricamente.</p>
+<p>Tutte le unità vengono disattivate elettricamente.</p>
 </li>
 </ul>
 </div>
 </li>
 <li>
-<p>La lavorazione è interrotta:</p>
+<p>La lavorazione viene interrotta:</p>
 <div class="ulist">
 <ul>
 <li>
@@ -238,34 +224,31 @@ tensione di comando 24 V viene mantenuta).</p>
 <p>L&#8217;alimentazione del gas di taglio è interrotta.<br></p>
 </li>
 <li>
-<p>Un programma di lavorazione attivo è interrotto e deve essere
-riavviato, se necessario.<br></p>
+<p>Un programma di lavorazione in esecuzione viene interrotto e, se necessario, deve essere riavviato.<br></p>
 </li>
 <li>
-<p>La posizione base della macchina deve essere avvicinata.<br></p>
+<p>È necessario accostarsi alla posizione iniziale della macchina.<br></p>
 </li>
 <li>
-<p>I punti di riferimento degli assi sono mantenuti.<br></p>
+<p>I punti di riferimento degli assi vengono mantenuti.<br></p>
 </li>
 </ul>
 </div>
 </li>
 <li>
-<p>Il sistema idraulico, il depolverizzatore compatto e il trasportatore longitudinale
-e/o trasversale, rispettivamente, sono spenti.</p>
+<p>Il gruppo idraulico, il depolverizzatore compatto e il trasportatore longitudinale e/o trasversale vengono spenti.</p>
 </li>
 <li>
-<p>Tutti i movimenti pneumatici vengono arrestati o trasferiti in uno stato
-non pericoloso. L&#8217;alimentazione di aria compressa rimane inalterata.</p>
+<p>Tutti i movimenti pneumatici vengono arrestati o portati in uno stato di sicurezza. L&#8217;alimentazione dell&#8217;aria compressa non subisce alcuna variazione.</p>
 </li>
 <li>
-<p>Il vuoto viene mantenuto.</p>
+<p>Il vuoto permane.</p>
 </li>
 </ul>
 </div></div></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Macchina ON/OFF</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Macchina on/off</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="img/w2.png" alt="w2"></span></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">All&#8217;accensione, il pulsante lampeggia.</p></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="ulist">
@@ -285,20 +268,20 @@ non pericoloso. L&#8217;alimentazione di aria compressa rimane inalterata.</p>
 <div class="ulist">
 <ul>
 <li>
-<p>Si disattiva quando la macchina è spenta.<br></p>
+<p>Si spegne quando la macchina viene spenta.<br></p>
 </li>
 </ul>
 </div>
 </li>
 <li>
-<p>Lo spegnimento della macchina è attivato anche da:<br></p>
+<p>La disattivazione della macchina viene comandata anche da:<br></p>
 <div class="ulist">
 <ul>
 <li>
 <p>Pulsante "ARRESTO DI EMERGENZA".<br></p>
 </li>
 <li>
-<p>Errori che attivano un "ARRESTO DI EMERGENZA"</p>
+<p>Casi di errore che attivano un "arresto di emergenza"</p>
 </li>
 </ul>
 </div>
@@ -313,17 +296,16 @@ non pericoloso. L&#8217;alimentazione di aria compressa rimane inalterata.</p>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="ulist">
 <ul>
 <li>
-<p>Si accende se la macchina è in modalità test.<br></p>
+<p>Si accende se la macchina è in funzionamento di prova.<br></p>
 </li>
 <li>
-<p>Il programma di lavorazione selezionato verrà eseguito senza che il raggio laser
-venga acceso.</p>
+<p>Il programma di lavorazione selezionato verrà eseguito senza che il raggio laser venga attivato.</p>
 </li>
 </ul>
 </div></div></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Laser ON/OFF</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Laser on/off</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="img/w4.png" alt="w4"></span></p></td>
 <td class="tableblock halign-left valign-top"></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="ulist">
@@ -336,20 +318,20 @@ venga acceso.</p>
 <p>Lampeggia durante l&#8217;esecuzione del ciclo di accensione.<br></p>
 </li>
 <li>
-<p>Si accende se il laser è pronto per il funzionamento.<br></p>
+<p>Si accende quando il laser è pronto per il funzionamento.<br></p>
 </li>
 </ul>
 </div>
 </li>
 <li>
-<p>Avvia il ciclo di spegnimento automatico del laser:<br></p>
+<p>Avvia il ciclo di disinserimento automatico del laser:<br></p>
 <div class="ulist">
 <ul>
 <li>
-<p>Lampeggia durante l&#8217;esecuzione del ciclo di spegnimento.<br></p>
+<p>Lampeggia mentre è in corso il ciclo di disinserimento.<br></p>
 </li>
 <li>
-<p>Si disattiva quando la macchina è spenta.</p>
+<p>Si spegne quando la macchina viene spenta.</p>
 </li>
 </ul>
 </div>
@@ -358,43 +340,38 @@ venga acceso.</p>
 </div></div></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Sbloccaggio della porta</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Sblocco della porta</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="img/w5.png" alt="w5"></span></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">La porta di protezione è sbloccata e può essere aperta.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Il sportello di protezione è sbloccato e può essere aperto.</p></td>
 <td class="tableblock halign-left valign-top"><div class="content"></div></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Indicazione di stato (barriera fotoelettrica di sicurezza interrotta)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Indicatore di stato (Barriera fotoelettrica di sicurezza interrotta - Opzionale)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="img/w6.png" alt="w6"></span></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">"ARRESTO DI EMERGENZA" non è attivo, nessun "Alt avanzamento" è attivo.</p></td>
-<td class="tableblock halign-left valign-top"><div class="content"><div id="h000076" class="ulist">
+<td class="tableblock halign-left valign-top"><p class="tableblock">"Arresto di emergenza" non è attivo, "Blocco alimentazione" non è attivo.</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="ulist">
 <ul>
 <li>
-<p>Lampeggia quando la barriera fotoelettrica di sicurezza che scherma il dispositivo cambio
-paletta è interrotta.</p>
+<p>Lampeggia quando viene interrotta la barriera fotoelettrica di sicurezza che garantisce la schermatura del dispositivo cambio paletta.</p>
 </li>
 <li>
-<p>Riattivare la barriera fotoelettrica di sicurezza: premere l&#8217;interruttore a pedale "Conferma barriera fotoelettrica di sicurezza"
- sulla colonna di comando. Quindi premere il pulsante "Start" sul
-pannello di comando. Continuare i movimenti in pausa del dispositivo cambio paletta: premere
-"Start"</p>
+<p>Riattivare la barriera ottica di sicurezza: premere l&#8217;interruttore a pedale "Conferma barriera ottica di sicurezza" sul palo di partenza. Quindi premere il pulsante "Avvio" sul pannello di controllo. Riprendere i movimenti del dispositivo cambio paletta che erano stati messi in pausa: premere "Avvio"</p>
 </li>
 </ul>
 </div></div></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Velocità d&#8217;avanzamento</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Velocità di avanzamento</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="img/w7.png" alt="w7"></span></p></td>
 <td class="tableblock halign-left valign-top"></td>
-<td class="tableblock halign-left valign-top"><div class="content"><div id="h000077" class="ulist">
+<td class="tableblock halign-left valign-top"><div class="content"><div class="ulist">
 <ul>
 <li>
-<p>Controlla la velocità di traslazione degli assi X e Y tra 4 e
+<p>Regola la velocità di traslazione degli assi X e Y tra 4 e
 120%:<br></p>
 </li>
 <li>
-<p>Nell&#8217;attività principale di produzione, la regolazione della traslazione è 4-100
-m/min.</p>
+<p>Nell&#8217;attività principale di produzione, la regolazione della traslazione è compresa tra 4 e 100 m/min.</p>
 </li>
 </ul>
 </div></div></td>
@@ -410,11 +387,10 @@ m/min.</p>
 <div class="ulist">
 <ul>
 <li>
-<p>Sposta gli assi in direzione +/-.<br></p>
+<p>Sposta gli assi nella direzione +/-.<br></p>
 </li>
 <li>
-<p>I pulsanti Più/Meno aumentano/riducono il valore di "Funzioni
-manuali" con il simbolo ±.<br></p>
+<p>I pulsanti più/meno aumentano/riducono il valore delle "Funzioni manuali" contrassegnate dal simbolo ±.<br></p>
 </li>
 </ul>
 </div>
@@ -423,13 +399,13 @@ manuali" con il simbolo ±.<br></p>
 </div></div></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Reset (stop)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Reimposta (Interrompi)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="img/w9.png" alt="w9"></span></p></td>
 <td class="tableblock halign-left valign-top"></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="ulist">
 <ul>
 <li>
-<p>Elimina le segnalazioni di guasto attive.</p>
+<p>Cancella le segnalazioni di guasto attive.</p>
 </li>
 <li>
 <p>Annulla un programma attivo.</p>
@@ -438,26 +414,26 @@ manuali" con il simbolo ±.<br></p>
 <p>I punti di riferimento vengono mantenuti.</p>
 </li>
 <li>
-<p>La posizione base potrebbe essere persa.</p>
+<p>Si potrebbe perdere la posizione iniziale.</p>
 </li>
 </ul>
 </div></div></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Alt avanzamento (pausa)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Blocco alimentazione (Pausa)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="img/w10.png" alt="w10"></span></p></td>
 <td class="tableblock halign-left valign-top"></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="ulist">
 <ul>
 <li>
-<p>Si accende se viene attivato "ALT AVANZAMENTO".<br></p>
+<p>Si accende quando viene attivata la funzione "FEED HOLD".<br></p>
 <div class="ulist">
 <ul>
 <li>
-<p>Tutti i movimenti degli assi si fermano.<br></p>
+<p>Tutti i movimenti degli assi si arrestano.<br></p>
 </li>
 <li>
-<p>La lavorazione è interrotta:<br></p>
+<p>La lavorazione viene interrotta:<br></p>
 <div class="ulist">
 <ul>
 <li>
@@ -470,7 +446,7 @@ manuali" con il simbolo ±.<br></p>
 <p>L&#8217;alimentazione del gas di taglio è interrotta.<br></p>
 </li>
 <li>
-<p>Un programma di lavorazione attivo viene messo in pausa e può essere ulteriormente eseguito confermandolo.<br></p>
+<p>Un programma di lavorazione in esecuzione viene messo in pausa e può essere eseguito confermando.<br></p>
 </li>
 </ul>
 </div>
@@ -479,55 +455,47 @@ manuali" con il simbolo ±.<br></p>
 </div>
 </li>
 <li>
-<p>Il sistema idraulico, il depolverizzatore compatto e il trasportatore longitudinale
-e/o trasversale, rispettivamente, sono spenti.<br></p>
+<p>Il gruppo idraulico, il depolverizzatore compatto e il trasportatore longitudinale e/o trasversale vengono spenti.<br></p>
 </li>
 <li>
-<p>Tutti i movimenti pneumatici vengono arrestati o trasferiti in uno stato
-non pericoloso. L&#8217;alimentazione di aria compressa rimane inalterata.<br></p>
+<p>Tutti i movimenti pneumatici vengono arrestati o portati in uno stato di sicurezza. L&#8217;alimentazione dell&#8217;aria compressa non subisce alcuna variazione.<br></p>
 </li>
 <li>
-<p>Il vuoto viene mantenuto; per confermare qualsiasi "Alt avanzamento", premere "Conferma alt avanzamento".</p>
+<p>Il vuoto persiste. Per confermare eventuali "blocchi di alimentazione", premere "Conferma blocco di alimentazione".</p>
 </li>
 </ul>
 </div></div></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Conferma alt avanzamento (avvio avanzamento)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Conferma dell&#8217;alt avanzamento (Inizio dell&#8217;alimentazione)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="img/w11.png" alt="w11"></span></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Nessun errore presente, la barriera fotoelettrica di sicurezza è confermata.</p></td>
-<td class="tableblock halign-left valign-top"><div class="content"><div id="h000079" class="ulist">
+<td class="tableblock halign-left valign-top"><p class="tableblock">Non sono presenti errori. La barriera fotoelettrica di sicurezza è stata confermata.</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="ulist">
 <ul>
 <li>
-<p>Lampeggia se è presente un errore o è stato attivato un "ALT AVANZAMENTO"</p>
+<p>Lampeggia in caso di errore o se è stato attivato il "FEED HOLD"</p>
 </li>
 <li>
-<p>Ad esempio, interrompendo la barriera fotoelettrica di sicurezza,
-conferma errore attivo,
-confermare "ALT AVANZAMENTO".</p>
+<p>Ad esempio, in caso di interruzione della barriera fotoelettrica di sicurezza, conferma un errore attivo e visualizza il messaggio "FEED HOLD".</p>
 </li>
 </ul>
 </div></div></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Start (avvio programma)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Avvio (Avvio del programma)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="img/w12.png" alt="w12"></span></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Nessun errore presente, la macchina è pronta al funzionamento.</p></td>
-<td class="tableblock halign-left valign-top"><div class="content"><div id="h000081" class="ulist">
+<td class="tableblock halign-left valign-top"><p class="tableblock">Non sono presenti errori, la macchina è pronta per il funzionamento.</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="ulist">
 <ul>
 <li>
-<p>Il pulsante "Start" ha le seguenti funzioni a seconda
-dell&#8217;attività principale selezionata:<br></p>
+<p>Il pulsante "Start" svolge le seguenti funzioni a seconda dell&#8217;attività principale selezionata:<br></p>
 <div class="ulist">
 <ul>
 <li>
-<p>Se è selezionata l&#8217;opzione Setup attività principale: la macchina si sposta
-nella posizione base senza iniziare a eseguire la lista ordini o
-il programma di lavorazione selezionato.<br></p>
+<p>Se viene selezionata l&#8217;attività principale "Setup": la macchina si sposta nella posizione iniziale senza avviare l&#8217;esecuzione della lista ordini o del programma di lavorazione selezionato.<br></p>
 </li>
 <li>
-<p>In tutte le altre attività principali: la macchina si sposta nella posizione
-base e avvia l&#8217;esecuzione della lista ordini.<br></p>
+<p>In tutte le altre attività principali: la macchina si sposta nella posizione iniziale e inizia ad eseguire la lista ordini.<br></p>
 </li>
 </ul>
 </div>
@@ -542,11 +510,12 @@ base e avvia l&#8217;esecuzione della lista ordini.<br></p>
                 </div>
                 <div id="site-toc-holder">
                     <aside id="site-toc"></aside>
+                    <button id="toc-toggle" type="button" onclick="sTocToggle()" title="Show contents" aria-controls="site-toc" aria-expanded="false"><i class="fa fa-angle-double-left"></i></button>
                 </div>
             </div>
             <nav class="pagination">
- <span class="prev"><a href="jog.html">Funzionamento della macchina</a></span>
- <span class="next"><a href="../workflow/index.html">Workflow di produzione</a></span>
+ <span class="prev"><a href="Jog.html">Funzionamento della macchina</a></span>
+ <span class="next"><a href="../Workflow/Index.html">Flusso di lavoro di produzione</a></span>
 </nav>
 
         </div>
@@ -557,7 +526,7 @@ base e avvia l&#8217;esecuzione della lista ordini.<br></p>
     </div>
     <footer id="site-footer">
         <div class="left">
-            <p>&nbsp;&nbsp;Copyright &copy; 2025 JFY International. All rights reserved.</p>
+            <p>&nbsp;&nbsp;Copyright &copy; 2026 JFY International. All rights reserved.</p>
         </div>
         <div class="middle"></div>
         <div class="right">

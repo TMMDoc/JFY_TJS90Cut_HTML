@@ -2,130 +2,118 @@
 <html>
 <head>
   <meta charset="utf-8">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../res/fonts/fonts.css">
   <link rel="stylesheet" href="../res/bento.css">
   <link rel="stylesheet" href="../res/site.css">
   <link rel="stylesheet" href="../res/tree.css">
   <link rel="stylesheet" href="../res/sibling.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
   <link rel="icon" type="image/x-icon" href="../img/flux-icon.png">
-  <title>Pulizia ugelli e calibratura sensore di altezza</title>
+  <title>Pulizia degli ugelli e calibrazione del sensore di altezza d'ingombro</title>
 </head>
 <body id="site-body" onload="sLoaded()">
+    <script>
+        // Restore the TOC panel state before first paint (default: collapsed).
+        try { if (localStorage.getItem("bento-toc") == "open") document.body.classList.add("toc-open"); } catch (e) { }
+    </script>
     <header id="site-header">
-        <div id="header-logo"><img src="../img/logo.png" width="200" height="78" /></div>
-        <div><p>Vulcan Reference Manual</p></div>
+        <div id="header-logo"><img src="../img/logo.png" width="100" height="37" /></div>
+        <div><p>TJS Cut-90 reference manual</p></div>
     </header>
     <div id="site-main">
         <nav id="site-nav">
             <div class="treesite">
  <ul>
-  <li><button class="tree blank"></button><a href="../index.html">Benvenuto in Vulcan Control</a></li>
+  <li><button class="tree blank"></button><a href="../Index.html">Benvenuto su TJS Cut-90</a></li>
   <li>
    <button class="tree closed"></button>
-   <a href="../intro/index.html">Introduzione</a>
+   <a href="../Intro/Index.html">Introduzione</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../intro/home.html">Interfaccia utente</a></li>
-    <li><button class="tree blank"></button><a href="../intro/workflow.html">Workflow</a></li>
-    <li><button class="tree blank"></button><a href="../intro/jog.html">Funzionamento della macchina</a></li>
-    <li><button class="tree blank"></button><a href="../intro/controlpanel.html">Pannello di comando</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/Home.html">Interfaccia utente</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/Workflow.html">Flusso di lavoro</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/Jog.html">Funzionamento della macchina</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/ControlPanel.html">Pannello di controllo</a></li>
    </ul>
   </li>
   <li>
    <button class="tree closed"></button>
-   <a href="../workflow/index.html">Workflow di produzione</a>
+   <a href="../Workflow/Index.html">Flusso di lavoro di produzione</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../workflow/preparation.html">Preparazione</a></li>
-    <li><button class="tree blank"></button><a href="../workflow/create.html">Crea</a></li>
-    <li><button class="tree blank"></button><a href="../workflow/filemanager.html">Gestione file</a></li>
-    <li><button class="tree blank"></button><a href="../workflow/programs.html">Seleziona programma</a></li>
-    <li><button class="tree blank"></button><a href="../workflow/edit.html">Modifica programma NC</a></li>
-    <li><button class="tree blank"></button><a href="../workflow/laserfunct.html">Modifica tecnologia laser</a></li>
-    <li><button class="tree blank"></button><a href="../workflow/layout.html">Modifica layout</a></li>
-    <li><button class="tree blank"></button><a href="../workflow/simulation.html">Esegui simulazione</a></li>
-    <li><button class="tree blank"></button><a href="../workflow/offset.html">Offset di lavoro</a></li>
-    <li><button class="tree blank"></button><a href="../workflow/run.html">Esegui</a></li>
-    <li><button class="tree blank"></button><a href="../workflow/reentry.html">Ripresa</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Preparation.html">Preparation</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Create.html">Crea</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/FileManager.html">Gestione file</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Programs.html">Seleziona il programma</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Edit.html">Modifica programma NC</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/LaserFunct.html">Modifica: Tecnologia laser</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Layout.html">Modifica layout</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Simulation.html">Corsa di simulazione</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Offset.html">Compensazioni lavorative</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Run.html">Esegui</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Reentry.html">Rientro</a></li>
    </ul>
   </li>
   <li>
    <button class="tree closed"></button>
-   <a href="../ltt/index.html">Tabelle tecnologica laser (LTT)</a>
+   <a href="../LTT/Index.html">Tavole tecnologiche laser per il taglio (LTT)</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../ltt/general.html">Terminologia</a></li>
     <li>
      <button class="tree closed"></button>
-     <a href="../ltt/laserdata/index.html">Dati laser</a>
+     <a href="../LTT/LaserData/Index.html">Elementi dei dati laser</a>
      <ul class="hide">
-      <li><button class="tree blank"></button><a href="../ltt/laserdata/piercing.html">Incisione preliminare</a></li>
-      <li><button class="tree blank"></button><a href="../ltt/laserdata/multistage.html">Incisione preliminare multifase</a></li>
-      <li><button class="tree blank"></button><a href="../ltt/laserdata/cutting.html">Taglio</a></li>
-      <li><button class="tree blank"></button><a href="../ltt/laserdata/special.html">Processi speciali</a></li>
+      <li><button class="tree blank"></button><a href="../LTT/LaserData/Piercing.html">Piercing</a></li>
+      <li><button class="tree blank"></button><a href="../LTT/LaserData/Cutting.html">Taglio</a></li>
+      <li><button class="tree blank"></button><a href="../LTT/LaserData/Special.html">Processi speciali</a></li>
      </ul>
     </li>
-    <li><button class="tree blank"></button><a href="../ltt/selection.html">Modifica dei dati laser</a></li>
-    <li><button class="tree blank"></button><a href="../ltt/export.html">Gestione LTT</a></li>
-    <li><button class="tree blank"></button><a href="../ltt/rampcycles.html">Cicli a rampa</a></li>
-    <li><button class="tree blank"></button><a href="../ltt/flyline.html">FlyLine</a></li>
-    <li><button class="tree blank"></button><a href="../ltt/dca.html">Controllo dell'accelerazione (DCA)</a></li>
-   </ul>
-  </li>
-  <li>
-   <button class="tree closed"></button>
-   <a href="../technology/index.html">Funzioni tecnologiche</a>
-   <ul class="hide">
-    <li><button class="tree blank"></button><a href="../technology/vaporize.html">Vaporizzazione lamiera</a></li>
-    <li><button class="tree blank"></button><a href="../technology/nano.html">Nanogiunzioni</a></li>
-    <li><button class="tree blank"></button><a href="../technology/pierceline.html">Sensore PierceLine</a></li>
-    <li><button class="tree blank"></button><a href="../technology/frog.html">Salto</a></li>
-    <li><button class="tree blank"></button><a href="../technology/cuttingtools.html">Utensili da taglio</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/Selection.html">Modifica dei dati laser</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/Export.html">Direzione della tabella tecnologica laser per il taglio</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/Rampcycles.html">Ciclo a rampa</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/DCA.html">Controllo dell'accelerazione (DCA)</a></li>
    </ul>
   </li>
   <li>
    <button class="tree open"></button>
-   <a href="index.html">Comandi</a>
+   <a href="Index.html">Comandi</a>
    <ul>
-    <li><button class="tree blank"></button><a href="lubricationcycle.html">Ciclo di lubrificazione</a></li>
-    <li><button class="tree blank"></button><a href="protective.html">Monitoraggio del vetro di protezione</a></li>
-    <li><button class="tree blank"></button><a href="scrapcut.html">Taglio degli sfridi</a></li>
-    <li><button class="tree blank"></button><a href="sheetorigin.html">Vai al punto di origine lamiera</a></li>
-    <li><button class="tree blank"></button><a href="heightsensorcal.html">Calibratura sensore di altezza</a></li>
-    <li><button class="tree blank"></button><a href="nozzlecentre.html">Centro dell'ugello</a></li>
-    <li><button class="tree blank"></button><a href="targetshot.html">Colpo target</a></li>
-    <li><button class="tree blank"></button><a href="gaspurge.html">Lavaggio con gas</a></li>
-    <li><button class="tree blank"></button><a href="hcmanualset.html">Impostazione punto manuale HC</a></li>
-    <li><button class="tree blank"></button><a href="parkposition.html">Vai alla posizione di parcheggio</a></li>
-    <li><button class="tree blank"></button><a class="active" href="nozzleclean.html">Pulizia ugelli e calibratura sensore di altezza</a></li>
-    <li><button class="tree blank"></button><a href="edgedetection.html">Accertamento spigoli</a></li>
-    <li><button class="tree blank"></button><a href="focuscomb.html">Calibratura del fuoco mediante struttura a pettine</a></li>
-    <li><button class="tree blank"></button><a href="focaldistance.html">Distanza del fuoco</a></li>
-    <li><button class="tree blank"></button><a href="pilotdiodepos.html">Posizionamento diodo pilota</a></li>
+    <li><button class="tree blank"></button><a href="LubricationCycle.html">Ciclo di lubrificazione</a></li>
+    <li><button class="tree blank"></button><a href="Protective.html">Monitoraggio del vetro di protezione</a></li>
+    <li><button class="tree blank"></button><a href="ScrapCut.html">Taglio di scarti</a></li>
+    <li><button class="tree blank"></button><a href="SheetOrigin.html">Vai al punto di origine del foglio</a></li>
+    <li><button class="tree blank"></button><a href="HeightSensorCal.html">Calibrazione del sensore di altezza d'ingombro</a></li>
+    <li><button class="tree blank"></button><a href="NozzleCentre.html">Centro dell'ugello</a></li>
+    <li><button class="tree blank"></button><a href="TargetShot.html">Tiro al bersaglio</a></li>
+    <li><button class="tree blank"></button><a href="GasPurge.html">Lavaggio con gas</a></li>
+    <li><button class="tree blank"></button><a href="HCManualSet.html">Punto di regolazione manuale HC</a></li>
+    <li><button class="tree blank"></button><a href="ParkPosition.html">Vai alla posizione di parcheggio "Park"</a></li>
+    <li><button class="tree blank"></button><a class="active" href="NozzleClean.html">Pulizia degli ugelli e calibrazione del sensore di altezza d'ingombro</a></li>
+    <li><button class="tree blank"></button><a href="EdgeDetection.html">Riconoscimento dei bordi</a></li>
+    <li><button class="tree blank"></button><a href="FocusComb.html">Pettine di focalizzazione</a></li>
+    <li><button class="tree blank"></button><a href="FocalDistance.html">Distanza focale</a></li>
+    <li><button class="tree blank"></button><a href="PilotDiodePos.html">Posizionamento del diodo pilota</a></li>
    </ul>
   </li>
   <li>
    <button class="tree closed"></button>
-   <a href="../productionplan/index.html">Piano di produzione</a>
+   <a href="../ProductionPlan/Index.html">Piano di produzione</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../productionplan/pp_activation.html">Attivazione/disattivazione</a></li>
-    <li><button class="tree blank"></button><a href="../productionplan/pp_buttons.html">Modifica</a></li>
-    <li><button class="tree blank"></button><a href="../productionplan/pp_stoponsheet.html">Arresto su lamiera</a></li>
-    <li><button class="tree blank"></button><a href="../productionplan/pp_machinesettings.html">Impostazioni della macchina</a></li>
-    <li><button class="tree blank"></button><a href="../productionplan/pp_materialstatusacknowledgement.html">Conferma stato materiale</a></li>
-    <li><button class="tree blank"></button><a href="../productionplan/pp_generalworkflow.html">Workflow</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Create.html">Creare un piano di produzione</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Lock.html">Modifica</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Run.html">Eseguire un piano di produzione</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Loading.html">Caricamento dei fogli</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Material.html">Scorte di materiale</a></li>
    </ul>
   </li>
+  <li><button class="tree blank"></button><a href="../DropnCut/Index.html">SmartRemnant</a></li>
   <li>
    <button class="tree closed"></button>
-   <a href="../troubleshooting/index.html">Risoluzione dei problemi</a>
+   <a href="../Troubleshooting/Index.html">Risoluzione dei problemi</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../troubleshooting/collisions.html">Collisioni frequenti</a></li>
-    <li><button class="tree blank"></button><a href="../troubleshooting/workoffset.html">Offset di lavoro</a></li>
-    <li><button class="tree blank"></button><a href="../troubleshooting/extreme.html">Contorni estremamente piccoli</a></li>
+    <li><button class="tree blank"></button><a href="../Troubleshooting/Collisions.html">Incidenti frequenti</a></li>
+    <li><button class="tree blank"></button><a href="../Troubleshooting/WorkOffset.html">Compensazione del lavoro</a></li>
+    <li><button class="tree blank"></button><a href="../Troubleshooting/Extreme.html">Contorni estremamente piccoli</a></li>
    </ul>
   </li>
-  <li><button class="tree blank"></button><a href="../impressum.html">Informazioni redazionali</a></li>
+  <li><button class="tree blank"></button><a href="../Impressum.html">Informazioni sull'azienda</a></li>
  </ul>
 </div>
 
@@ -138,58 +126,55 @@
   </button>
  </div>
  <div>
-  <a href="index.html">Comandi</a>
+  <a href="Index.html">Comandi</a>
  </div>
  <div>/</div>
  <div>
-  <a href="nozzleclean.html">Pulizia ugelli e calibratura sensore di altezza</a>
+  <a href="NozzleClean.html">Pulizia degli ugelli e calibrazione del sensore di altezza d'ingombro</a>
  </div>
 </nav>
 
             <div id="site-crumb-below">
                 <div id="site-toc-left">
                     <article id="article">
-                        <h1>Pulizia ugelli e calibratura sensore di altezza</h1>
+                        <h1>Pulizia degli ugelli e calibrazione del sensore di altezza d'ingombro</h1>
 <div class="paragraph">
-<p>Attivando questo programma, si pulisce l&#8217;ugello nel punto della spazzola dell&#8217;ugello e
-si calibra il sensore di altezza su una piastra esterna situata vicino al punto della spazzola.</p>
+<p>Attivando questo programma, si procede alla pulizia dell&#8217;ugello in corrispondenza della spazzola e alla calibrazione del sensore di altezza su una piastra esterna situata vicino alla spazzola.</p>
 </div>
 <div class="imageblock">
 <div class="content">
-<img src="img/nozzlecentre2.png" alt="NozzleCentre2" width="600">
+<img src="img/NozzleCentre2.png" alt="NozzleCentre2" width="600">
 </div>
 </div>
-<div id="h000035" class="ulist">
+<div class="ulist">
 <ul>
 <li>
-<p>L&#8217;asse si sposterà sui valori offset definiti configurati nelle impostazioni della macchina.</p>
+<p>L&#8217;asse si sposterà in base ai valori di offset definiti nelle impostazioni della macchina.</p>
 </li>
-</ul>
-</div>
-<div id="h000036" class="ulist">
-<ul>
 <li>
-<p>Accedere a
-<strong>Configura &#8594; Impostazioni della macchina &#8594; Opzioni PLC &#8594; Parametri di controllo &#8594;
-Pulizia ugelli e offset calibratura sensore di altezza</strong>.</p>
+<p>Vai a
+<strong>Configure</strong> &#8594; <strong>Machine Settings</strong> &#8594;
+<strong>PLC Options</strong> &#8594; <strong>Control Parameters</strong> &#8594;
+<strong>Nozzle cleaning &amp; height sensor calibration offsets</strong>.</p>
 <div class="imageblock">
 <div class="content">
-<img src="img/nozzleclean1.png" alt="NozzleClean1" width="700">
+<img src="img/NozzleClean1.png" alt="NozzleClean1" width="700">
 </div>
 </div>
 </li>
 <li>
-<p>Nell&#8217;automazione della produzione, per modificare le opzioni di pulizia automatica ugelli, accedere a
-<strong>Configura &#8594; Impostazioni della macchina &#8594; Opzioni PLC &#8594; Parametri funzioni &#8594;
-Opzioni di pulizia automatica ugelli</strong>.</p>
+<p>Nell&#8217;automazione della produzione, per modificare le opzioni di pulizia automatica degli ugelli, accedere a
+<strong>Configure</strong> &#8594; <strong>Machine Settings</strong> &#8594;
+<strong>PLC Options</strong> &#8594; <strong>Function Parameters</strong> &#8594;
+<strong>Auto Nozzle Clean Options</strong>.</p>
 <div class="imageblock">
 <div class="content">
-<img src="img/nozzleclean.png" alt="NozzleClean" width="700">
+<img src="img/NozzleClean.png" alt="NozzleClean" width="700">
 </div>
 </div>
 </li>
 <li>
-<p>Una regolare pulizia ugelli garantisce una qualità costante dei pezzi.</p>
+<p>Una pulizia regolare degli ugelli garantisce una qualità costante dei pezzi.</p>
 <div class="paragraph">
 <p><span class="image"><img src="img/nozzle.png" alt="nozzle" width="550"></span></p>
 </div>
@@ -201,11 +186,12 @@ Opzioni di pulizia automatica ugelli</strong>.</p>
                 </div>
                 <div id="site-toc-holder">
                     <aside id="site-toc"></aside>
+                    <button id="toc-toggle" type="button" onclick="sTocToggle()" title="Show contents" aria-controls="site-toc" aria-expanded="false"><i class="fa fa-angle-double-left"></i></button>
                 </div>
             </div>
             <nav class="pagination">
- <span class="prev"><a href="parkposition.html">Vai alla posizione di parcheggio</a></span>
- <span class="next"><a href="edgedetection.html">Accertamento spigoli</a></span>
+ <span class="prev"><a href="ParkPosition.html">Vai alla posizione di parcheggio "Park"</a></span>
+ <span class="next"><a href="EdgeDetection.html">Riconoscimento dei bordi</a></span>
 </nav>
 
         </div>
@@ -216,7 +202,7 @@ Opzioni di pulizia automatica ugelli</strong>.</p>
     </div>
     <footer id="site-footer">
         <div class="left">
-            <p>&nbsp;&nbsp;Copyright &copy; 2025 JFY International. All rights reserved.</p>
+            <p>&nbsp;&nbsp;Copyright &copy; 2026 JFY International. All rights reserved.</p>
         </div>
         <div class="middle"></div>
         <div class="right">

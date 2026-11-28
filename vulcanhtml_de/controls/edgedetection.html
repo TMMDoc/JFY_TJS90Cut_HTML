@@ -2,9 +2,7 @@
 <html>
 <head>
   <meta charset="utf-8">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../res/fonts/fonts.css">
   <link rel="stylesheet" href="../res/bento.css">
   <link rel="stylesheet" href="../res/site.css">
   <link rel="stylesheet" href="../res/tree.css">
@@ -14,6 +12,10 @@
   <title>Kantenerkennung</title>
 </head>
 <body id="site-body" onload="sLoaded()">
+    <script>
+        // Restore the TOC panel state before first paint (default: collapsed).
+        try { if (localStorage.getItem("bento-toc") == "open") document.body.classList.add("toc-open"); } catch (e) { }
+    </script>
     <header id="site-header">
         <div id="header-logo"><img src="../img/logo.png" width="100" height="37" /></div>
         <div><p>TJS Cut-90 reference manual</p></div>
@@ -22,111 +24,96 @@
         <nav id="site-nav">
             <div class="treesite">
  <ul>
-  <li><button class="tree blank"></button><a href="../index.html">Willkommen bei TJS Cut-90</a></li>
+  <li><button class="tree blank"></button><a href="../Index.html">Willkommen bei TJS Cut-90</a></li>
   <li>
    <button class="tree closed"></button>
-   <a href="../intro/index.html">Einführung</a>
+   <a href="../Intro/Index.html">Einleitung</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../intro/home.html">Bedienoberfläche</a></li>
-    <li><button class="tree blank"></button><a href="../intro/workflow.html">Workflow</a></li>
-    <li><button class="tree blank"></button><a href="../intro/jog.html">Maschinenbedienung</a></li>
-    <li><button class="tree blank"></button><a href="../intro/controlpanel.html">Bedienpult</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/Home.html">Bedienoberfläche</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/Workflow.html">Arbeitsablauf</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/Jog.html">Maschinenbetrieb</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/ControlPanel.html">Bedienfeld</a></li>
    </ul>
   </li>
   <li>
    <button class="tree closed"></button>
-   <a href="../workflow/index.html">Produktions-Workflow</a>
+   <a href="../Workflow/Index.html">Produktionsablauf</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../workflow/preparation.html">Vorbereitung</a></li>
-    <li><button class="tree blank"></button><a href="../workflow/create.html">Anlegen</a></li>
-    <li><button class="tree blank"></button><a href="../workflow/filemanager.html">Dateiverwaltung</a></li>
-    <li><button class="tree blank"></button><a href="../workflow/programs.html">Programm wählen</a></li>
-    <li><button class="tree blank"></button><a href="../workflow/edit.html">NC-Programm bearbeiten</a></li>
-    <li><button class="tree blank"></button><a href="../workflow/laserfunct.html">Lasertechnologie bearbeiten</a></li>
-    <li><button class="tree blank"></button><a href="../workflow/layout.html">Layout bearbeiten</a></li>
-    <li><button class="tree blank"></button><a href="../workflow/simulation.html">Simulationslauf</a></li>
-    <li><button class="tree blank"></button><a href="../workflow/offset.html">Arbeitsversatzmaße</a></li>
-    <li><button class="tree blank"></button><a href="../workflow/run.html">Ausführen</a></li>
-    <li><button class="tree blank"></button><a href="../workflow/reentry.html">Wiedereinstieg</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Preparation.html">Preparation</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Create.html">Erstellen</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/FileManager.html">Dateiverwaltung</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Programs.html">Programm wählen</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Edit.html">NC-Programm bearbeiten</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/LaserFunct.html">Laser-Technologie bearbeiten</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Layout.html">Layout bearbeiten</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Simulation.html">Simulationslauf</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Offset.html">Arbeitsausgleich</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Run.html">Laufen</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Reentry.html">Wiedereinstieg</a></li>
    </ul>
   </li>
   <li>
    <button class="tree closed"></button>
-   <a href="../ltt/index.html">Lasertechnologietabellen (LTT)</a>
+   <a href="../LTT/Index.html">Lasertechnologietabelle (LTT)</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../ltt/general.html">Terminologie</a></li>
     <li>
      <button class="tree closed"></button>
-     <a href="../ltt/laserdata/index.html">Laserdatenelemente</a>
+     <a href="../LTT/LaserData/Index.html">Laserdaten-Artikel</a>
      <ul class="hide">
-      <li><button class="tree blank"></button><a href="../ltt/laserdata/piercing.html">Einstechen</a></li>
-      <li><button class="tree blank"></button><a href="../ltt/laserdata/multistage.html">Mehrstufiges Einstechen</a></li>
-      <li><button class="tree blank"></button><a href="../ltt/laserdata/cutting.html">Schneiden</a></li>
-      <li><button class="tree blank"></button><a href="../ltt/laserdata/special.html">Spezielle Prozesse</a></li>
+      <li><button class="tree blank"></button><a href="../LTT/LaserData/Piercing.html">Piercing</a></li>
+      <li><button class="tree blank"></button><a href="../LTT/LaserData/Cutting.html">Schneiden</a></li>
+      <li><button class="tree blank"></button><a href="../LTT/LaserData/Special.html">Sonderverfahren</a></li>
      </ul>
     </li>
-    <li><button class="tree blank"></button><a href="../ltt/selection.html">Ändern von Laserdaten</a></li>
-    <li><button class="tree blank"></button><a href="../ltt/export.html">LTT-Verwaltung</a></li>
-    <li><button class="tree blank"></button><a href="../ltt/rampcycles.html">Rampenzyklen</a></li>
-    <li><button class="tree blank"></button><a href="../ltt/flyline.html">FlyLine</a></li>
-    <li><button class="tree blank"></button><a href="../ltt/dca.html">Beschleunigungssteuerung (DCA)</a></li>
-   </ul>
-  </li>
-  <li>
-   <button class="tree closed"></button>
-   <a href="../technology/index.html">Technologiefunktionen</a>
-   <ul class="hide">
-    <li><button class="tree blank"></button><a href="../technology/vaporize.html">Tafel abdampfen</a></li>
-    <li><button class="tree blank"></button><a href="../technology/nano.html">Nanojoints</a></li>
-    <li><button class="tree blank"></button><a href="../technology/pierceline.html">PierceLine-Sensor</a></li>
-    <li><button class="tree blank"></button><a href="../technology/frog.html">Springen</a></li>
-    <li><button class="tree blank"></button><a href="../technology/cuttingtools.html">Schneidwerkzeuge</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/Selection.html">Laserdaten bearbeiten</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/Export.html">Lasertechnologietabelle zum Schneiden</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/Rampcycles.html">Rampenzyklus</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/DCA.html">Beschleunigungskontrolle (DCA)</a></li>
    </ul>
   </li>
   <li>
    <button class="tree open"></button>
-   <a href="index.html">Steuerelemente</a>
+   <a href="Index.html">Bedienelemente</a>
    <ul>
-    <li><button class="tree blank"></button><a href="lubricationcycle.html">Schmierzyklus</a></li>
-    <li><button class="tree blank"></button><a href="protective.html">Schutzglasüberwachung</a></li>
-    <li><button class="tree blank"></button><a href="scrapcut.html">Schrottschnitt</a></li>
-    <li><button class="tree blank"></button><a href="sheetorigin.html">Tafelursprungspunkt anfahren</a></li>
-    <li><button class="tree blank"></button><a href="heightsensorcal.html">Höhensensor-Kalibrierung</a></li>
-    <li><button class="tree blank"></button><a href="nozzlecentre.html">Düsenzentrierung</a></li>
-    <li><button class="tree blank"></button><a href="targetshot.html">Zielschuss</a></li>
-    <li><button class="tree blank"></button><a href="gaspurge.html">Gasspülung</a></li>
-    <li><button class="tree blank"></button><a href="hcmanualset.html">Manueller Sollwert für Höhenregelung</a></li>
-    <li><button class="tree blank"></button><a href="parkposition.html">In Parkposition fahren</a></li>
-    <li><button class="tree blank"></button><a href="nozzleclean.html">Düsenreinigung und Höhensensor-Kalibrierung</a></li>
-    <li><button class="tree blank"></button><a class="active" href="edgedetection.html">Kantenerkennung</a></li>
-    <li><button class="tree blank"></button><a href="focuscomb.html">Fokuskamm</a></li>
-    <li><button class="tree blank"></button><a href="focaldistance.html">Fokuslage</a></li>
-    <li><button class="tree blank"></button><a href="pilotdiodepos.html">Positionierung der Pilotdiode</a></li>
+    <li><button class="tree blank"></button><a href="LubricationCycle.html">Schmierzyklus</a></li>
+    <li><button class="tree blank"></button><a href="Protective.html">Schutzglasüberwachung</a></li>
+    <li><button class="tree blank"></button><a href="ScrapCut.html">Schrottschnitt</a></li>
+    <li><button class="tree blank"></button><a href="SheetOrigin.html">Zum Ursprungspunkt des Blattes wechseln</a></li>
+    <li><button class="tree blank"></button><a href="HeightSensorCal.html">Kalibrierung des Höhensensors</a></li>
+    <li><button class="tree blank"></button><a href="NozzleCentre.html">Düsenmitte</a></li>
+    <li><button class="tree blank"></button><a href="TargetShot.html">Zielschuss</a></li>
+    <li><button class="tree blank"></button><a href="GasPurge.html">Gasspülen</a></li>
+    <li><button class="tree blank"></button><a href="HCManualSet.html">HC-Manual-Sollwert</a></li>
+    <li><button class="tree blank"></button><a href="ParkPosition.html">In die Parkposition fahren</a></li>
+    <li><button class="tree blank"></button><a href="NozzleClean.html">Reinigung der Düse und Kalibrierung des Höhensensors</a></li>
+    <li><button class="tree blank"></button><a class="active" href="EdgeDetection.html">Kantenerkennung</a></li>
+    <li><button class="tree blank"></button><a href="FocusComb.html">Fokuskamm</a></li>
+    <li><button class="tree blank"></button><a href="FocalDistance.html">Fokuslage</a></li>
+    <li><button class="tree blank"></button><a href="PilotDiodePos.html">Positionierung der Pilotdiode</a></li>
    </ul>
   </li>
   <li>
    <button class="tree closed"></button>
-   <a href="../productionplan/index.html">Produktionsplan</a>
+   <a href="../ProductionPlan/Index.html">Produktionsplan</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../productionplan/create.html">Produktionsplan erstellen</a></li>
-    <li><button class="tree blank"></button><a href="../productionplan/lock.html">Änderung</a></li>
-    <li><button class="tree blank"></button><a href="../productionplan/run.html">Produktionsplan ausführen</a></li>
-    <li><button class="tree blank"></button><a href="../productionplan/sequence.html">Ablaufsequenz</a></li>
-    <li><button class="tree blank"></button><a href="../productionplan/loading.html">Tafelbeladung</a></li>
-    <li><button class="tree blank"></button><a href="../productionplan/material.html">Materialbestand</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Create.html">Einen Produktionsplan erstellen</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Lock.html">Änderung</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Run.html">Einen Produktionsplan ausführen</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Loading.html">Einlegen von Blättern</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Material.html">Materialbestand</a></li>
    </ul>
   </li>
-  <li><button class="tree blank"></button><a href="../dropncut/index.html">SmartRemnant</a></li>
+  <li><button class="tree blank"></button><a href="../DropnCut/Index.html">SmartRemnant</a></li>
   <li>
    <button class="tree closed"></button>
-   <a href="../troubleshooting/index.html">Fehlerbehebung</a>
+   <a href="../Troubleshooting/Index.html">Fehlerbehebung</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../troubleshooting/collisions.html">Häufige Kollisionen</a></li>
-    <li><button class="tree blank"></button><a href="../troubleshooting/workoffset.html">Arbeitsversatz</a></li>
-    <li><button class="tree blank"></button><a href="../troubleshooting/extreme.html">Extrem kleine Konturen</a></li>
+    <li><button class="tree blank"></button><a href="../Troubleshooting/Collisions.html">Häufige Zusammenstöße</a></li>
+    <li><button class="tree blank"></button><a href="../Troubleshooting/WorkOffset.html">Arbeitsversatz</a></li>
+    <li><button class="tree blank"></button><a href="../Troubleshooting/Extreme.html">Extrem kleine Konturen</a></li>
    </ul>
   </li>
-  <li><button class="tree blank"></button><a href="../impressum.html">Impressum</a></li>
+  <li><button class="tree blank"></button><a href="../Impressum.html">Unternehmensinformationen</a></li>
  </ul>
 </div>
 
@@ -139,11 +126,11 @@
   </button>
  </div>
  <div>
-  <a href="index.html">Steuerelemente</a>
+  <a href="Index.html">Bedienelemente</a>
  </div>
  <div>/</div>
  <div>
-  <a href="edgedetection.html">Kantenerkennung</a>
+  <a href="EdgeDetection.html">Kantenerkennung</a>
  </div>
 </nav>
 
@@ -152,113 +139,106 @@
                     <article id="article">
                         <h1>Kantenerkennung</h1>
 <div class="paragraph">
-<p>Die Kantenerkennungsfunktion dient zum Berechnen des Ausgangspunkts und des Drehwinkels der Tafel.</p>
+<p>Die Kantenerkennung dient dazu, den Ursprungspunkt und den Drehwinkel des Blattes zu berechnen.</p>
 </div>
 <div class="paragraph">
-<p>Entsprechend der Rotation der Tafel muss die XY-Ebene des Programms so gedreht werden, dass die Jobs in die gedrehte Tafel eingepasst werden.</p>
+<p>Entsprechend der Drehung der Platte muss die XY-Ebene des Programms so gedreht werden, dass die Jobs auf die gedrehte Platte passen.</p>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="highlightjs highlight"><code class="language-none hljs">Syntax: G17 D = Rotation der Tafel</code></pre>
+<pre class="highlightjs highlight"><code class="language-none hljs">Syntax: G17 D=Sheet Rotation</code></pre>
 </div>
 </div>
 <div class="ulist">
 <ul>
 <li>
-<p>Um diese Funktion zu aktivieren, navigieren Sie zu</p>
+<p>Um diese Funktion zu aktivieren, navigieren Sie zu
+<strong>Configure</strong> &#8594; <strong>Machine Settings</strong> &#8594;
+<strong>PLC Options</strong> &#8594; <strong>Function Parameters</strong>.</p>
 </li>
-</ul>
-</div>
-<div class="paragraph">
-<p><strong>Konfigurieren &#8594; Maschineneinstellungen &#8594; PLC-Optionen &#8594; Funktionsparameter</strong>.</p>
-</div>
-<div class="ulist">
-<ul>
 <li>
-<p>Aktivieren Sie <strong>Tafelkantenfunktion aktivieren</strong> in <strong>Regelung für diverse Maschinenfunktionen</strong>.</p>
+<p><strong>Activate Sheet Edge function</strong> aus aktivieren
+<strong>Machine Miscellaneous Control</strong>.</p>
 <div class="imageblock">
 <div class="content">
-<img src="img/sheetedgefunction.png" alt="SheetEdgeFunction" width="700">
+<img src="img/SheetEdgeFunction.png" alt="SheetEdgeFunction" width="700">
 </div>
 </div>
 </li>
 <li>
-<p>Es besteht auch die Möglichkeit, die Kantenerkennung manuell zu programmieren.</p>
+<p>Es ist auch möglich, die Kantenerkennung manuell zu programmieren.</p>
 </li>
 <li>
-<p>Wechseln Sie zur Seite <strong>Steuerelemente</strong> und wählen Sie dort <strong>Kantenerkennung</strong> aus.</p>
+<p>Wechseln Sie zur Seite <strong>Controls</strong>, um die Seite zu wählen
+<strong>Edge detection program</strong>.</p>
 <div class="imageblock">
 <div class="content">
-<img src="img/edgedetect.png" alt="EdgeDetect" width="500">
+<img src="img/EdgeDetect.png" alt="EdgeDetect" width="500">
 </div>
 </div>
 </li>
 <li>
-<p>Wenn der Bediener das Programm <strong>Kantenerkennung</strong> auswählt, muss er die Tafellänge der X- und Y-Achse eingeben, damit die Kanten erkannt werden können.</p>
+<p>Nach Wahl des <strong>Edge detection program</strong> muss der Bediener die Tafellänge entlang der X- und Y-Achse eingeben, um die Randzonen zu erkennen.</p>
 <div class="imageblock">
 <div class="content">
-<img src="img/edgeprogramactive.png" alt="EdgeProgramActive" width="400">
+<img src="img/EdgeProgramActive.png" alt="EdgeProgramActive" width="400">
 </div>
 </div>
 </li>
 <li>
-<p>Für die aktuelle automatische Kantenerkennung (3-Punkt-Kantenerkennung),
-muss der Bediener die Größe der Tafel genau eingeben, und gleichzeitig muss sich der Schneidkopf genau in der Nähe der Ecke der Tafel befinden.
-Andernfalls kann die Kantenerkennung fehlschlagen.</p>
+<p>Für die derzeitige automatische Kantenerkennung (3-Punkt-Kantenerkennung) muss der Bediener die Größe der Platte genau eingeben, und gleichzeitig muss der Schneidkopf präzise in der Nähe der Ecke der Platte positioniert werden.
+Andernfalls kann die Erkennung der Ränder fehlschlagen.</p>
 </li>
 <li>
-<p>Nach dem Ausführen der Kantenerkennungsfunktion wechselt das Programm zum Ursprungspunkt, bewegt die Z-Achse nach unten in die Ecke und wartet auf die Bestätigung des Bedieners zum Programmstart.</p>
+<p>Nach Ausführung der Kantenerkennungsfunktion fährt das Programm zum Ursprungspunkt, bewegt die Z-Achse nach unten zur Ecke und wartet auf die Quittierung des Bedieners, um das Programm zu starten.</p>
 </li>
 <li>
-<p>Um diese Funktion zu aktivieren, navigieren Sie zu</p>
+<p>Um diese Funktion zu aktivieren, navigieren Sie zu
+<strong>Configure</strong> &#8594; <strong>Machine Settings</strong> &#8594;
+<strong>PLC Options</strong> &#8594; <strong>Control Parameters</strong>.</p>
+<div class="imageblock">
+<div class="content">
+<img src="img/MachineSettings.png" alt="MachineSettings" width="400">
+</div>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="img/EdgeDetectProgram.png" alt="EdgeDetectProgram" width="700">
+</div>
+</div>
 </li>
-</ul>
-</div>
-<div class="paragraph">
-<p><strong>Konfigurieren &#8594; Maschineneinstellungen &#8594; PLC-Optionen &#8594; Steuerungsparameter</strong>.</p>
-</div>
-<div class="paragraph">
-<p>+
-image::MachineSettings.png[,400]</p>
-</div>
-<div class="paragraph">
-<p>+
-image::EdgeDetectProgram.png[,700]</p>
-</div>
+<li>
+<p>Wählen Sie die Checkbox <strong>Acknowledge the sheet origin point</strong>.</p>
 <div class="ulist">
 <ul>
 <li>
-<p>Aktivieren Sie das Kontrollkästchen <strong>Ursprungspunkt der Tafel quittieren</strong>.</p>
-<div class="ulist">
-<ul>
-<li>
-<p>Wenn diese Option ausgewählt ist (entspricht dem aktuellen Verhalten):</p>
+<p>Wenn diese Option gewählt ist (entspricht dem aktuellen Verhalten):</p>
 <div class="olist arabic">
 <ol class="arabic">
 <li>
-<p>Kopf bewegt sich zum Ursprungspunkt.</p>
+<p>Kopfbewegung zum Ursprungspunkt.</p>
 </li>
 <li>
-<p>Z-Achse fährt in die untere Position.</p>
+<p>Bewegen Sie die Z-Achse in die untere Position.</p>
 </li>
 <li>
-<p>Das Programm wartet auf die Bestätigung des Bedieners für den Zyklusstart.</p>
+<p>Warten Sie, bis der Bediener den Start des Zyklus quittiert hat.</p>
 </li>
 </ol>
 </div>
 </li>
 <li>
-<p>Wenn diese Option nicht ausgewählt ist:</p>
+<p>Wenn diese Option nicht gewählt ist:</p>
 <div class="olist arabic">
 <ol class="arabic">
 <li>
 <p>Die Pilotdiode wird zum Ursprungspunkt verschoben.</p>
 </li>
 <li>
-<p>Das Programm verweilt für 3 Sekunden.</p>
+<p>Das Programm läuft 3 Sekunden lang.</p>
 </li>
 <li>
-<p>Programmstart wird fortgesetzt.</p>
+<p>Das Programm wird fortgesetzt.</p>
 </li>
 </ol>
 </div>
@@ -273,11 +253,12 @@ image::EdgeDetectProgram.png[,700]</p>
                 </div>
                 <div id="site-toc-holder">
                     <aside id="site-toc"></aside>
+                    <button id="toc-toggle" type="button" onclick="sTocToggle()" title="Show contents" aria-controls="site-toc" aria-expanded="false"><i class="fa fa-angle-double-left"></i></button>
                 </div>
             </div>
             <nav class="pagination">
- <span class="prev"><a href="nozzleclean.html">Düsenreinigung und Höhensensor-Kalibrierung</a></span>
- <span class="next"><a href="focuscomb.html">Fokuskamm</a></span>
+ <span class="prev"><a href="NozzleClean.html">Reinigung der Düse und Kalibrierung des Höhensensors</a></span>
+ <span class="next"><a href="FocusComb.html">Fokuskamm</a></span>
 </nav>
 
         </div>

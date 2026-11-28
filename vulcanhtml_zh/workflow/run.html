@@ -2,9 +2,7 @@
 <html>
 <head>
   <meta charset="utf-8">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../res/fonts/fonts.css">
   <link rel="stylesheet" href="../res/bento.css">
   <link rel="stylesheet" href="../res/site.css">
   <link rel="stylesheet" href="../res/tree.css">
@@ -14,6 +12,10 @@
   <title>运行</title>
 </head>
 <body id="site-body" onload="sLoaded()">
+    <script>
+        // Restore the TOC panel state before first paint (default: collapsed).
+        try { if (localStorage.getItem("bento-toc") == "open") document.body.classList.add("toc-open"); } catch (e) { }
+    </script>
     <header id="site-header">
         <div id="header-logo"><img src="../img/logo.png" width="100" height="37" /></div>
         <div><p>TJS Cut-90 reference manual</p></div>
@@ -22,111 +24,96 @@
         <nav id="site-nav">
             <div class="treesite">
  <ul>
-  <li><button class="tree blank"></button><a href="../index.html">欢迎来到 TJS Cut-90</a></li>
+  <li><button class="tree blank"></button><a href="../Index.html">欢迎使用TJS Cut-90</a></li>
   <li>
    <button class="tree closed"></button>
-   <a href="../intro/index.html">介绍</a>
+   <a href="../Intro/Index.html">導言</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../intro/home.html">用户界面</a></li>
-    <li><button class="tree blank"></button><a href="../intro/workflow.html">工作流程</a></li>
-    <li><button class="tree blank"></button><a href="../intro/jog.html">机床操作</a></li>
-    <li><button class="tree blank"></button><a href="../intro/controlpanel.html">控制面板</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/Home.html">介面</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/Workflow.html">工作流程</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/Jog.html">機台操作</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/ControlPanel.html">控制面板</a></li>
    </ul>
   </li>
   <li>
    <button class="tree open"></button>
-   <a href="index.html">生产工作流程</a>
+   <a href="Index.html">制作工作流程</a>
    <ul>
-    <li><button class="tree blank"></button><a href="preparation.html">准备</a></li>
-    <li><button class="tree blank"></button><a href="create.html">创建</a></li>
-    <li><button class="tree blank"></button><a href="filemanager.html">文件管理</a></li>
-    <li><button class="tree blank"></button><a href="programs.html">选择程序</a></li>
-    <li><button class="tree blank"></button><a href="edit.html">编辑NC代码</a></li>
-    <li><button class="tree blank"></button><a href="laserfunct.html">编辑激光工艺</a></li>
-    <li><button class="tree blank"></button><a href="layout.html">编辑布局</a></li>
-    <li><button class="tree blank"></button><a href="simulation.html">模拟运行</a></li>
-    <li><button class="tree blank"></button><a href="offset.html">工作偏移</a></li>
-    <li><button class="tree blank"></button><a class="active" href="run.html">运行</a></li>
-    <li><button class="tree blank"></button><a href="reentry.html">重入</a></li>
+    <li><button class="tree blank"></button><a href="Preparation.html">Preparation</a></li>
+    <li><button class="tree blank"></button><a href="Create.html">创建</a></li>
+    <li><button class="tree blank"></button><a href="FileManager.html">文件管理</a></li>
+    <li><button class="tree blank"></button><a href="Programs.html">选择项目</a></li>
+    <li><button class="tree blank"></button><a href="Edit.html">编辑數控程式</a></li>
+    <li><button class="tree blank"></button><a href="LaserFunct.html">编辑激光製程</a></li>
+    <li><button class="tree blank"></button><a href="Layout.html">编辑版式</a></li>
+    <li><button class="tree blank"></button><a href="Simulation.html">模擬運行</a></li>
+    <li><button class="tree blank"></button><a href="Offset.html">工作抵消</a></li>
+    <li><button class="tree blank"></button><a class="active" href="Run.html">运行</a></li>
+    <li><button class="tree blank"></button><a href="Reentry.html">重新進入</a></li>
    </ul>
   </li>
   <li>
    <button class="tree closed"></button>
-   <a href="../ltt/index.html">激光工艺表（LTT）</a>
+   <a href="../LTT/Index.html">雷射製程資料表（LTT）</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../ltt/general.html">术语</a></li>
     <li>
      <button class="tree closed"></button>
-     <a href="../ltt/laserdata/index.html">激光数据项目</a>
+     <a href="../LTT/LaserData/Index.html">激光数据项</a>
      <ul class="hide">
-      <li><button class="tree blank"></button><a href="../ltt/laserdata/piercing.html">穿刺</a></li>
-      <li><button class="tree blank"></button><a href="../ltt/laserdata/multistage.html">多级穿刺</a></li>
-      <li><button class="tree blank"></button><a href="../ltt/laserdata/cutting.html">切割</a></li>
-      <li><button class="tree blank"></button><a href="../ltt/laserdata/special.html">特殊流程</a></li>
+      <li><button class="tree blank"></button><a href="../LTT/LaserData/Piercing.html">穿孔</a></li>
+      <li><button class="tree blank"></button><a href="../LTT/LaserData/Cutting.html">切割</a></li>
+      <li><button class="tree blank"></button><a href="../LTT/LaserData/Special.html">特殊處理</a></li>
      </ul>
     </li>
-    <li><button class="tree blank"></button><a href="../ltt/selection.html">修改激光数据</a></li>
-    <li><button class="tree blank"></button><a href="../ltt/export.html">LTT管理</a></li>
-    <li><button class="tree blank"></button><a href="../ltt/rampcycles.html">斜坡循环</a></li>
-    <li><button class="tree blank"></button><a href="../ltt/flyline.html">FlyLine</a></li>
-    <li><button class="tree blank"></button><a href="../ltt/dca.html">加速度控制（DCA）</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/Selection.html">修改激光数据</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/Export.html">LTT管理层</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/Rampcycles.html">Ramp Cycles</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/DCA.html">加速度控制（DCA）</a></li>
    </ul>
   </li>
   <li>
    <button class="tree closed"></button>
-   <a href="../technology/index.html">工艺功能</a>
+   <a href="../Controls/Index.html">控制</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../technology/vaporize.html">蒸发板材</a></li>
-    <li><button class="tree blank"></button><a href="../technology/nano.html">纳米连接</a></li>
-    <li><button class="tree blank"></button><a href="../technology/pierceline.html">PierceLine探针</a></li>
-    <li><button class="tree blank"></button><a href="../technology/frog.html">蛙跳</a></li>
-    <li><button class="tree blank"></button><a href="../technology/cuttingtools.html">切割工具</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/LubricationCycle.html">潤滑週期</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/Protective.html">保護鏡片監控</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/ScrapCut.html">废料切割</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/SheetOrigin.html">转到工作表起始位置</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/HeightSensorCal.html">高度传感器校準</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/NozzleCentre.html">噴嘴中心</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/TargetShot.html">瞄准射击</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/GasPurge.html">氣體吹噴</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/HCManualSet.html">HC 手动设定点</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/ParkPosition.html">转至驻车位置</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/NozzleClean.html">噴嘴清潔與高度传感器校準</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/EdgeDetection.html">边缘辨識</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/FocusComb.html">梳形焦點</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/FocalDistance.html">焦點位置</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/PilotDiodePos.html">导向二極體定位</a></li>
    </ul>
   </li>
   <li>
    <button class="tree closed"></button>
-   <a href="../controls/index.html">控制</a>
+   <a href="../ProductionPlan/Index.html">生產計劃</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../controls/lubricationcycle.html">润滑循环</a></li>
-    <li><button class="tree blank"></button><a href="../controls/protective.html">玻璃保护片监控</a></li>
-    <li><button class="tree blank"></button><a href="../controls/scrapcut.html">废料切割</a></li>
-    <li><button class="tree blank"></button><a href="../controls/sheetorigin.html">转到板材原点</a></li>
-    <li><button class="tree blank"></button><a href="../controls/heightsensorcal.html">高度探针校准</a></li>
-    <li><button class="tree blank"></button><a href="../controls/nozzlecentre.html">喷嘴中心</a></li>
-    <li><button class="tree blank"></button><a href="../controls/targetshot.html">目标射击</a></li>
-    <li><button class="tree blank"></button><a href="../controls/gaspurge.html">冲刷气体</a></li>
-    <li><button class="tree blank"></button><a href="../controls/hcmanualset.html">HC手动设定点</a></li>
-    <li><button class="tree blank"></button><a href="../controls/parkposition.html">转到停机位置</a></li>
-    <li><button class="tree blank"></button><a href="../controls/nozzleclean.html">喷嘴清洁和高度探针校准</a></li>
-    <li><button class="tree blank"></button><a href="../controls/edgedetection.html">边缘检测</a></li>
-    <li><button class="tree blank"></button><a href="../controls/focuscomb.html">焦点梳</a></li>
-    <li><button class="tree blank"></button><a href="../controls/focaldistance.html">焦距</a></li>
-    <li><button class="tree blank"></button><a href="../controls/pilotdiodepos.html">引导二极管定位</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Create.html">制定生產計劃</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Lock.html">更改</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Run.html">運行生產規劃</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Loading.html">图纸加载</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Material.html">材料库存</a></li>
    </ul>
   </li>
+  <li><button class="tree blank"></button><a href="../DropnCut/Index.html">SmartRemnant</a></li>
   <li>
    <button class="tree closed"></button>
-   <a href="../productionplan/index.html">生产计划</a>
+   <a href="../Troubleshooting/Index.html">故障排除</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../productionplan/create.html">创建生产计划</a></li>
-    <li><button class="tree blank"></button><a href="../productionplan/lock.html">修改</a></li>
-    <li><button class="tree blank"></button><a href="../productionplan/run.html">运行生产计划</a></li>
-    <li><button class="tree blank"></button><a href="../productionplan/sequence.html">运行顺序</a></li>
-    <li><button class="tree blank"></button><a href="../productionplan/loading.html">板材装载</a></li>
-    <li><button class="tree blank"></button><a href="../productionplan/material.html">材料库存</a></li>
+    <li><button class="tree blank"></button><a href="../Troubleshooting/Collisions.html">频繁的碰撞</a></li>
+    <li><button class="tree blank"></button><a href="../Troubleshooting/WorkOffset.html">工作偏移量</a></li>
+    <li><button class="tree blank"></button><a href="../Troubleshooting/Extreme.html">极细微的轮廓</a></li>
    </ul>
   </li>
-  <li><button class="tree blank"></button><a href="../dropncut/index.html">SmartRemnant</a></li>
-  <li>
-   <button class="tree closed"></button>
-   <a href="../troubleshooting/index.html">故障排除</a>
-   <ul class="hide">
-    <li><button class="tree blank"></button><a href="../troubleshooting/collisions.html">频繁碰撞</a></li>
-    <li><button class="tree blank"></button><a href="../troubleshooting/workoffset.html">工作偏移</a></li>
-    <li><button class="tree blank"></button><a href="../troubleshooting/extreme.html">极小轮廓</a></li>
-   </ul>
-  </li>
-  <li><button class="tree blank"></button><a href="../impressum.html">版本说明</a></li>
+  <li><button class="tree blank"></button><a href="../Impressum.html">公司信息</a></li>
  </ul>
 </div>
 
@@ -139,11 +126,11 @@
   </button>
  </div>
  <div>
-  <a href="index.html">生产工作流程</a>
+  <a href="Index.html">制作工作流程</a>
  </div>
  <div>/</div>
  <div>
-  <a href="run.html">运行</a>
+  <a href="Run.html">运行</a>
  </div>
 </nav>
 
@@ -155,24 +142,24 @@
 <h2 id="_程序选择器">程序选择器</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>选择程序并按运行键将用户导航到运行选项卡。程序名称、尺寸、NCR状态和激光参数（轴详情、速度、气体压力、功率、气体类型、喷嘴高度、焦距、当前工作坐标系、工具坐标系、使用的M功能）显示在顶部。</p>
+<p>在控制面板中选择程序并点击<strong>Run</strong>按钮，系统将引导用户进入“运行”选项卡。 頂部顯示程序名稱、尺寸、NCR狀態以及激光參數（軸詳細信息、速度、氣壓、功率、氣體種類、噴嘴高度、焦點位置、当前工作座標系、刀具座標系、使用的M代碼）。</p>
 </div>
 <div class="ulist">
 <ul>
 <li>
-<p><strong>启动：</strong> 启动程序。</p>
+<p><strong>Start</strong>：程式啟動。</p>
 </li>
 <li>
-<p><strong>暂停：</strong> 暂停程序。此选项仅在用户启动程序时可用。</p>
+<p><strong>Pause</strong>：暂停程序。此選項僅在使用者啟動程序時可用。</p>
 </li>
 <li>
-<p><strong>继续：</strong> 继续执行已暂停的程序。</p>
+<p><strong>Continue</strong>：繼續暂停的程序。</p>
 </li>
 <li>
-<p><strong>停止或中止：</strong> 停止程序。</p>
+<p><strong>Stop 或 Abort</strong>：停止程序。</p>
 </li>
 <li>
-<p><strong>编辑：</strong> 编辑程序，导航到前面提到的程序编辑页面。</p>
+<p><strong>Edit</strong>：编辑该程序，它会進行導覽，並跳转到前面提到的该程序的编辑页面。</p>
 </li>
 </ul>
 </div>
@@ -185,44 +172,39 @@
 <p>LST/布局程序显示如下：</p>
 </div>
 <div class="paragraph">
-<p><span class="image"><img src="img/mainlst.png" alt="mainLst"></span></p>
+<p><span class="image"><img src="img/mainLst.png" alt="mainLst"></span></p>
 </div>
 <div class="paragraph">
-<p>DIN程序显示如下，</p>
+<p><strong>S：</strong>工作偏移量</p>
 </div>
 <div class="paragraph">
-<p><span class="image"><img src="img/maindin.png" alt="mainDIN"></span></p>
+<p><strong>T：</strong>下模移動機構偏移量</p>
 </div>
 <div class="paragraph">
-<p>大多数信息都是不言自明的。右侧屏幕的参数
-显示以下信息：</p>
+<p><strong>M：</strong>工作 M 功能</p>
 </div>
 <div class="paragraph">
-<p><strong>S:</strong> 工作偏移</p>
-</div>
-<div class="paragraph">
-<p><strong>T:</strong> 模具偏移值</p>
-</div>
-<div class="paragraph">
-<p><strong>M:</strong> 激活的M功能
-如果离线编程输出程序运行时间，它将另外显示在主屏幕上。</p>
+<p>如果離線編程輸出了程式運行時間，該時間還將顯示在主屏幕上。</p>
 </div>
 <div class="paragraph">
 <p><span class="image"><img src="img/main.png" alt="main" width="800"></span></p>
 </div>
 <div class="paragraph">
-<p>运行时间 (NetProcessingTime)。
-估计时间（请参阅离线编程的数据）。
-更新当前活动信号程序的时间信息。一旦程序启动，时间计算将启动；新的程序启动时它将被重置。</p>
+<p><strong>Running time</strong>（NetProcessingTime）。</p>
+</div>
+<div class="paragraph">
+<p><strong>Estimate time</strong>（引用離線編程中的數據）。</p>
+</div>
+<div class="paragraph">
+<p>時間信息将根据当前正在运行的信号程序进行更新。程序一启动，時間計算便开始，并在新程序启动时重置。</p>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="_速度倍率">速度倍率</h2>
+<h2 id="_speed_override">Speed Override</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>用户可以使用倍率 + 和倍率 - 来影响
-轴移动的速度（百分比）。</p>
+<p>用户可以使用控制面板中的“覆盖<span class="icon"><i class="fa fa-plus"></i></span>”和“覆盖<span class="icon"><i class="fa fa-minus"></i></span>”按鍵區来调整軸速度（以百分比为单位）。</p>
 </div>
 <div class="imageblock">
 <div class="content">
@@ -232,22 +214,18 @@
 <div class="ulist">
 <ul>
 <li>
-<p><strong>倍率 +：</strong> 增加配置/设置的轴或路径速度的倍率百分比。10%以上，数值以10%为增量变化，10%以下则以1%的增量变化。</p>
+<p><strong>覆盖<span class="icon"><i class="fa fa-plus"></i></span>：</strong>提高已配置/设置的軸或路径速度的倍率。超过10%时，该值以10%为增量进行更改；低于10%时，则以1%为增量进行更改。</p>
 </li>
 <li>
-<p><strong>倍率 -：</strong> 降低配置/设置的轴或路径速度的倍率百分比。10 ％以上，该值以10 ％的递减量变化，10 ％以下则以1%的递减量变化。用户还可以使用滑块增加或
-降低速度。</p>
+<p><strong>覆蓋<span class="icon"><i class="fa fa-minus"></i></span>：</strong>降低已配置/设定的軸或路径速度的倍率。当倍率高于10%时，该值以10%为增量进行更改；低于10%时，则以1%为增量进行更改。用户还可以使用滑動調節器来增加或减少速度。</p>
 </li>
 </ul>
 </div>
 <div class="paragraph">
-<p><strong>当机床运行时，用户可以在不同的选项卡之间导航：</strong></p>
+<p>在機台運行時，使用者可以在不同的標籤頁之間導覽：</p>
 </div>
 <div class="paragraph">
-<p>即使机床在忙着切割板材，用户也可能退出 <strong>运行</strong> 页面。这是必要的，因为在程序运行时，
-操作员可能需要准备下一组程序（编辑程序，更改激光参数等）用于生产。此外，当
-用户在程序运行时切换选项卡时，会显示一个迷你播放器
-告知用户正在切割的程序的当前状态，而无需移动到 <strong>运行</strong> 选项卡。</p>
+<p>即使用機台正在切割板材，用户也可以离开<strong>Run</strong>页面。这是必要的，因为在程序运行期间，操作员可能需要为生产准备下一组程序（编辑程序、更改雷射參數等）。 此外，当用户在程序运行时切换标签页时，系统会显示一个迷你播放器，以便用户了解当前正在切割的程式状态，而无需切换到<strong>Run</strong>标签页。</p>
 </div>
 <div class="imageblock">
 <div class="content">
@@ -260,7 +238,7 @@
 <h2 id="_显示">显示</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>用户可以在图纸中打开或关闭板材、机床和横移显示。</p>
+<p>用户可以在圖紙中接通／關斷板材、機台和移動路径的显示。</p>
 </div>
 <div class="imageblock">
 <div class="content">
@@ -268,39 +246,31 @@
 </div>
 </div>
 <div class="paragraph">
-<p>PLC静态消息显示在运行页面的左下角。</p>
+<p>PLC静态消息显示在“运行”页面的下緣。</p>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="_状态">状态</h2>
+<h2 id="_status">status</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>用户可以查看程序和机床状态的信息，它是只读类型。</p>
+<p>用户可以查看程序信息和機台狀態，該界面為唯讀模式。</p>
 </div>
 <div class="imageblock">
 <div class="content">
-<img src="img/image57.jpeg" alt="Program information window" width="800">
+<img src="img/image57.png" alt="Program information window" width="800">
 </div>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="_程序控制">程序控制</h2>
+<h2 id="_program_controls">Program controls</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>当程序运行时，用户可以通过选择所需的选项来控制程序。在程序控制中选择的选项将显示在左下角。</p>
-</div>
-<div class="imageblock">
-<div class="content">
-<img src="img/image58.jpeg" alt="program controls window" width="800">
-</div>
+<p>当程序处于“运行”状态时，用户可通过选择所需选項来控制程序。在Program controls中选择的选項将显示在左下角。</p>
 </div>
 <div class="paragraph">
-<p>在DIN程序中，将显示程序控制中的所有选项。</p>
-</div>
-<div class="paragraph">
-<p>在LST/FXLYT程序中，将仅显示三个选项：</p>
+<p>在 LST/FXLYT 程序中，只会显示三个選項：</p>
 </div>
 <div class="imageblock">
 <div class="content">
@@ -320,25 +290,26 @@
    <a href="#_程序选择器">程序选择器</a>
   </li>
   <li level="1">
-   <a href="#_速度倍率">速度倍率</a>
+   <a href="#_speed_override">Speed Override</a>
   </li>
   <li level="1">
    <a href="#_显示">显示</a>
   </li>
   <li level="1">
-   <a href="#_状态">状态</a>
+   <a href="#_status">status</a>
   </li>
   <li level="1">
-   <a href="#_程序控制">程序控制</a>
+   <a href="#_program_controls">Program controls</a>
   </li>
  </ul>
 </aside>
 
+                    <button id="toc-toggle" type="button" onclick="sTocToggle()" title="Show contents" aria-controls="site-toc" aria-expanded="false"><i class="fa fa-angle-double-left"></i></button>
                 </div>
             </div>
             <nav class="pagination">
- <span class="prev"><a href="offset.html">工作偏移</a></span>
- <span class="next"><a href="reentry.html">重入</a></span>
+ <span class="prev"><a href="Offset.html">工作抵消</a></span>
+ <span class="next"><a href="Reentry.html">重新進入</a></span>
 </nav>
 
         </div>

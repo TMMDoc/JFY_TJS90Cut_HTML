@@ -1,96 +1,101 @@
-Version=58
-APPNAME=Vulcan Control
+Version=59
+APPNAME=TJS Cut-90
 BRAND=JFY
+CUTTINGUNIT=Cutting Unit
+DFC=SteadyFocus
+DROPNCUT=SmartRemnant
 FLAVOR=JFY
 JFY=
 LANGUAGE=EN
 Folders=9
-Pages=64
+Pages=55
 UIXlate=False, DebugUIXlate=False, Language=EN
 
-contents.txt • 255901.025916
-impressum.adoc • Informazioni redazionali
-Index.adoc • Benvenuto in {APPNAME}
-manifest.txt • 253015.033054
-configure\contents.txt • 255909.065930
-configure\index.adoc • Configurazione della macchina
-configure\LaserDB.adoc • Banca dati laser
-configure\setting.adoc • Impostazioni della macchina
+contents.txt • 265915.055921
+impressum.JFY.adoc • Informazioni sull'azienda
+Impressum.TRUMPF.adoc • Informazioni sull'azienda
+Index.adoc • Benvenuto su {APPNAME}
+manifest.txt • 265026.075030
+Configure\contents.txt • 265704.035729
+Configure\index.adoc • Configurazione della macchina
+Configure\LaserDB.adoc • Database dei laser
+Configure\setting.adoc • Impostazioni della macchina
 Controls\contents.txt • 255901.025913
-Controls\EdgeDetection.adoc • Accertamento spigoli
-Controls\FocalDistance.adoc • Distanza del fuoco
-Controls\FocusComb.adoc • Calibratura del fuoco mediante struttura a pettine
+Controls\EdgeDetection.adoc • Riconoscimento dei bordi
+Controls\FocalDistance.adoc • Distanza focale
+Controls\FocusComb.adoc • Pettine di focalizzazione
 Controls\GasPurge.adoc • Lavaggio con gas
-Controls\HCManualSet.adoc • Impostazione punto manuale HC
-Controls\HeightSensorCal.adoc • Calibratura sensore di altezza
+Controls\HCManualSet.adoc • Punto di regolazione manuale HC
+Controls\HeightSensorCal.adoc • Calibrazione del sensore di altezza d'ingombro
 Controls\index.adoc • Comandi
 Controls\LubricationCycle.adoc • Ciclo di lubrificazione
 Controls\NozzleCentre.adoc • Centro dell'ugello
-Controls\NozzleClean.adoc • Pulizia ugelli e calibratura sensore di altezza
-Controls\ParkPosition.adoc • Vai alla posizione di parcheggio
-Controls\PilotDiodePos.adoc • Posizionamento diodo pilota
+Controls\NozzleClean.adoc • Pulizia degli ugelli e calibrazione del sensore di altezza d'ingombro
+Controls\ParkPosition.adoc • Vai alla posizione di parcheggio "Park"
+Controls\PilotDiodePos.adoc • Posizionamento del diodo pilota
 Controls\Protective.adoc • Monitoraggio del vetro di protezione
-Controls\ScrapCut.adoc • Taglio degli sfridi
-Controls\SheetOrigin.adoc • Vai al punto di origine lamiera
-Controls\TargetShot.adoc • Colpo target
-Controls\traversal.adoc • Soffiaggio trasversale
+Controls\ScrapCut.adoc • Taglio di scarti
+Controls\SheetOrigin.adoc • Vai al punto di origine del foglio
+Controls\TargetShot.adoc • Tiro al bersaglio
+Controls\traversal.adoc • Colpo trasversale
+DropnCut\contents.txt • 264301.024352
+DropnCut\index.adoc • {DROPNCUT}
 Intro\contents.txt • 255909.065930
-Intro\ControlPanel.adoc • Pannello di comando
+Intro\ControlPanel.adoc • Pannello di controllo
 Intro\Home.adoc • Interfaccia utente
 Intro\index.adoc • Introduzione
 Intro\Jog.adoc • Funzionamento della macchina
-Intro\Workflow.adoc • Workflow
-LTT\contents.txt • 255909.065930
+Intro\Workflow.adoc • Flusso di lavoro
+LTT\contents.txt • 263605.053612
 LTT\DCA.adoc • Controllo dell'accelerazione (DCA)
-LTT\export.adoc • Gestione LTT
-LTT\FlyLine.adoc • FlyLine
-LTT\General.adoc • Terminologia
-LTT\Index.adoc • Tabelle tecnologica laser (LTT)
-LTT\rampCycles.adoc • Cicli a rampa
+LTT\export.adoc • Direzione della tabella tecnologica laser per il taglio
+LTT\Index.adoc • Tavole tecnologiche laser per il taglio (LTT)
+LTT\rampCycles.adoc • Ciclo a rampa
 LTT\selection.adoc • Modifica dei dati laser
-modify\contents.txt • 255909.065930
-modify\Index.adoc • Modifica di un programma
-modify\microjoints.adoc • Modifica microgiunzioni
-modify\renest.adoc • Rinesting
-ProductionPlan\contents.txt • 250603.040613
+Modify\contents.txt • 265704.035730
+Modify\Index.adoc • Modifica di un programma
+Modify\microjoints.adoc • Modifica delle microgiunzioni
+Modify\renest.adoc • Re-rinest
+ProductionPlan\contents.txt • 263605.053612
+ProductionPlan\create.adoc • Creare un piano di produzione
 ProductionPlan\index.adoc • Piano di produzione
-ProductionPlan\PP_Activation.adoc • Attivazione/disattivazione
-ProductionPlan\PP_Buttons.adoc • Modifica
-ProductionPlan\PP_GeneralWorkflow.adoc • Workflow
-ProductionPlan\PP_MachineSettings.adoc • Impostazioni della macchina
-ProductionPlan\PP_MaterialStatusAcknowledgement.adoc • Conferma stato materiale
-ProductionPlan\PP_StopOnSheet.adoc • Arresto su lamiera
-technology\contents.txt • 255909.065930
-technology\cuttingTools.adoc • Utensili da taglio
-technology\frog.adoc • Salto
-technology\Index.adoc • Funzioni tecnologiche
-technology\nano.adoc • Nanogiunzioni
-technology\pierceline.adoc • Sensore PierceLine
-technology\vaporize.adoc • Vaporizzazione lamiera
-Troubleshooting\collisions.adoc • Collisioni frequenti
+ProductionPlan\loading.adoc • Caricamento dei fogli
+ProductionPlan\lock.adoc • Modifica
+ProductionPlan\material.adoc • Scorte di materiale
+ProductionPlan\run.adoc • Eseguire un piano di produzione
+Troubleshooting\collisions.adoc • Incidenti frequenti
 Troubleshooting\contents.txt • 255909.065930
-Troubleshooting\Diagnostics.adoc • Errore dati, backup e ripristino
+Troubleshooting\Diagnostics.adoc • Dati di errore, copia di sicurezza e ripristino
 Troubleshooting\Extreme.adoc • Contorni estremamente piccoli
 Troubleshooting\Index.adoc • Risoluzione dei problemi
-Troubleshooting\Laserissues.adoc • Problemi laser
-Troubleshooting\Workoffset.adoc • Offset di lavoro
+Troubleshooting\Laserissues.adoc • Problemi relativi al laser
+Troubleshooting\Workoffset.adoc • Compensazione del lavoro
+UIXlate\BR.txt
+UIXlate\CN.txt
+UIXlate\CS.txt
+UIXlate\DE.txt
+UIXlate\EN.txt
+UIXlate\ES.txt
+UIXlate\FR.txt
+UIXlate\JP.txt
+UIXlate\KO.txt
+UIXlate\Prefixes.txt
 Workflow\contents.txt • 255909.065930
 Workflow\Create.adoc • Crea
 Workflow\Edit.adoc • Modifica programma NC
 Workflow\filemanager.adoc • Gestione file
-Workflow\Index.adoc • Workflow di produzione
-Workflow\Laserfunct.adoc • Modifica tecnologia laser
+Workflow\Index.adoc • Flusso di lavoro di produzione
+Workflow\Laserfunct.adoc • Modifica: Tecnologia laser
 Workflow\layout.adoc • Modifica layout
-Workflow\offset.adoc • Offset di lavoro
-Workflow\Preparation.adoc • Preparazione
-Workflow\Programs.adoc • Seleziona programma
-Workflow\reentry.adoc • Ripresa
+Workflow\offset.adoc • Compensazioni lavorative
+Workflow\Preparation.adoc • Preparation
+Workflow\Programs.adoc • Seleziona il programma
+Workflow\reentry.adoc • Rientro
 Workflow\Run.adoc • Esegui
-Workflow\Simulation.adoc • Esegui simulazione
-LTT\LaserData\contents.txt • 255909.065930
+Workflow\Simulation.adoc • Corsa di simulazione
+LTT\LaserData\contents.txt • 263605.053612
 LTT\LaserData\Cutting.adoc • Taglio
-LTT\LaserData\index.adoc • Dati laser
-LTT\LaserData\multistage.adoc • Incisione preliminare multifase
-LTT\LaserData\piercing.adoc • Incisione preliminare
+LTT\LaserData\index.adoc • Elementi dei dati laser
+LTT\LaserData\piercing.adoc • Piercing
 LTT\LaserData\special.adoc • Processi speciali
 Workflow\img\2pt.svg

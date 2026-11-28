@@ -2,18 +2,20 @@
 <html>
 <head>
   <meta charset="utf-8">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../res/fonts/fonts.css">
   <link rel="stylesheet" href="../res/bento.css">
   <link rel="stylesheet" href="../res/site.css">
   <link rel="stylesheet" href="../res/tree.css">
   <link rel="stylesheet" href="../res/sibling.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
   <link rel="icon" type="image/x-icon" href="../img/flux-icon.png">
-  <title>Anlegen</title>
+  <title>Erstellen</title>
 </head>
 <body id="site-body" onload="sLoaded()">
+    <script>
+        // Restore the TOC panel state before first paint (default: collapsed).
+        try { if (localStorage.getItem("bento-toc") == "open") document.body.classList.add("toc-open"); } catch (e) { }
+    </script>
     <header id="site-header">
         <div id="header-logo"><img src="../img/logo.png" width="100" height="37" /></div>
         <div><p>TJS Cut-90 reference manual</p></div>
@@ -22,111 +24,96 @@
         <nav id="site-nav">
             <div class="treesite">
  <ul>
-  <li><button class="tree blank"></button><a href="../index.html">Willkommen bei TJS Cut-90</a></li>
+  <li><button class="tree blank"></button><a href="../Index.html">Willkommen bei TJS Cut-90</a></li>
   <li>
    <button class="tree closed"></button>
-   <a href="../intro/index.html">Einführung</a>
+   <a href="../Intro/Index.html">Einleitung</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../intro/home.html">Bedienoberfläche</a></li>
-    <li><button class="tree blank"></button><a href="../intro/workflow.html">Workflow</a></li>
-    <li><button class="tree blank"></button><a href="../intro/jog.html">Maschinenbedienung</a></li>
-    <li><button class="tree blank"></button><a href="../intro/controlpanel.html">Bedienpult</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/Home.html">Bedienoberfläche</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/Workflow.html">Arbeitsablauf</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/Jog.html">Maschinenbetrieb</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/ControlPanel.html">Bedienfeld</a></li>
    </ul>
   </li>
   <li>
    <button class="tree open"></button>
-   <a href="index.html">Produktions-Workflow</a>
+   <a href="Index.html">Produktionsablauf</a>
    <ul>
-    <li><button class="tree blank"></button><a href="preparation.html">Vorbereitung</a></li>
-    <li><button class="tree blank"></button><a class="active" href="create.html">Anlegen</a></li>
-    <li><button class="tree blank"></button><a href="filemanager.html">Dateiverwaltung</a></li>
-    <li><button class="tree blank"></button><a href="programs.html">Programm wählen</a></li>
-    <li><button class="tree blank"></button><a href="edit.html">NC-Programm bearbeiten</a></li>
-    <li><button class="tree blank"></button><a href="laserfunct.html">Lasertechnologie bearbeiten</a></li>
-    <li><button class="tree blank"></button><a href="layout.html">Layout bearbeiten</a></li>
-    <li><button class="tree blank"></button><a href="simulation.html">Simulationslauf</a></li>
-    <li><button class="tree blank"></button><a href="offset.html">Arbeitsversatzmaße</a></li>
-    <li><button class="tree blank"></button><a href="run.html">Ausführen</a></li>
-    <li><button class="tree blank"></button><a href="reentry.html">Wiedereinstieg</a></li>
+    <li><button class="tree blank"></button><a href="Preparation.html">Preparation</a></li>
+    <li><button class="tree blank"></button><a class="active" href="Create.html">Erstellen</a></li>
+    <li><button class="tree blank"></button><a href="FileManager.html">Dateiverwaltung</a></li>
+    <li><button class="tree blank"></button><a href="Programs.html">Programm wählen</a></li>
+    <li><button class="tree blank"></button><a href="Edit.html">NC-Programm bearbeiten</a></li>
+    <li><button class="tree blank"></button><a href="LaserFunct.html">Laser-Technologie bearbeiten</a></li>
+    <li><button class="tree blank"></button><a href="Layout.html">Layout bearbeiten</a></li>
+    <li><button class="tree blank"></button><a href="Simulation.html">Simulationslauf</a></li>
+    <li><button class="tree blank"></button><a href="Offset.html">Arbeitsausgleich</a></li>
+    <li><button class="tree blank"></button><a href="Run.html">Laufen</a></li>
+    <li><button class="tree blank"></button><a href="Reentry.html">Wiedereinstieg</a></li>
    </ul>
   </li>
   <li>
    <button class="tree closed"></button>
-   <a href="../ltt/index.html">Lasertechnologietabellen (LTT)</a>
+   <a href="../LTT/Index.html">Lasertechnologietabelle (LTT)</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../ltt/general.html">Terminologie</a></li>
     <li>
      <button class="tree closed"></button>
-     <a href="../ltt/laserdata/index.html">Laserdatenelemente</a>
+     <a href="../LTT/LaserData/Index.html">Laserdaten-Artikel</a>
      <ul class="hide">
-      <li><button class="tree blank"></button><a href="../ltt/laserdata/piercing.html">Einstechen</a></li>
-      <li><button class="tree blank"></button><a href="../ltt/laserdata/multistage.html">Mehrstufiges Einstechen</a></li>
-      <li><button class="tree blank"></button><a href="../ltt/laserdata/cutting.html">Schneiden</a></li>
-      <li><button class="tree blank"></button><a href="../ltt/laserdata/special.html">Spezielle Prozesse</a></li>
+      <li><button class="tree blank"></button><a href="../LTT/LaserData/Piercing.html">Piercing</a></li>
+      <li><button class="tree blank"></button><a href="../LTT/LaserData/Cutting.html">Schneiden</a></li>
+      <li><button class="tree blank"></button><a href="../LTT/LaserData/Special.html">Sonderverfahren</a></li>
      </ul>
     </li>
-    <li><button class="tree blank"></button><a href="../ltt/selection.html">Ändern von Laserdaten</a></li>
-    <li><button class="tree blank"></button><a href="../ltt/export.html">LTT-Verwaltung</a></li>
-    <li><button class="tree blank"></button><a href="../ltt/rampcycles.html">Rampenzyklen</a></li>
-    <li><button class="tree blank"></button><a href="../ltt/flyline.html">FlyLine</a></li>
-    <li><button class="tree blank"></button><a href="../ltt/dca.html">Beschleunigungssteuerung (DCA)</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/Selection.html">Laserdaten bearbeiten</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/Export.html">Lasertechnologietabelle zum Schneiden</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/Rampcycles.html">Rampenzyklus</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/DCA.html">Beschleunigungskontrolle (DCA)</a></li>
    </ul>
   </li>
   <li>
    <button class="tree closed"></button>
-   <a href="../technology/index.html">Technologiefunktionen</a>
+   <a href="../Controls/Index.html">Bedienelemente</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../technology/vaporize.html">Tafel abdampfen</a></li>
-    <li><button class="tree blank"></button><a href="../technology/nano.html">Nanojoints</a></li>
-    <li><button class="tree blank"></button><a href="../technology/pierceline.html">PierceLine-Sensor</a></li>
-    <li><button class="tree blank"></button><a href="../technology/frog.html">Springen</a></li>
-    <li><button class="tree blank"></button><a href="../technology/cuttingtools.html">Schneidwerkzeuge</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/LubricationCycle.html">Schmierzyklus</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/Protective.html">Schutzglasüberwachung</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/ScrapCut.html">Schrottschnitt</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/SheetOrigin.html">Zum Ursprungspunkt des Blattes wechseln</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/HeightSensorCal.html">Kalibrierung des Höhensensors</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/NozzleCentre.html">Düsenmitte</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/TargetShot.html">Zielschuss</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/GasPurge.html">Gasspülen</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/HCManualSet.html">HC-Manual-Sollwert</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/ParkPosition.html">In die Parkposition fahren</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/NozzleClean.html">Reinigung der Düse und Kalibrierung des Höhensensors</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/EdgeDetection.html">Kantenerkennung</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/FocusComb.html">Fokuskamm</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/FocalDistance.html">Fokuslage</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/PilotDiodePos.html">Positionierung der Pilotdiode</a></li>
    </ul>
   </li>
   <li>
    <button class="tree closed"></button>
-   <a href="../controls/index.html">Steuerelemente</a>
+   <a href="../ProductionPlan/Index.html">Produktionsplan</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../controls/lubricationcycle.html">Schmierzyklus</a></li>
-    <li><button class="tree blank"></button><a href="../controls/protective.html">Schutzglasüberwachung</a></li>
-    <li><button class="tree blank"></button><a href="../controls/scrapcut.html">Schrottschnitt</a></li>
-    <li><button class="tree blank"></button><a href="../controls/sheetorigin.html">Tafelursprungspunkt anfahren</a></li>
-    <li><button class="tree blank"></button><a href="../controls/heightsensorcal.html">Höhensensor-Kalibrierung</a></li>
-    <li><button class="tree blank"></button><a href="../controls/nozzlecentre.html">Düsenzentrierung</a></li>
-    <li><button class="tree blank"></button><a href="../controls/targetshot.html">Zielschuss</a></li>
-    <li><button class="tree blank"></button><a href="../controls/gaspurge.html">Gasspülung</a></li>
-    <li><button class="tree blank"></button><a href="../controls/hcmanualset.html">Manueller Sollwert für Höhenregelung</a></li>
-    <li><button class="tree blank"></button><a href="../controls/parkposition.html">In Parkposition fahren</a></li>
-    <li><button class="tree blank"></button><a href="../controls/nozzleclean.html">Düsenreinigung und Höhensensor-Kalibrierung</a></li>
-    <li><button class="tree blank"></button><a href="../controls/edgedetection.html">Kantenerkennung</a></li>
-    <li><button class="tree blank"></button><a href="../controls/focuscomb.html">Fokuskamm</a></li>
-    <li><button class="tree blank"></button><a href="../controls/focaldistance.html">Fokuslage</a></li>
-    <li><button class="tree blank"></button><a href="../controls/pilotdiodepos.html">Positionierung der Pilotdiode</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Create.html">Einen Produktionsplan erstellen</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Lock.html">Änderung</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Run.html">Einen Produktionsplan ausführen</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Loading.html">Einlegen von Blättern</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Material.html">Materialbestand</a></li>
    </ul>
   </li>
+  <li><button class="tree blank"></button><a href="../DropnCut/Index.html">SmartRemnant</a></li>
   <li>
    <button class="tree closed"></button>
-   <a href="../productionplan/index.html">Produktionsplan</a>
+   <a href="../Troubleshooting/Index.html">Fehlerbehebung</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../productionplan/create.html">Produktionsplan erstellen</a></li>
-    <li><button class="tree blank"></button><a href="../productionplan/lock.html">Änderung</a></li>
-    <li><button class="tree blank"></button><a href="../productionplan/run.html">Produktionsplan ausführen</a></li>
-    <li><button class="tree blank"></button><a href="../productionplan/sequence.html">Ablaufsequenz</a></li>
-    <li><button class="tree blank"></button><a href="../productionplan/loading.html">Tafelbeladung</a></li>
-    <li><button class="tree blank"></button><a href="../productionplan/material.html">Materialbestand</a></li>
+    <li><button class="tree blank"></button><a href="../Troubleshooting/Collisions.html">Häufige Zusammenstöße</a></li>
+    <li><button class="tree blank"></button><a href="../Troubleshooting/WorkOffset.html">Arbeitsversatz</a></li>
+    <li><button class="tree blank"></button><a href="../Troubleshooting/Extreme.html">Extrem kleine Konturen</a></li>
    </ul>
   </li>
-  <li><button class="tree blank"></button><a href="../dropncut/index.html">SmartRemnant</a></li>
-  <li>
-   <button class="tree closed"></button>
-   <a href="../troubleshooting/index.html">Fehlerbehebung</a>
-   <ul class="hide">
-    <li><button class="tree blank"></button><a href="../troubleshooting/collisions.html">Häufige Kollisionen</a></li>
-    <li><button class="tree blank"></button><a href="../troubleshooting/workoffset.html">Arbeitsversatz</a></li>
-    <li><button class="tree blank"></button><a href="../troubleshooting/extreme.html">Extrem kleine Konturen</a></li>
-   </ul>
-  </li>
-  <li><button class="tree blank"></button><a href="../impressum.html">Impressum</a></li>
+  <li><button class="tree blank"></button><a href="../Impressum.html">Unternehmensinformationen</a></li>
  </ul>
 </div>
 
@@ -139,18 +126,18 @@
   </button>
  </div>
  <div>
-  <a href="index.html">Produktions-Workflow</a>
+  <a href="Index.html">Produktionsablauf</a>
  </div>
  <div>/</div>
  <div>
-  <a href="create.html">Anlegen</a>
+  <a href="Create.html">Erstellen</a>
  </div>
 </nav>
 
             <div id="site-crumb-below">
                 <div id="site-toc-left">
                     <article id="article">
-                        <h1>Anlegen</h1>
+                        <h1>Erstellen</h1>
 <div id="preamble">
 <div class="sectionbody">
 <div class="paragraph">
@@ -164,31 +151,32 @@
 </div>
 </div>
 <div class="sect1">
-<h2 id="_job_anlegen">Job anlegen</h2>
+<h2 id="_job_erstellen">Job erstellen</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Der Bediener muss eine oder mehrere der DXF-Dateien auswählen und anschließend die Schaltfläche Job anlegen betätigen. Wenn ein Job erstellt wurde, wird Ihnen eine Tab-Schnittstelle wie im Screenshot unten angezeigt. In diesem Fenster befinden sich die folgenden vier Tabs:</p>
+<p>Der Benutzer muss eine oder mehrere DXF-Dateien wählen und anschließend auf die Schaltfläche <strong>create job</strong> klicken. Nachdem ein Job erstellt wurde, wird eine Schnittstelle mit Registerkarten angezeigt, wie im folgenden Screenshot dargestellt. Dieses Fenster enthält die folgenden vier Registerkarten:</p>
 </div>
 <div class="olist arabic">
 <ol class="arabic">
 <li>
-<p>Tab Teile</p>
+<p>Registerkarte <strong>Parts</strong></p>
 </li>
 <li>
-<p>Tab Konfiguration</p>
+<p>Registerkarte <strong>Configuration</strong></p>
 </li>
 <li>
-<p>Tab Tafeln</p>
+<p>Registerkarte <strong>Sheets</strong></p>
 </li>
 <li>
-<p>Tab Layouts</p>
+<p>Registerkarte <strong>Layouts</strong></p>
 </li>
 </ol>
 </div>
 <div class="sect2">
-<h3 id="_tab_teile">Tab Teile</h3>
+<h3 id="_registerkarte_parts">Registerkarte <strong>Parts</strong></h3>
 <div class="paragraph">
-<p>Hier kann der Bediener beliebig viele Teile hinzufügen. Um alle Teile hinzuzufügen, müssen alle DXF-Dateien und anschließend Job erstellen gewählt werden. Auf dem Tab Teile kann der Bediener die maximale Menge, die Priorität, die Walzrichtung, die Teildrehung und die Gruppe ändern. Auf diesem Tab verwalten Sie die Liste der Teile (und deren erforderliche Mengen), die geschachtelt werden müssen.</p>
+<p>Dabei kann der Benutzer so viele Teile hinzufügen, wie er möchte. Dazu muss er alle DXF-Dateien wählen und auf <strong>create job</strong> klicken, um alle Teile hinzuzufügen.
+Auf der Registerkarte <strong>Parts</strong> kann der Benutzer die maximale Stückzahl ändern, die Priorität festlegen, die Walzrichtung und die Drehung der Teile sowie die Gruppe einstellen. Auf dieser Registerkarte verwalten Sie die Liste der Teile (und deren Soll-Stückzahlen), die verschachtelt werden müssen.</p>
 </div>
 <div class="imageblock">
 <div class="content">
@@ -197,9 +185,12 @@
 </div>
 </div>
 <div class="sect2">
-<h3 id="_tab_konfiguration">Tab Konfiguration</h3>
+<h3 id="_registerkarte_configuration">Registerkarte <strong>Configuration</strong></h3>
 <div class="paragraph">
-<p>Hier können Sie die Parameter wie Material, Dicke, Folie, Behandlung und Teilspalt ändern.</p>
+<p>Ermöglicht es Ihnen, Parameter wie beispielsweise das <strong>Material</strong> zu ändern,
+<strong>Thickness</strong>, <strong>Film</strong>,
+<strong>Treatment</strong> und
+<strong>Part gap</strong>.</p>
 </div>
 <div class="imageblock">
 <div class="content">
@@ -208,36 +199,35 @@
 </div>
 </div>
 <div class="sect2">
-<h3 id="_tab_tafeln">Tab Tafeln</h3>
+<h3 id="_registerkarte_sheets">Registerkarte <strong>Sheets</strong></h3>
 <div class="imageblock">
 <div class="content">
 <img src="img/image12b.png" alt="Sheets tab" width="750">
 </div>
 </div>
 <div class="paragraph">
-<p>Das ist der Tab, auf dem Sie die Liste der Tafeln verwalten, die beim Schachteln berücksichtigt werden sollen. Der Bediener kann Tafeln mit unterschiedlichen Größen hinzufügen. Er kann die Menge erhöhen oder verkleinern. Der Rand kann ebenfalls geändert werden.</p>
+<p>Auf dieser Registerkarte verwalten Sie die Liste der Bleche, die für die Verschachtelung berücksichtigt werden sollen. Der Benutzer kann Bleche mit unterschiedlichen Tafelformaten hinzufügen. Die Stückzahl kann erhöht oder verringert werden. Auch der Rand kann geändert werden.</p>
 </div>
 <div class="paragraph">
-<p>Verwenden Sie <strong>TwinLine</strong>, wenn Sie eine effiziente Möglichkeit zur Bearbeitung Ihrer Teile benötigen.</p>
+<p>Entscheiden Sie sich für <strong>Twin line</strong>, wenn Sie eine effiziente Bearbeitung Ihrer Teile benötigen.</p>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_tab_layouts">Tab Layouts</h3>
+<h3 id="_registerkarte_layouts">Registerkarte <strong>Layouts</strong></h3>
 <div class="paragraph">
 <p><span class="image"><img src="img/image13.jpeg" alt="layout tab" width="750"></span></p>
 </div>
 <div class="paragraph">
-<p>Wenn Sie den Tab Layout auswählen, startet TJS Cut-90 automatisch die Berechnung der Schachtelung, wenn keine Layouts vorhanden sind. Sobald die Berechnung abgeschlossen ist, werden die berechneten Layouts in Form einer Liste von Miniaturansichten angezeigt. Sie können jedes dieser Layouts im Flux-Hauptfenster bearbeiten, indem Sie auf die Miniaturansicht klicken. Sie werden zu einem vollwertigen Layout-Editor geleitet, in dem Sie die Position/Ausrichtung von Teilen ändern, die Werkzeuge, die Reihenfolge usw. ändern können.</p>
+<p>Wenn Sie die Registerkarte <strong>Layouts</strong> wählen, setzt TJS Cut-90 automatisch die Verschachtelungsberechnung in Gang, sofern noch keine Layouts vorhanden sind. Sobald die Berechnung abgeschlossen ist, werden die berechneten Layouts als Liste von Miniaturansichten angezeigt. Sie können jedes dieser Layouts im Flux-Hauptfenster bearbeiten, indem Sie auf die Miniaturansicht klicken. Es steht Ihnen ein vollwertiger Layout-Editor zur Verfügung, in dem Sie die Position und Drehrichtung von Bauteilen ändern, die Bestückung bearbeiten, die Reihenfolge anpassen usw. können.</p>
 </div>
 <div class="paragraph">
-<p>Betätigen Sie die Schaltfläche <strong>Neuberechnung</strong>, um die verbleibenden (nicht geschachtelten Teile) zu schachteln. Wenn Sie mit dem Schachteln noch einmal von vorn beginnen möchten, löschen Sie die vorhandenen Layouts und betätigen Sie dann diese Schaltfläche.</p>
+<p>Klicken Sie auf die Schaltfläche <strong>recompute</strong>, um die verbleibenden (noch nicht verschachtelten Teile) zu verschachteln. Wenn Sie die Verschachtelung von Grund auf neu durchführen möchten, löschen Sie die vorhandenen Layouts und klicken Sie anschließend auf diese Schaltfläche.</p>
 </div>
 <div class="paragraph">
-<p>Wenn Sie die Schaltfläche Bearbeiten wählen, wird die Bearbeitungsseite für das Layout geöffnet, die in Abschnitt 3.3 eingehend erläutert wird. Bei Betätigen der Schaltfläche Abbrechen werden die hier vorgenommenen Änderungen nicht gespeichert.</p>
+<p>Wenn Sie auf die Schaltfläche „Bearbeiten“ wählen, wird die Bearbeitungsseite für das Layout geöffnet, die in Abschnitt 3.3 ausführlich erläutert wird. Wenn Sie auf die Schaltfläche „Abbrechen“ wählen, werden die hier vorgenommenen Änderungen nicht gespeichert.</p>
 </div>
 <div class="paragraph">
-<p>Der Bediener kann die Layouts mit der Funktion <strong>Layouts speichern</strong> speichern. Geben Sie den Namen ein und klicken Sie auf
- <strong>OK</strong>, um die Layouts zu speichern. Das gespeicherte Layout ist auf der Seite Programme verfügbar.</p>
+<p>Der Benutzer kann die Layouts über die Schaltfläche <strong>save layouts</strong> speichern. Geben Sie den Namen ein und klicken Sie auf <strong>ok</strong>, um die Layouts zu speichern. Das gespeicherte Layout ist dann auf der Seite „Programme“ verfügbar.</p>
 </div>
 </div>
 </div>
@@ -250,28 +240,29 @@
  <h3>Contents</h3>
  <ul>
   <li level="1">
-   <a href="#_job_anlegen">Job anlegen</a>
+   <a href="#_job_erstellen">Job erstellen</a>
   </li>
   <li level="2">
-   <a href="#_tab_teile">Tab Teile</a>
+   <a href="#_registerkarte_parts">Registerkarte <strong>Parts</strong></a>
   </li>
   <li level="2">
-   <a href="#_tab_konfiguration">Tab Konfiguration</a>
+   <a href="#_registerkarte_configuration">Registerkarte <strong>Configuration</strong></a>
   </li>
   <li level="2">
-   <a href="#_tab_tafeln">Tab Tafeln</a>
+   <a href="#_registerkarte_sheets">Registerkarte <strong>Sheets</strong></a>
   </li>
   <li level="2">
-   <a href="#_tab_layouts">Tab Layouts</a>
+   <a href="#_registerkarte_layouts">Registerkarte <strong>Layouts</strong></a>
   </li>
  </ul>
 </aside>
 
+                    <button id="toc-toggle" type="button" onclick="sTocToggle()" title="Show contents" aria-controls="site-toc" aria-expanded="false"><i class="fa fa-angle-double-left"></i></button>
                 </div>
             </div>
             <nav class="pagination">
- <span class="prev"><a href="preparation.html">Vorbereitung</a></span>
- <span class="next"><a href="filemanager.html">Dateiverwaltung</a></span>
+ <span class="prev"><a href="Preparation.html">Preparation</a></span>
+ <span class="next"><a href="FileManager.html">Dateiverwaltung</a></span>
 </nav>
 
         </div>

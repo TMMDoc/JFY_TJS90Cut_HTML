@@ -2,9 +2,7 @@
 <html>
 <head>
   <meta charset="utf-8">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../res/fonts/fonts.css">
   <link rel="stylesheet" href="../../res/bento.css">
   <link rel="stylesheet" href="../../res/site.css">
   <link rel="stylesheet" href="../../res/tree.css">
@@ -14,6 +12,10 @@
   <title>Schneiden</title>
 </head>
 <body id="site-body" onload="sLoaded()">
+    <script>
+        // Restore the TOC panel state before first paint (default: collapsed).
+        try { if (localStorage.getItem("bento-toc") == "open") document.body.classList.add("toc-open"); } catch (e) { }
+    </script>
     <header id="site-header">
         <div id="header-logo"><img src="../../img/logo.png" width="100" height="37" /></div>
         <div><p>TJS Cut-90 reference manual</p></div>
@@ -22,111 +24,96 @@
         <nav id="site-nav">
             <div class="treesite">
  <ul>
-  <li><button class="tree blank"></button><a href="../../index.html">Willkommen bei TJS Cut-90</a></li>
+  <li><button class="tree blank"></button><a href="../../Index.html">Willkommen bei TJS Cut-90</a></li>
   <li>
    <button class="tree closed"></button>
-   <a href="../../intro/index.html">Einführung</a>
+   <a href="../../Intro/Index.html">Einleitung</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../../intro/home.html">Bedienoberfläche</a></li>
-    <li><button class="tree blank"></button><a href="../../intro/workflow.html">Workflow</a></li>
-    <li><button class="tree blank"></button><a href="../../intro/jog.html">Maschinenbedienung</a></li>
-    <li><button class="tree blank"></button><a href="../../intro/controlpanel.html">Bedienpult</a></li>
+    <li><button class="tree blank"></button><a href="../../Intro/Home.html">Bedienoberfläche</a></li>
+    <li><button class="tree blank"></button><a href="../../Intro/Workflow.html">Arbeitsablauf</a></li>
+    <li><button class="tree blank"></button><a href="../../Intro/Jog.html">Maschinenbetrieb</a></li>
+    <li><button class="tree blank"></button><a href="../../Intro/ControlPanel.html">Bedienfeld</a></li>
    </ul>
   </li>
   <li>
    <button class="tree closed"></button>
-   <a href="../../workflow/index.html">Produktions-Workflow</a>
+   <a href="../../Workflow/Index.html">Produktionsablauf</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../../workflow/preparation.html">Vorbereitung</a></li>
-    <li><button class="tree blank"></button><a href="../../workflow/create.html">Anlegen</a></li>
-    <li><button class="tree blank"></button><a href="../../workflow/filemanager.html">Dateiverwaltung</a></li>
-    <li><button class="tree blank"></button><a href="../../workflow/programs.html">Programm wählen</a></li>
-    <li><button class="tree blank"></button><a href="../../workflow/edit.html">NC-Programm bearbeiten</a></li>
-    <li><button class="tree blank"></button><a href="../../workflow/laserfunct.html">Lasertechnologie bearbeiten</a></li>
-    <li><button class="tree blank"></button><a href="../../workflow/layout.html">Layout bearbeiten</a></li>
-    <li><button class="tree blank"></button><a href="../../workflow/simulation.html">Simulationslauf</a></li>
-    <li><button class="tree blank"></button><a href="../../workflow/offset.html">Arbeitsversatzmaße</a></li>
-    <li><button class="tree blank"></button><a href="../../workflow/run.html">Ausführen</a></li>
-    <li><button class="tree blank"></button><a href="../../workflow/reentry.html">Wiedereinstieg</a></li>
+    <li><button class="tree blank"></button><a href="../../Workflow/Preparation.html">Preparation</a></li>
+    <li><button class="tree blank"></button><a href="../../Workflow/Create.html">Erstellen</a></li>
+    <li><button class="tree blank"></button><a href="../../Workflow/FileManager.html">Dateiverwaltung</a></li>
+    <li><button class="tree blank"></button><a href="../../Workflow/Programs.html">Programm wählen</a></li>
+    <li><button class="tree blank"></button><a href="../../Workflow/Edit.html">NC-Programm bearbeiten</a></li>
+    <li><button class="tree blank"></button><a href="../../Workflow/LaserFunct.html">Laser-Technologie bearbeiten</a></li>
+    <li><button class="tree blank"></button><a href="../../Workflow/Layout.html">Layout bearbeiten</a></li>
+    <li><button class="tree blank"></button><a href="../../Workflow/Simulation.html">Simulationslauf</a></li>
+    <li><button class="tree blank"></button><a href="../../Workflow/Offset.html">Arbeitsausgleich</a></li>
+    <li><button class="tree blank"></button><a href="../../Workflow/Run.html">Laufen</a></li>
+    <li><button class="tree blank"></button><a href="../../Workflow/Reentry.html">Wiedereinstieg</a></li>
    </ul>
   </li>
   <li>
    <button class="tree open"></button>
-   <a href="../index.html">Lasertechnologietabellen (LTT)</a>
+   <a href="../Index.html">Lasertechnologietabelle (LTT)</a>
    <ul>
-    <li><button class="tree blank"></button><a href="../general.html">Terminologie</a></li>
     <li>
      <button class="tree open"></button>
-     <a href="index.html">Laserdatenelemente</a>
+     <a href="Index.html">Laserdaten-Artikel</a>
      <ul>
-      <li><button class="tree blank"></button><a href="piercing.html">Einstechen</a></li>
-      <li><button class="tree blank"></button><a href="multistage.html">Mehrstufiges Einstechen</a></li>
-      <li><button class="tree blank"></button><a class="active" href="cutting.html">Schneiden</a></li>
-      <li><button class="tree blank"></button><a href="special.html">Spezielle Prozesse</a></li>
+      <li><button class="tree blank"></button><a href="Piercing.html">Piercing</a></li>
+      <li><button class="tree blank"></button><a class="active" href="Cutting.html">Schneiden</a></li>
+      <li><button class="tree blank"></button><a href="Special.html">Sonderverfahren</a></li>
      </ul>
     </li>
-    <li><button class="tree blank"></button><a href="../selection.html">Ändern von Laserdaten</a></li>
-    <li><button class="tree blank"></button><a href="../export.html">LTT-Verwaltung</a></li>
-    <li><button class="tree blank"></button><a href="../rampcycles.html">Rampenzyklen</a></li>
-    <li><button class="tree blank"></button><a href="../flyline.html">FlyLine</a></li>
-    <li><button class="tree blank"></button><a href="../dca.html">Beschleunigungssteuerung (DCA)</a></li>
+    <li><button class="tree blank"></button><a href="../Selection.html">Laserdaten bearbeiten</a></li>
+    <li><button class="tree blank"></button><a href="../Export.html">Lasertechnologietabelle zum Schneiden</a></li>
+    <li><button class="tree blank"></button><a href="../Rampcycles.html">Rampenzyklus</a></li>
+    <li><button class="tree blank"></button><a href="../DCA.html">Beschleunigungskontrolle (DCA)</a></li>
    </ul>
   </li>
   <li>
    <button class="tree closed"></button>
-   <a href="../../technology/index.html">Technologiefunktionen</a>
+   <a href="../../Controls/Index.html">Bedienelemente</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../../technology/vaporize.html">Tafel abdampfen</a></li>
-    <li><button class="tree blank"></button><a href="../../technology/nano.html">Nanojoints</a></li>
-    <li><button class="tree blank"></button><a href="../../technology/pierceline.html">PierceLine-Sensor</a></li>
-    <li><button class="tree blank"></button><a href="../../technology/frog.html">Springen</a></li>
-    <li><button class="tree blank"></button><a href="../../technology/cuttingtools.html">Schneidwerkzeuge</a></li>
+    <li><button class="tree blank"></button><a href="../../Controls/LubricationCycle.html">Schmierzyklus</a></li>
+    <li><button class="tree blank"></button><a href="../../Controls/Protective.html">Schutzglasüberwachung</a></li>
+    <li><button class="tree blank"></button><a href="../../Controls/ScrapCut.html">Schrottschnitt</a></li>
+    <li><button class="tree blank"></button><a href="../../Controls/SheetOrigin.html">Zum Ursprungspunkt des Blattes wechseln</a></li>
+    <li><button class="tree blank"></button><a href="../../Controls/HeightSensorCal.html">Kalibrierung des Höhensensors</a></li>
+    <li><button class="tree blank"></button><a href="../../Controls/NozzleCentre.html">Düsenmitte</a></li>
+    <li><button class="tree blank"></button><a href="../../Controls/TargetShot.html">Zielschuss</a></li>
+    <li><button class="tree blank"></button><a href="../../Controls/GasPurge.html">Gasspülen</a></li>
+    <li><button class="tree blank"></button><a href="../../Controls/HCManualSet.html">HC-Manual-Sollwert</a></li>
+    <li><button class="tree blank"></button><a href="../../Controls/ParkPosition.html">In die Parkposition fahren</a></li>
+    <li><button class="tree blank"></button><a href="../../Controls/NozzleClean.html">Reinigung der Düse und Kalibrierung des Höhensensors</a></li>
+    <li><button class="tree blank"></button><a href="../../Controls/EdgeDetection.html">Kantenerkennung</a></li>
+    <li><button class="tree blank"></button><a href="../../Controls/FocusComb.html">Fokuskamm</a></li>
+    <li><button class="tree blank"></button><a href="../../Controls/FocalDistance.html">Fokuslage</a></li>
+    <li><button class="tree blank"></button><a href="../../Controls/PilotDiodePos.html">Positionierung der Pilotdiode</a></li>
    </ul>
   </li>
   <li>
    <button class="tree closed"></button>
-   <a href="../../controls/index.html">Steuerelemente</a>
+   <a href="../../ProductionPlan/Index.html">Produktionsplan</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../../controls/lubricationcycle.html">Schmierzyklus</a></li>
-    <li><button class="tree blank"></button><a href="../../controls/protective.html">Schutzglasüberwachung</a></li>
-    <li><button class="tree blank"></button><a href="../../controls/scrapcut.html">Schrottschnitt</a></li>
-    <li><button class="tree blank"></button><a href="../../controls/sheetorigin.html">Tafelursprungspunkt anfahren</a></li>
-    <li><button class="tree blank"></button><a href="../../controls/heightsensorcal.html">Höhensensor-Kalibrierung</a></li>
-    <li><button class="tree blank"></button><a href="../../controls/nozzlecentre.html">Düsenzentrierung</a></li>
-    <li><button class="tree blank"></button><a href="../../controls/targetshot.html">Zielschuss</a></li>
-    <li><button class="tree blank"></button><a href="../../controls/gaspurge.html">Gasspülung</a></li>
-    <li><button class="tree blank"></button><a href="../../controls/hcmanualset.html">Manueller Sollwert für Höhenregelung</a></li>
-    <li><button class="tree blank"></button><a href="../../controls/parkposition.html">In Parkposition fahren</a></li>
-    <li><button class="tree blank"></button><a href="../../controls/nozzleclean.html">Düsenreinigung und Höhensensor-Kalibrierung</a></li>
-    <li><button class="tree blank"></button><a href="../../controls/edgedetection.html">Kantenerkennung</a></li>
-    <li><button class="tree blank"></button><a href="../../controls/focuscomb.html">Fokuskamm</a></li>
-    <li><button class="tree blank"></button><a href="../../controls/focaldistance.html">Fokuslage</a></li>
-    <li><button class="tree blank"></button><a href="../../controls/pilotdiodepos.html">Positionierung der Pilotdiode</a></li>
+    <li><button class="tree blank"></button><a href="../../ProductionPlan/Create.html">Einen Produktionsplan erstellen</a></li>
+    <li><button class="tree blank"></button><a href="../../ProductionPlan/Lock.html">Änderung</a></li>
+    <li><button class="tree blank"></button><a href="../../ProductionPlan/Run.html">Einen Produktionsplan ausführen</a></li>
+    <li><button class="tree blank"></button><a href="../../ProductionPlan/Loading.html">Einlegen von Blättern</a></li>
+    <li><button class="tree blank"></button><a href="../../ProductionPlan/Material.html">Materialbestand</a></li>
    </ul>
   </li>
+  <li><button class="tree blank"></button><a href="../../DropnCut/Index.html">SmartRemnant</a></li>
   <li>
    <button class="tree closed"></button>
-   <a href="../../productionplan/index.html">Produktionsplan</a>
+   <a href="../../Troubleshooting/Index.html">Fehlerbehebung</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../../productionplan/create.html">Produktionsplan erstellen</a></li>
-    <li><button class="tree blank"></button><a href="../../productionplan/lock.html">Änderung</a></li>
-    <li><button class="tree blank"></button><a href="../../productionplan/run.html">Produktionsplan ausführen</a></li>
-    <li><button class="tree blank"></button><a href="../../productionplan/sequence.html">Ablaufsequenz</a></li>
-    <li><button class="tree blank"></button><a href="../../productionplan/loading.html">Tafelbeladung</a></li>
-    <li><button class="tree blank"></button><a href="../../productionplan/material.html">Materialbestand</a></li>
+    <li><button class="tree blank"></button><a href="../../Troubleshooting/Collisions.html">Häufige Zusammenstöße</a></li>
+    <li><button class="tree blank"></button><a href="../../Troubleshooting/WorkOffset.html">Arbeitsversatz</a></li>
+    <li><button class="tree blank"></button><a href="../../Troubleshooting/Extreme.html">Extrem kleine Konturen</a></li>
    </ul>
   </li>
-  <li><button class="tree blank"></button><a href="../../dropncut/index.html">SmartRemnant</a></li>
-  <li>
-   <button class="tree closed"></button>
-   <a href="../../troubleshooting/index.html">Fehlerbehebung</a>
-   <ul class="hide">
-    <li><button class="tree blank"></button><a href="../../troubleshooting/collisions.html">Häufige Kollisionen</a></li>
-    <li><button class="tree blank"></button><a href="../../troubleshooting/workoffset.html">Arbeitsversatz</a></li>
-    <li><button class="tree blank"></button><a href="../../troubleshooting/extreme.html">Extrem kleine Konturen</a></li>
-   </ul>
-  </li>
-  <li><button class="tree blank"></button><a href="../../impressum.html">Impressum</a></li>
+  <li><button class="tree blank"></button><a href="../../Impressum.html">Unternehmensinformationen</a></li>
  </ul>
 </div>
 
@@ -139,15 +126,15 @@
   </button>
  </div>
  <div>
-  <a href="../index.html">Lasertechnologietabellen (LTT)</a>
+  <a href="../Index.html">Lasertechnologietabelle (LTT)</a>
  </div>
  <div>/</div>
  <div>
-  <a href="index.html">Laserdatenelemente</a>
+  <a href="Index.html">Laserdaten-Artikel</a>
  </div>
  <div>/</div>
  <div>
-  <a href="cutting.html">Schneiden</a>
+  <a href="Cutting.html">Schneiden</a>
  </div>
 </nav>
 
@@ -159,42 +146,42 @@
 <h2 id="_anfahrstrategien">Anfahrstrategien</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Um eine Beschädigung der Kontur durch Einstechen zu vermeiden, wird das Material ein paar Millimeter seitlich der Kontur durchstochen. Das Anfahren der Kontur erfolgt dann mit unterschiedlichen Strategien in Abhängigkeit von Materialart, Materialdicke und Konturgröße.</p>
+<p>Um eine Konturverletzung durch das Durchstechen zu vermeiden, wird das Material einige Millimeter seitlich der Kontur eingesteckt. Anschließend wird die Kontur je nach Material, Materialstärke und Konturgröße mit verschiedenen Strategien angefahren.</p>
 </div>
 <div class="sect2">
-<h3 id="_normales_anfahren">Normales Anfahren</h3>
+<h3 id="_üblicher_ansatz">Üblicher Ansatz</h3>
 <div class="paragraph">
-<p>Beim normalen Anfahren erfolgt das Schneiden direkt vom Startloch aus mit den Schneidparametern aus der entsprechenden Schneidtabelle.</p>
+<p>Bei einem normalen Vorgehen erfolgt der Schnitt direkt vom Startloch aus mit den Schneidparametern aus der bestimmungsgemäßen Schnitttabelle.</p>
 </div>
 </div>
 <div class="sect2">
 <h3 id="_reduziertes_anfahren">Reduziertes Anfahren</h3>
 <div class="paragraph">
-<p>Die Kontur wird mit reduzierter Geschwindigkeit angefahren. Leistung, Frequenz, Düsenabstand.</p>
+<p>Die Kontur wird mit reduzierter Geschwindigkeit angeflogen. Leistung, Frequenz, Düsenabstand.</p>
 </div>
 <div class="paragraph">
 <p><span class="image"><img src="img/app1.png" alt="app1"></span></p>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_anfahren_mit_vorschnitt">Anfahren mit Vorschnitt</h3>
+<h3 id="_material_mit_vorgeschnittenen_teilen_anfahren">Material mit vorgeschnittenen Teilen anfahren</h3>
 <div class="paragraph">
-<p>Nach dem Einstechen wird materialdickenabhängig ein Schnitt von einigen Millimetern mit reduzierter Geschwindigkeit ausgeführt. Der Schneidkopf kehrt dann mit der letzten aktiven Positioniergeschwindigkeit zum Startloch zurück, und die Kontur wird anschließend mit den Parametern aus der entsprechenden Schneidtabelle angefahren.</p>
+<p>Nach dem Anbohren wird je nach Materialstärke bei reduzierter Geschwindigkeit ein Schnitt von einigen Millimetern ausgeführt. Der Schneidkopf kehrt dann mit der zuletzt aktiven Positioniergeschwindigkeit zum Startloch zurück, und die Kontur wird anschließend mit den Parametern aus der bestimmungsgemäßen Schneidtabelle angefahren und geschnitten.</p>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_kühlung_nach_anfahren">Kühlung nach Anfahren</h3>
+<h3 id="_kühlung_nach_dem_anfahren">Kühlung nach dem Anfahren</h3>
 <div class="paragraph">
-<p>Zur Kühlung nach dem Anfahren wird der Laserstrahl nach dem Anfahren kurz abgeschaltet, bevor die Ist-Kontur geschnitten wird. Das Schneidgas fließt jedoch weiter und kühlt die Bearbeitungsstelle.</p>
+<p>Zur Kühlung nach dem Anfahren wird der Laserstrahl nach dem Anfahren kurz ausgeschaltet, bevor die Ist-Kontur geschnitten wird. Das Schneidgas strömt jedoch weiter und kühlt die Bearbeitungsstelle.</p>
 </div>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="_kennzeichnen_und_körnen">Kennzeichnen und Körnen</h2>
+<h2 id="_markierung_und_körnen">Markierung und Körnen</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Materialteile werden durch einen Farbumschlag auf der Materialoberfläche gekennzeichnet. Nach dem Emaillieren oder Lackieren ist die Kennzeichnung normalerweise nicht mehr spürbar, da nur eine minimale Materialmenge abgetragen wird.</p>
+<p>Materialstellen sind durch einen Farbumschlag auf der Materialoberfläche gekennzeichnet. Die Markierung ist nach dem Emaillieren oder Lackieren in der Regel nicht mehr tastbar, da nur eine minimale Materialschicht abgetragen wird.</p>
 </div>
 </div>
 </div>
@@ -204,17 +191,17 @@
 <div class="sect2">
 <h3 id="_schneiden_in_großen_mittleren_und_kleinen_konturen">Schneiden in großen, mittleren und kleinen Konturen</h3>
 <div class="paragraph">
-<p>Im Kontext der CNC-Programmierung von JFY und des Laserschneidens beziehen sich die Begriffe <strong>große, mittlere und kleine Kontur</strong> auf die Größe und Komplexität verschiedener geometrische Merkmale in einem Schneid- oder Bearbeitungsprozess. Diese Unterscheidungen helfen beim Optimieren von Werkzeugbewegung, Schneidstrategien und Bearbeitungsgeschwindigkeit.</p>
+<p>Im Zusammenhang mit der CNC-Programmierung und dem Laserschneiden bei JFY beziehen sich die Begriffe <strong>große, mittlere und kleine Konturen</strong> auf die Größe und Komplexität verschiedener geometrischer Merkmale in einem Schneid- oder Bearbeitungsprozess. Diese Unterscheidungen tragen dazu bei, die Werkzeugbewegungen, die Schneidstrategien und die Bearbeitungsgeschwindigkeit zu optimieren.</p>
 </div>
 <div class="sect3">
 <h4 id="_1_große_konturen">1. Große Konturen</h4>
 <div class="ulist">
 <ul>
 <li>
-<p>Große Konturen beziehen sind <strong>lange, durchgehende Schnitte</strong> oder die <strong>Außenprofile</strong> eines Teils.</p>
+<p>Unter „großen Konturen“ versteht man <strong>lange, durchgehende Schnitte</strong> oder <strong>Außenkonturen</strong> eines Bauteils.</p>
 </li>
 <li>
-<p>Dabei handelt es sich in der Regel um <strong>primäre</strong> Schnittbahnen, die die Außenform definieren.</p>
+<p>Dabei handelt es sich in der Regel um Primary-Schnittbahnen, die die Außenform definieren.</p>
 </li>
 </ul>
 </div>
@@ -224,29 +211,28 @@
 <div class="ulist">
 <ul>
 <li>
-<p>Geradlinig oder sanft gebogen.</p>
+<p>Gerade oder sanft geschwungen.</p>
 </li>
 <li>
 <p>Weniger Unterbrechungen.</p>
 </li>
 <li>
-<p>Können bei <strong>höheren Geschwindigkeiten</strong> geschnitten werden, da die Gefahr von thermischem Stau oder Präzisionsverlust geringer ist.</p>
+<p>Es kann mit <strong>Hochgeschwindigkeitslaserschneiden</strong> geschnitten werden, da das Risiko einer Wärmeentwicklung oder eines Präzisionsverlusts geringer ist.</p>
 </li>
 </ul>
 </div>
 </div>
 <div class="sect3">
-<h4 id="_2_mittlere_konturen">2. Mittlere Konturen</h4>
+<h4 id="_2_medium_konturen">2. Medium-Konturen</h4>
 <div class="ulist">
 <ul>
 <li>
-<p>Mittelgroße Merkmale innerhalb oder entlang des Teils, wie z. B.</p>
+<p>Mittlere Strukturen im Inneren oder an der Oberfläche des Bauteils, wie beispielsweise <strong>große Aussparungen, Durchbrüche oder Schlitze</strong>.</p>
+</li>
+<li>
+<p>Diese sind komplexer als große Konturen, aber nicht so filigran wie kleine Konturen.</p>
 </li>
 </ul>
-</div>
-<div class="paragraph">
-<p><strong>große Aussparungen, Durchbrüche oder Nuten</strong>.
-- Solche Konturen sind komplexer als große Konturen, aber weniger filigran als kleine Konturen.</p>
 </div>
 <div class="paragraph">
 <p><strong>Merkmale:</strong></p>
@@ -254,13 +240,13 @@
 <div class="ulist">
 <ul>
 <li>
-<p>Können aufgrund mäßigen Detailreichtums Anpassungen der Schnittgeschwindigkeit erfordern.</p>
+<p>Aufgrund der mäßigen Detailgenauigkeit ist möglicherweise eine Justierung der Schneidgeschwindigkeit erforderlich.</p>
 </li>
 <li>
-<p>Benötigen ein gewisses Maß an <strong>Präzisionssteuerung</strong>, um die Genauigkeit aufrechtzuerhalten.</p>
+<p>Es ist ein gewisses Maß an <strong>präziser</strong> Steuerung erforderlich, um die Genauigkeit zu gewährleisten.</p>
 </li>
 <li>
-<p>Können die Wärmeableitung und das Materialverhalten beeinflussen.</p>
+<p>Kann die Wärmeableitung und das Materialverhalten beeinflussen.</p>
 </li>
 </ul>
 </div>
@@ -270,16 +256,12 @@
 <div class="ulist">
 <ul>
 <li>
-<p>Dabei handelt es sich um <strong>detaillierte, filigrane Schnitte</strong> wie</p>
+<p>Damit sind <strong>detaillierte, komplexe Schnitte</strong> gemeint<strong>,</strong> wie beispielsweise <strong>kleine Löcher, feine Muster oder scharfe Ecken</strong>.</p>
+</li>
+<li>
+<p>Das Schneiden kleiner Konturen erfordert <strong>eine höhere Präzision</strong> und <strong>langsamere Geschwindigkeiten,</strong> um die Genauigkeit zu gewährleisten und Fehler zu vermeiden.</p>
 </li>
 </ul>
-</div>
-<div class="paragraph">
-<p><strong>kleine Durchbrüche, feine Muster oder spitze Ecken</strong>.
-- Das Schneiden kleiner Konturen erfordert eine <strong>höhere Präzision</strong> und</p>
-</div>
-<div class="paragraph">
-<p><strong>geringere Geschwindigkeiten</strong>, um die Genauigkeit aufrechtzuerhalten und Defekte zu vermeiden.</p>
 </div>
 <div class="paragraph">
 <p><strong>Merkmale:</strong></p>
@@ -287,42 +269,41 @@
 <div class="ulist">
 <ul>
 <li>
-<p>Oftmals handelt es sich um <strong>enge Radien, komplizierte Formen oder vollgepackte Schneidbereiche</strong>.</p>
+<p>Häufig sind dabei <strong>enge Radien, komplexe Formen oder dicht beieinanderliegende Schnittbereiche</strong> zu berücksichtigen.</p>
 </li>
 <li>
-<p>Anfällig für <strong>thermische Effekte</strong> (Schmelzen, Grate, Materialverzug).</p>
+<p>Anfällig für <strong>thermische Einflüsse</strong> (Schmelzen, Grate, Materialverformung).</p>
 </li>
 <li>
-<p>Können <strong>Anpassungsstrategien</strong> wie reduzierte Leistung, Düsenfeinsteuerung,
-oder Microjoint-Techniken erfordern.</p>
+<p>Erfordert unter Umständen <strong>adaptive Strategien</strong> wie eine reduzierte Leistung, eine präzise Düsensteuerung oder Mikroverbindungstechniken.</p>
 </li>
 </ul>
 </div>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_analoge_kalibrierkurven">Analoge Kalibrierkurven</h3>
+<h3 id="_analoge_kalibrierungskurven">Analoge Kalibrierungskurven</h3>
 <div class="paragraph">
-<p>JFY verwendet eine 3-Punkt-Kalibrierkurve für die analoge Lasersteuerung.</p>
+<p>JFY verwendet eine 3-Punkt-Kalibrierungskurve für die analoge Lasersteuerung.</p>
 </div>
 <div class="paragraph">
-<p><span class="image"><img src="img/3ptltt.png" alt="3ptLTT"></span></p>
+<p><span class="image"><img src="img/3ptLTT.png" alt="3ptLTT"></span></p>
 </div>
 </div>
 <div class="sect2">
 <h3 id="_flyline">FlyLine</h3>
 <div class="paragraph">
-<p>FlyLine ist eine Bearbeitungsstrategie, die beim Bearbeiten bestimmter Tafeltypen zu erheblicher Zeiteinsparung beitragen kann. Besonders effektiv ist FlyLine bei Lochgittern.</p>
+<p>FlyLine ist eine Bearbeitungsstrategie, mit der sich bei der Bearbeitung bestimmter Tafeltypen erheblich Zeit sparen lässt. FlyLine eignet sich besonders gut für Lochgitter.</p>
 </div>
 <div class="ulist">
 <ul>
 <li>
-<p>Der Laserstrahl wird on-the-fly mit hoher Positioniergenauigkeit ein- und abgeschaltet.
-Die Achsen werden beim Zu- und Abschalten des Laserstrahls nicht gestoppt.</p>
+<p>Der Laserstrahl wird on-the-fly mit hoher Positioniergenauigkeit eingeschaltet und ausgeschaltet.
+Die Achsen werden beim Einschalten und Ausschalten des Laserstrahls nicht angehalten.</p>
 </li>
 <li>
-<p>Einzelne Konturen, die nicht in einer Linie liegen, werden in achsparallele Konturabschnitte aufgeteilt. Damit kann Eckenbearbeitung vermieden werden.
-Die Geschwindigkeit wird nur für die wenigen Richtungswechsel reduziert.</p>
+<p>Einzelne Konturen, die nicht auf einer Linie liegen, werden in achsparallele Konturabschnitte unterteilt. Dadurch lässt sich die Eckenbearbeitung vermeiden.
+Die Geschwindigkeit wird nur bei den wenigen Richtungsumkehren verringert.</p>
 </li>
 </ul>
 </div>
@@ -340,19 +321,19 @@ Die Geschwindigkeit wird nur für die wenigen Richtungswechsel reduziert.</p>
    <a href="#_anfahrstrategien">Anfahrstrategien</a>
   </li>
   <li level="2">
-   <a href="#_normales_anfahren">Normales Anfahren</a>
+   <a href="#_üblicher_ansatz">Üblicher Ansatz</a>
   </li>
   <li level="2">
    <a href="#_reduziertes_anfahren">Reduziertes Anfahren</a>
   </li>
   <li level="2">
-   <a href="#_anfahren_mit_vorschnitt">Anfahren mit Vorschnitt</a>
+   <a href="#_material_mit_vorgeschnittenen_teilen_anfahren">Material mit vorgeschnittenen Teilen anfahren</a>
   </li>
   <li level="2">
-   <a href="#_kühlung_nach_anfahren">Kühlung nach Anfahren</a>
+   <a href="#_kühlung_nach_dem_anfahren">Kühlung nach dem Anfahren</a>
   </li>
   <li level="1">
-   <a href="#_kennzeichnen_und_körnen">Kennzeichnen und Körnen</a>
+   <a href="#_markierung_und_körnen">Markierung und Körnen</a>
   </li>
   <li level="1">
    <a href="#_schneidverfahren">Schneidverfahren</a>
@@ -361,7 +342,7 @@ Die Geschwindigkeit wird nur für die wenigen Richtungswechsel reduziert.</p>
    <a href="#_schneiden_in_großen_mittleren_und_kleinen_konturen">Schneiden in großen, mittleren und kleinen Konturen</a>
   </li>
   <li level="2">
-   <a href="#_analoge_kalibrierkurven">Analoge Kalibrierkurven</a>
+   <a href="#_analoge_kalibrierungskurven">Analoge Kalibrierungskurven</a>
   </li>
   <li level="2">
    <a href="#_flyline">FlyLine</a>
@@ -369,11 +350,12 @@ Die Geschwindigkeit wird nur für die wenigen Richtungswechsel reduziert.</p>
  </ul>
 </aside>
 
+                    <button id="toc-toggle" type="button" onclick="sTocToggle()" title="Show contents" aria-controls="site-toc" aria-expanded="false"><i class="fa fa-angle-double-left"></i></button>
                 </div>
             </div>
             <nav class="pagination">
- <span class="prev"><a href="multistage.html">Mehrstufiges Einstechen</a></span>
- <span class="next"><a href="special.html">Spezielle Prozesse</a></span>
+ <span class="prev"><a href="Piercing.html">Piercing</a></span>
+ <span class="next"><a href="Special.html">Sonderverfahren</a></span>
 </nav>
 
         </div>

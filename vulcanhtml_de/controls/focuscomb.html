@@ -2,9 +2,7 @@
 <html>
 <head>
   <meta charset="utf-8">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../res/fonts/fonts.css">
   <link rel="stylesheet" href="../res/bento.css">
   <link rel="stylesheet" href="../res/site.css">
   <link rel="stylesheet" href="../res/tree.css">
@@ -14,6 +12,10 @@
   <title>Fokuskamm</title>
 </head>
 <body id="site-body" onload="sLoaded()">
+    <script>
+        // Restore the TOC panel state before first paint (default: collapsed).
+        try { if (localStorage.getItem("bento-toc") == "open") document.body.classList.add("toc-open"); } catch (e) { }
+    </script>
     <header id="site-header">
         <div id="header-logo"><img src="../img/logo.png" width="100" height="37" /></div>
         <div><p>TJS Cut-90 reference manual</p></div>
@@ -22,111 +24,96 @@
         <nav id="site-nav">
             <div class="treesite">
  <ul>
-  <li><button class="tree blank"></button><a href="../index.html">Willkommen bei TJS Cut-90</a></li>
+  <li><button class="tree blank"></button><a href="../Index.html">Willkommen bei TJS Cut-90</a></li>
   <li>
    <button class="tree closed"></button>
-   <a href="../intro/index.html">Einführung</a>
+   <a href="../Intro/Index.html">Einleitung</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../intro/home.html">Bedienoberfläche</a></li>
-    <li><button class="tree blank"></button><a href="../intro/workflow.html">Workflow</a></li>
-    <li><button class="tree blank"></button><a href="../intro/jog.html">Maschinenbedienung</a></li>
-    <li><button class="tree blank"></button><a href="../intro/controlpanel.html">Bedienpult</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/Home.html">Bedienoberfläche</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/Workflow.html">Arbeitsablauf</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/Jog.html">Maschinenbetrieb</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/ControlPanel.html">Bedienfeld</a></li>
    </ul>
   </li>
   <li>
    <button class="tree closed"></button>
-   <a href="../workflow/index.html">Produktions-Workflow</a>
+   <a href="../Workflow/Index.html">Produktionsablauf</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../workflow/preparation.html">Vorbereitung</a></li>
-    <li><button class="tree blank"></button><a href="../workflow/create.html">Anlegen</a></li>
-    <li><button class="tree blank"></button><a href="../workflow/filemanager.html">Dateiverwaltung</a></li>
-    <li><button class="tree blank"></button><a href="../workflow/programs.html">Programm wählen</a></li>
-    <li><button class="tree blank"></button><a href="../workflow/edit.html">NC-Programm bearbeiten</a></li>
-    <li><button class="tree blank"></button><a href="../workflow/laserfunct.html">Lasertechnologie bearbeiten</a></li>
-    <li><button class="tree blank"></button><a href="../workflow/layout.html">Layout bearbeiten</a></li>
-    <li><button class="tree blank"></button><a href="../workflow/simulation.html">Simulationslauf</a></li>
-    <li><button class="tree blank"></button><a href="../workflow/offset.html">Arbeitsversatzmaße</a></li>
-    <li><button class="tree blank"></button><a href="../workflow/run.html">Ausführen</a></li>
-    <li><button class="tree blank"></button><a href="../workflow/reentry.html">Wiedereinstieg</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Preparation.html">Preparation</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Create.html">Erstellen</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/FileManager.html">Dateiverwaltung</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Programs.html">Programm wählen</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Edit.html">NC-Programm bearbeiten</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/LaserFunct.html">Laser-Technologie bearbeiten</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Layout.html">Layout bearbeiten</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Simulation.html">Simulationslauf</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Offset.html">Arbeitsausgleich</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Run.html">Laufen</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Reentry.html">Wiedereinstieg</a></li>
    </ul>
   </li>
   <li>
    <button class="tree closed"></button>
-   <a href="../ltt/index.html">Lasertechnologietabellen (LTT)</a>
+   <a href="../LTT/Index.html">Lasertechnologietabelle (LTT)</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../ltt/general.html">Terminologie</a></li>
     <li>
      <button class="tree closed"></button>
-     <a href="../ltt/laserdata/index.html">Laserdatenelemente</a>
+     <a href="../LTT/LaserData/Index.html">Laserdaten-Artikel</a>
      <ul class="hide">
-      <li><button class="tree blank"></button><a href="../ltt/laserdata/piercing.html">Einstechen</a></li>
-      <li><button class="tree blank"></button><a href="../ltt/laserdata/multistage.html">Mehrstufiges Einstechen</a></li>
-      <li><button class="tree blank"></button><a href="../ltt/laserdata/cutting.html">Schneiden</a></li>
-      <li><button class="tree blank"></button><a href="../ltt/laserdata/special.html">Spezielle Prozesse</a></li>
+      <li><button class="tree blank"></button><a href="../LTT/LaserData/Piercing.html">Piercing</a></li>
+      <li><button class="tree blank"></button><a href="../LTT/LaserData/Cutting.html">Schneiden</a></li>
+      <li><button class="tree blank"></button><a href="../LTT/LaserData/Special.html">Sonderverfahren</a></li>
      </ul>
     </li>
-    <li><button class="tree blank"></button><a href="../ltt/selection.html">Ändern von Laserdaten</a></li>
-    <li><button class="tree blank"></button><a href="../ltt/export.html">LTT-Verwaltung</a></li>
-    <li><button class="tree blank"></button><a href="../ltt/rampcycles.html">Rampenzyklen</a></li>
-    <li><button class="tree blank"></button><a href="../ltt/flyline.html">FlyLine</a></li>
-    <li><button class="tree blank"></button><a href="../ltt/dca.html">Beschleunigungssteuerung (DCA)</a></li>
-   </ul>
-  </li>
-  <li>
-   <button class="tree closed"></button>
-   <a href="../technology/index.html">Technologiefunktionen</a>
-   <ul class="hide">
-    <li><button class="tree blank"></button><a href="../technology/vaporize.html">Tafel abdampfen</a></li>
-    <li><button class="tree blank"></button><a href="../technology/nano.html">Nanojoints</a></li>
-    <li><button class="tree blank"></button><a href="../technology/pierceline.html">PierceLine-Sensor</a></li>
-    <li><button class="tree blank"></button><a href="../technology/frog.html">Springen</a></li>
-    <li><button class="tree blank"></button><a href="../technology/cuttingtools.html">Schneidwerkzeuge</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/Selection.html">Laserdaten bearbeiten</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/Export.html">Lasertechnologietabelle zum Schneiden</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/Rampcycles.html">Rampenzyklus</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/DCA.html">Beschleunigungskontrolle (DCA)</a></li>
    </ul>
   </li>
   <li>
    <button class="tree open"></button>
-   <a href="index.html">Steuerelemente</a>
+   <a href="Index.html">Bedienelemente</a>
    <ul>
-    <li><button class="tree blank"></button><a href="lubricationcycle.html">Schmierzyklus</a></li>
-    <li><button class="tree blank"></button><a href="protective.html">Schutzglasüberwachung</a></li>
-    <li><button class="tree blank"></button><a href="scrapcut.html">Schrottschnitt</a></li>
-    <li><button class="tree blank"></button><a href="sheetorigin.html">Tafelursprungspunkt anfahren</a></li>
-    <li><button class="tree blank"></button><a href="heightsensorcal.html">Höhensensor-Kalibrierung</a></li>
-    <li><button class="tree blank"></button><a href="nozzlecentre.html">Düsenzentrierung</a></li>
-    <li><button class="tree blank"></button><a href="targetshot.html">Zielschuss</a></li>
-    <li><button class="tree blank"></button><a href="gaspurge.html">Gasspülung</a></li>
-    <li><button class="tree blank"></button><a href="hcmanualset.html">Manueller Sollwert für Höhenregelung</a></li>
-    <li><button class="tree blank"></button><a href="parkposition.html">In Parkposition fahren</a></li>
-    <li><button class="tree blank"></button><a href="nozzleclean.html">Düsenreinigung und Höhensensor-Kalibrierung</a></li>
-    <li><button class="tree blank"></button><a href="edgedetection.html">Kantenerkennung</a></li>
-    <li><button class="tree blank"></button><a class="active" href="focuscomb.html">Fokuskamm</a></li>
-    <li><button class="tree blank"></button><a href="focaldistance.html">Fokuslage</a></li>
-    <li><button class="tree blank"></button><a href="pilotdiodepos.html">Positionierung der Pilotdiode</a></li>
+    <li><button class="tree blank"></button><a href="LubricationCycle.html">Schmierzyklus</a></li>
+    <li><button class="tree blank"></button><a href="Protective.html">Schutzglasüberwachung</a></li>
+    <li><button class="tree blank"></button><a href="ScrapCut.html">Schrottschnitt</a></li>
+    <li><button class="tree blank"></button><a href="SheetOrigin.html">Zum Ursprungspunkt des Blattes wechseln</a></li>
+    <li><button class="tree blank"></button><a href="HeightSensorCal.html">Kalibrierung des Höhensensors</a></li>
+    <li><button class="tree blank"></button><a href="NozzleCentre.html">Düsenmitte</a></li>
+    <li><button class="tree blank"></button><a href="TargetShot.html">Zielschuss</a></li>
+    <li><button class="tree blank"></button><a href="GasPurge.html">Gasspülen</a></li>
+    <li><button class="tree blank"></button><a href="HCManualSet.html">HC-Manual-Sollwert</a></li>
+    <li><button class="tree blank"></button><a href="ParkPosition.html">In die Parkposition fahren</a></li>
+    <li><button class="tree blank"></button><a href="NozzleClean.html">Reinigung der Düse und Kalibrierung des Höhensensors</a></li>
+    <li><button class="tree blank"></button><a href="EdgeDetection.html">Kantenerkennung</a></li>
+    <li><button class="tree blank"></button><a class="active" href="FocusComb.html">Fokuskamm</a></li>
+    <li><button class="tree blank"></button><a href="FocalDistance.html">Fokuslage</a></li>
+    <li><button class="tree blank"></button><a href="PilotDiodePos.html">Positionierung der Pilotdiode</a></li>
    </ul>
   </li>
   <li>
    <button class="tree closed"></button>
-   <a href="../productionplan/index.html">Produktionsplan</a>
+   <a href="../ProductionPlan/Index.html">Produktionsplan</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../productionplan/create.html">Produktionsplan erstellen</a></li>
-    <li><button class="tree blank"></button><a href="../productionplan/lock.html">Änderung</a></li>
-    <li><button class="tree blank"></button><a href="../productionplan/run.html">Produktionsplan ausführen</a></li>
-    <li><button class="tree blank"></button><a href="../productionplan/sequence.html">Ablaufsequenz</a></li>
-    <li><button class="tree blank"></button><a href="../productionplan/loading.html">Tafelbeladung</a></li>
-    <li><button class="tree blank"></button><a href="../productionplan/material.html">Materialbestand</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Create.html">Einen Produktionsplan erstellen</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Lock.html">Änderung</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Run.html">Einen Produktionsplan ausführen</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Loading.html">Einlegen von Blättern</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Material.html">Materialbestand</a></li>
    </ul>
   </li>
-  <li><button class="tree blank"></button><a href="../dropncut/index.html">SmartRemnant</a></li>
+  <li><button class="tree blank"></button><a href="../DropnCut/Index.html">SmartRemnant</a></li>
   <li>
    <button class="tree closed"></button>
-   <a href="../troubleshooting/index.html">Fehlerbehebung</a>
+   <a href="../Troubleshooting/Index.html">Fehlerbehebung</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../troubleshooting/collisions.html">Häufige Kollisionen</a></li>
-    <li><button class="tree blank"></button><a href="../troubleshooting/workoffset.html">Arbeitsversatz</a></li>
-    <li><button class="tree blank"></button><a href="../troubleshooting/extreme.html">Extrem kleine Konturen</a></li>
+    <li><button class="tree blank"></button><a href="../Troubleshooting/Collisions.html">Häufige Zusammenstöße</a></li>
+    <li><button class="tree blank"></button><a href="../Troubleshooting/WorkOffset.html">Arbeitsversatz</a></li>
+    <li><button class="tree blank"></button><a href="../Troubleshooting/Extreme.html">Extrem kleine Konturen</a></li>
    </ul>
   </li>
-  <li><button class="tree blank"></button><a href="../impressum.html">Impressum</a></li>
+  <li><button class="tree blank"></button><a href="../Impressum.html">Unternehmensinformationen</a></li>
  </ul>
 </div>
 
@@ -139,11 +126,11 @@
   </button>
  </div>
  <div>
-  <a href="index.html">Steuerelemente</a>
+  <a href="Index.html">Bedienelemente</a>
  </div>
  <div>/</div>
  <div>
-  <a href="focuscomb.html">Fokuskamm</a>
+  <a href="FocusComb.html">Fokuskamm</a>
  </div>
 </nav>
 
@@ -152,34 +139,34 @@
                     <article id="article">
                         <h1>Fokuskamm</h1>
 <div class="paragraph">
-<p>Um die Fokuslage exakt zur Tafeloberfläche hin zu kalibrieren, wird der Fokuskamm verwendet. Der Fokuskamm ist ein Programm, das die Fokushöhe variiert und den durch die Toleranz der optischen Komponenten verursachten Versatz anpasst. Durch das Aktivieren dieses Programms kann der Bediener die Variation der Fokuslage überprüfen, indem er die erforderliche Technologietabelle entsprechend der Verwendung der Tafel mit dem erfassten Arbeitsversatz auswählt. Minimaler und maximaler Fokus, laufende Nummer, Fokusdurchmesser und Verschiebewert können je nach Bedieneranforderung definiert werden.</p>
+<p>Um die Fokuslage präzise auf die Blechoberfläche zu kalibrieren, verwenden Sie den „Focus Comb“. Dieses Programm variiert die Fokushöhe und justiert den durch Toleranzen der optischen Komponenten verursachten Versatz. Bei der Ansteuerung des Programms können Sie die Variation der Fokuslage überprüfen, indem Sie die für Ihr Blech und den erfassten Arbeitsversatz bestimmte Technologietabelle auswählen. Sie können den <strong>Min Focus</strong> festlegen,
+<strong>Max Focus</strong>, <strong>Serial No</strong>,
+Werte für <strong>Focus Diameter</strong> und <strong>Focus Shift1</strong>.</p>
 </div>
-<div class="imageblock">
-<div class="content">
-<img src="img/focalcomb.png" alt="FocalComb" width="600">
-</div>
+<div class="paragraph">
+<p><span class="image"><img src="img/FocalComb.png" alt="FocalComb" width="500"></span> <span class="image"><img src="img/FocalComb1.png" alt="FocalComb1" width="300"></span></p>
 </div>
 <div class="ulist">
 <ul>
 <li>
-<p>Der minimale und maximale Fokus beträgt bei einem Durchmesser von 150 µm und 210 µm -3 bzw. +3.</p>
+<p>Der <strong>Min Focus</strong> und der <strong>Max Focus</strong> bei einem Durchmesser von 150 µm bzw. 210 µm liegen bei -3 bis +3.</p>
 </li>
 <li>
-<p>Der Wert Fokusverschiebung1 dient zum Bestimmen der Fokuslage.
-Der Bediener kann den Wert dem Fortschritt entsprechend anpassen, indem er ihn in der Fühlerlehre überprüft.</p>
+<p>Der Wert <strong>Focus Shift1</strong> dient zur Festlegung der Fokuslage.
+Der Benutzer kann den Wert entsprechend dem Fortschritt justieren, indem er ihn mit einer Fühlerlehre überprüft.</p>
 </li>
 <li>
-<p>Bestimmen Sie den kleinsten Schnittspalt „K“ (= Fokuslage) im Fokuskamm.</p>
+<p>Bestimmen Sie die kleinste Kerbe „K“ (= Fokuslage) im Fokuskamm.</p>
 <div class="ulist">
 <ul>
 <li>
-<p>Überprüfen Sie mit der geeigneten Fühlerlehre (z. B. 0,25 mm) jeden einzelnen Schnittspalt, ausgehend von links bzw. von rechts.</p>
+<p>Prüfen Sie mit der passenden Fühlerlehre (z. B. 0,25 mm) beginnend von links bzw. rechts jede einzelne Schnittfuge.</p>
 </li>
 <li>
-<p>Markieren Sie sowohl auf der linken als auch auf der rechten Seite den Schnittspalt, bei dem die Fühlerlehre klemmt.</p>
+<p>Markieren Sie die Schnittfuge an den Stellen, an denen die Fühlerlehre links und rechts anliegt.</p>
 <div class="imageblock">
 <div class="content">
-<img src="img/focusshift.png" alt="FocusShift" width="300">
+<img src="img/FocusShift.png" alt="FocusShift" width="300">
 </div>
 </div>
 </li>
@@ -187,7 +174,7 @@ Der Bediener kann den Wert dem Fortschritt entsprechend anpassen, indem er ihn i
 </div>
 </li>
 <li>
-<p>Berechnen Sie die Fokusverschiebung und geben Sie sie unter <strong>Fokusverschiebung1</strong> ein.</p>
+<p>Calculate the focus shift and enter it under <strong>Focus Shift1</strong>.</p>
 </li>
 </ul>
 </div>
@@ -196,37 +183,25 @@ Der Bediener kann den Wert dem Fortschritt entsprechend anpassen, indem er ihn i
 <p>Alte Fokusverschiebung A in mm, kleinster Schnittspalt K in mm.</p>
 </div>
 <div class="paragraph">
-<p>Fokusverschiebung = A + K.</p>
+<p>Fokuswechsel = A + K.</p>
 </div>
 <div class="ulist">
 <ul>
 <li>
-<p>Der Bediener kann während der Programmlaufzeit auch den Fokusdurchmesser überwachen.</p>
+<p>Der Benutzer kann den <strong>Focus Diameter</strong> auch während der Programmlaufzeit überwachen.</p>
 </li>
 <li>
-<p>Unten erscheint eine Bestätigungsmeldung, um den Prozess zum Schneiden des Fokuskamms zu starten, zusammen mit den zu gravierenden Dateneingaben.</p>
+<p>Es erscheint die folgende Bestätigungsmeldung, um den Vorgang zum Schneiden des Fokuskamms zusammen mit den zu gravierenden Dateneingaben zu starten</p>
 <div class="imageblock">
 <div class="content">
-<img src="img/focusengrave.png" alt="FocusEngrave" width="300">
+<img src="img/FocusEngrave.png" alt="FocusEngrave" width="300">
 </div>
 </div>
 <div class="imageblock">
 <div class="content">
-<img src="img/engraveoutput.png" alt="EngraveOutput" width="500">
+<img src="img/EngraveOutput.png" alt="EngraveOutput" width="500">
 </div>
 <div class="title">Figure 1. Beispielausgabe</div>
-</div>
-<div class="admonitionblock tip">
-<table>
-<tr>
-<td class="icon">
-<i class="fa icon-tip" title="Tip"></i>
-</td>
-<td class="content">
-Weitere Einzelheiten finden Sie in der Bedienungsanleitung der Maschine.
-</td>
-</tr>
-</table>
 </div>
 </li>
 </ul>
@@ -236,11 +211,12 @@ Weitere Einzelheiten finden Sie in der Bedienungsanleitung der Maschine.
                 </div>
                 <div id="site-toc-holder">
                     <aside id="site-toc"></aside>
+                    <button id="toc-toggle" type="button" onclick="sTocToggle()" title="Show contents" aria-controls="site-toc" aria-expanded="false"><i class="fa fa-angle-double-left"></i></button>
                 </div>
             </div>
             <nav class="pagination">
- <span class="prev"><a href="edgedetection.html">Kantenerkennung</a></span>
- <span class="next"><a href="focaldistance.html">Fokuslage</a></span>
+ <span class="prev"><a href="EdgeDetection.html">Kantenerkennung</a></span>
+ <span class="next"><a href="FocalDistance.html">Fokuslage</a></span>
 </nav>
 
         </div>

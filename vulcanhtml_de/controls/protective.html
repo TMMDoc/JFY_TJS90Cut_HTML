@@ -2,9 +2,7 @@
 <html>
 <head>
   <meta charset="utf-8">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../res/fonts/fonts.css">
   <link rel="stylesheet" href="../res/bento.css">
   <link rel="stylesheet" href="../res/site.css">
   <link rel="stylesheet" href="../res/tree.css">
@@ -14,6 +12,10 @@
   <title>Schutzglasüberwachung</title>
 </head>
 <body id="site-body" onload="sLoaded()">
+    <script>
+        // Restore the TOC panel state before first paint (default: collapsed).
+        try { if (localStorage.getItem("bento-toc") == "open") document.body.classList.add("toc-open"); } catch (e) { }
+    </script>
     <header id="site-header">
         <div id="header-logo"><img src="../img/logo.png" width="100" height="37" /></div>
         <div><p>TJS Cut-90 reference manual</p></div>
@@ -22,111 +24,96 @@
         <nav id="site-nav">
             <div class="treesite">
  <ul>
-  <li><button class="tree blank"></button><a href="../index.html">Willkommen bei TJS Cut-90</a></li>
+  <li><button class="tree blank"></button><a href="../Index.html">Willkommen bei TJS Cut-90</a></li>
   <li>
    <button class="tree closed"></button>
-   <a href="../intro/index.html">Einführung</a>
+   <a href="../Intro/Index.html">Einleitung</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../intro/home.html">Bedienoberfläche</a></li>
-    <li><button class="tree blank"></button><a href="../intro/workflow.html">Workflow</a></li>
-    <li><button class="tree blank"></button><a href="../intro/jog.html">Maschinenbedienung</a></li>
-    <li><button class="tree blank"></button><a href="../intro/controlpanel.html">Bedienpult</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/Home.html">Bedienoberfläche</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/Workflow.html">Arbeitsablauf</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/Jog.html">Maschinenbetrieb</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/ControlPanel.html">Bedienfeld</a></li>
    </ul>
   </li>
   <li>
    <button class="tree closed"></button>
-   <a href="../workflow/index.html">Produktions-Workflow</a>
+   <a href="../Workflow/Index.html">Produktionsablauf</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../workflow/preparation.html">Vorbereitung</a></li>
-    <li><button class="tree blank"></button><a href="../workflow/create.html">Anlegen</a></li>
-    <li><button class="tree blank"></button><a href="../workflow/filemanager.html">Dateiverwaltung</a></li>
-    <li><button class="tree blank"></button><a href="../workflow/programs.html">Programm wählen</a></li>
-    <li><button class="tree blank"></button><a href="../workflow/edit.html">NC-Programm bearbeiten</a></li>
-    <li><button class="tree blank"></button><a href="../workflow/laserfunct.html">Lasertechnologie bearbeiten</a></li>
-    <li><button class="tree blank"></button><a href="../workflow/layout.html">Layout bearbeiten</a></li>
-    <li><button class="tree blank"></button><a href="../workflow/simulation.html">Simulationslauf</a></li>
-    <li><button class="tree blank"></button><a href="../workflow/offset.html">Arbeitsversatzmaße</a></li>
-    <li><button class="tree blank"></button><a href="../workflow/run.html">Ausführen</a></li>
-    <li><button class="tree blank"></button><a href="../workflow/reentry.html">Wiedereinstieg</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Preparation.html">Preparation</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Create.html">Erstellen</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/FileManager.html">Dateiverwaltung</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Programs.html">Programm wählen</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Edit.html">NC-Programm bearbeiten</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/LaserFunct.html">Laser-Technologie bearbeiten</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Layout.html">Layout bearbeiten</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Simulation.html">Simulationslauf</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Offset.html">Arbeitsausgleich</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Run.html">Laufen</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Reentry.html">Wiedereinstieg</a></li>
    </ul>
   </li>
   <li>
    <button class="tree closed"></button>
-   <a href="../ltt/index.html">Lasertechnologietabellen (LTT)</a>
+   <a href="../LTT/Index.html">Lasertechnologietabelle (LTT)</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../ltt/general.html">Terminologie</a></li>
     <li>
      <button class="tree closed"></button>
-     <a href="../ltt/laserdata/index.html">Laserdatenelemente</a>
+     <a href="../LTT/LaserData/Index.html">Laserdaten-Artikel</a>
      <ul class="hide">
-      <li><button class="tree blank"></button><a href="../ltt/laserdata/piercing.html">Einstechen</a></li>
-      <li><button class="tree blank"></button><a href="../ltt/laserdata/multistage.html">Mehrstufiges Einstechen</a></li>
-      <li><button class="tree blank"></button><a href="../ltt/laserdata/cutting.html">Schneiden</a></li>
-      <li><button class="tree blank"></button><a href="../ltt/laserdata/special.html">Spezielle Prozesse</a></li>
+      <li><button class="tree blank"></button><a href="../LTT/LaserData/Piercing.html">Piercing</a></li>
+      <li><button class="tree blank"></button><a href="../LTT/LaserData/Cutting.html">Schneiden</a></li>
+      <li><button class="tree blank"></button><a href="../LTT/LaserData/Special.html">Sonderverfahren</a></li>
      </ul>
     </li>
-    <li><button class="tree blank"></button><a href="../ltt/selection.html">Ändern von Laserdaten</a></li>
-    <li><button class="tree blank"></button><a href="../ltt/export.html">LTT-Verwaltung</a></li>
-    <li><button class="tree blank"></button><a href="../ltt/rampcycles.html">Rampenzyklen</a></li>
-    <li><button class="tree blank"></button><a href="../ltt/flyline.html">FlyLine</a></li>
-    <li><button class="tree blank"></button><a href="../ltt/dca.html">Beschleunigungssteuerung (DCA)</a></li>
-   </ul>
-  </li>
-  <li>
-   <button class="tree closed"></button>
-   <a href="../technology/index.html">Technologiefunktionen</a>
-   <ul class="hide">
-    <li><button class="tree blank"></button><a href="../technology/vaporize.html">Tafel abdampfen</a></li>
-    <li><button class="tree blank"></button><a href="../technology/nano.html">Nanojoints</a></li>
-    <li><button class="tree blank"></button><a href="../technology/pierceline.html">PierceLine-Sensor</a></li>
-    <li><button class="tree blank"></button><a href="../technology/frog.html">Springen</a></li>
-    <li><button class="tree blank"></button><a href="../technology/cuttingtools.html">Schneidwerkzeuge</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/Selection.html">Laserdaten bearbeiten</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/Export.html">Lasertechnologietabelle zum Schneiden</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/Rampcycles.html">Rampenzyklus</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/DCA.html">Beschleunigungskontrolle (DCA)</a></li>
    </ul>
   </li>
   <li>
    <button class="tree open"></button>
-   <a href="index.html">Steuerelemente</a>
+   <a href="Index.html">Bedienelemente</a>
    <ul>
-    <li><button class="tree blank"></button><a href="lubricationcycle.html">Schmierzyklus</a></li>
-    <li><button class="tree blank"></button><a class="active" href="protective.html">Schutzglasüberwachung</a></li>
-    <li><button class="tree blank"></button><a href="scrapcut.html">Schrottschnitt</a></li>
-    <li><button class="tree blank"></button><a href="sheetorigin.html">Tafelursprungspunkt anfahren</a></li>
-    <li><button class="tree blank"></button><a href="heightsensorcal.html">Höhensensor-Kalibrierung</a></li>
-    <li><button class="tree blank"></button><a href="nozzlecentre.html">Düsenzentrierung</a></li>
-    <li><button class="tree blank"></button><a href="targetshot.html">Zielschuss</a></li>
-    <li><button class="tree blank"></button><a href="gaspurge.html">Gasspülung</a></li>
-    <li><button class="tree blank"></button><a href="hcmanualset.html">Manueller Sollwert für Höhenregelung</a></li>
-    <li><button class="tree blank"></button><a href="parkposition.html">In Parkposition fahren</a></li>
-    <li><button class="tree blank"></button><a href="nozzleclean.html">Düsenreinigung und Höhensensor-Kalibrierung</a></li>
-    <li><button class="tree blank"></button><a href="edgedetection.html">Kantenerkennung</a></li>
-    <li><button class="tree blank"></button><a href="focuscomb.html">Fokuskamm</a></li>
-    <li><button class="tree blank"></button><a href="focaldistance.html">Fokuslage</a></li>
-    <li><button class="tree blank"></button><a href="pilotdiodepos.html">Positionierung der Pilotdiode</a></li>
+    <li><button class="tree blank"></button><a href="LubricationCycle.html">Schmierzyklus</a></li>
+    <li><button class="tree blank"></button><a class="active" href="Protective.html">Schutzglasüberwachung</a></li>
+    <li><button class="tree blank"></button><a href="ScrapCut.html">Schrottschnitt</a></li>
+    <li><button class="tree blank"></button><a href="SheetOrigin.html">Zum Ursprungspunkt des Blattes wechseln</a></li>
+    <li><button class="tree blank"></button><a href="HeightSensorCal.html">Kalibrierung des Höhensensors</a></li>
+    <li><button class="tree blank"></button><a href="NozzleCentre.html">Düsenmitte</a></li>
+    <li><button class="tree blank"></button><a href="TargetShot.html">Zielschuss</a></li>
+    <li><button class="tree blank"></button><a href="GasPurge.html">Gasspülen</a></li>
+    <li><button class="tree blank"></button><a href="HCManualSet.html">HC-Manual-Sollwert</a></li>
+    <li><button class="tree blank"></button><a href="ParkPosition.html">In die Parkposition fahren</a></li>
+    <li><button class="tree blank"></button><a href="NozzleClean.html">Reinigung der Düse und Kalibrierung des Höhensensors</a></li>
+    <li><button class="tree blank"></button><a href="EdgeDetection.html">Kantenerkennung</a></li>
+    <li><button class="tree blank"></button><a href="FocusComb.html">Fokuskamm</a></li>
+    <li><button class="tree blank"></button><a href="FocalDistance.html">Fokuslage</a></li>
+    <li><button class="tree blank"></button><a href="PilotDiodePos.html">Positionierung der Pilotdiode</a></li>
    </ul>
   </li>
   <li>
    <button class="tree closed"></button>
-   <a href="../productionplan/index.html">Produktionsplan</a>
+   <a href="../ProductionPlan/Index.html">Produktionsplan</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../productionplan/create.html">Produktionsplan erstellen</a></li>
-    <li><button class="tree blank"></button><a href="../productionplan/lock.html">Änderung</a></li>
-    <li><button class="tree blank"></button><a href="../productionplan/run.html">Produktionsplan ausführen</a></li>
-    <li><button class="tree blank"></button><a href="../productionplan/sequence.html">Ablaufsequenz</a></li>
-    <li><button class="tree blank"></button><a href="../productionplan/loading.html">Tafelbeladung</a></li>
-    <li><button class="tree blank"></button><a href="../productionplan/material.html">Materialbestand</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Create.html">Einen Produktionsplan erstellen</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Lock.html">Änderung</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Run.html">Einen Produktionsplan ausführen</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Loading.html">Einlegen von Blättern</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Material.html">Materialbestand</a></li>
    </ul>
   </li>
-  <li><button class="tree blank"></button><a href="../dropncut/index.html">SmartRemnant</a></li>
+  <li><button class="tree blank"></button><a href="../DropnCut/Index.html">SmartRemnant</a></li>
   <li>
    <button class="tree closed"></button>
-   <a href="../troubleshooting/index.html">Fehlerbehebung</a>
+   <a href="../Troubleshooting/Index.html">Fehlerbehebung</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../troubleshooting/collisions.html">Häufige Kollisionen</a></li>
-    <li><button class="tree blank"></button><a href="../troubleshooting/workoffset.html">Arbeitsversatz</a></li>
-    <li><button class="tree blank"></button><a href="../troubleshooting/extreme.html">Extrem kleine Konturen</a></li>
+    <li><button class="tree blank"></button><a href="../Troubleshooting/Collisions.html">Häufige Zusammenstöße</a></li>
+    <li><button class="tree blank"></button><a href="../Troubleshooting/WorkOffset.html">Arbeitsversatz</a></li>
+    <li><button class="tree blank"></button><a href="../Troubleshooting/Extreme.html">Extrem kleine Konturen</a></li>
    </ul>
   </li>
-  <li><button class="tree blank"></button><a href="../impressum.html">Impressum</a></li>
+  <li><button class="tree blank"></button><a href="../Impressum.html">Unternehmensinformationen</a></li>
  </ul>
 </div>
 
@@ -139,11 +126,11 @@
   </button>
  </div>
  <div>
-  <a href="index.html">Steuerelemente</a>
+  <a href="Index.html">Bedienelemente</a>
  </div>
  <div>/</div>
  <div>
-  <a href="protective.html">Schutzglasüberwachung</a>
+  <a href="Protective.html">Schutzglasüberwachung</a>
  </div>
 </nav>
 
@@ -151,11 +138,8 @@
                 <div id="site-toc-left">
                     <article id="article">
                         <h1>Schutzglasüberwachung</h1>
-<div class="sect1">
-<h2 id="_parametrierung">Parametrierung</h2>
-<div class="sectionbody">
 <div class="paragraph">
-<p>Die Schutzglasüberwachung ist ein System, das den Zustand des Schutzglases überwacht. Es kann die Produktion von Teilen minderer Qualität oder sogar Maschinenschäden verhindern.</p>
+<p>Bei der Überwachung des Schutzglases wird der Zustand des Schutzglases überprüft, um minderwertige Teile und mögliche Maschinenschäden zu vermeiden.</p>
 </div>
 <div class="paragraph">
 <p>Das Verhalten ist wie folgt definiert:</p>
@@ -163,18 +147,19 @@
 <div class="ulist">
 <ul>
 <li>
-<p>Wenn der Qualitätswert des Schutzglases während des Schneidens unter der Fehlerschwelle liegt: Die Maschine stoppt die Bearbeitung, der Strahl schaltet sich aus und im Vordergrund der HMI wird ein Fenster angezeigt.</p>
+<p>Wenn der Qualitätswert des Schutzglases während des Schneidvorgangs unter den Fehlergrenzwert fällt, unterbricht die Maschine die Bearbeitung, der Strahl wird abgeschaltet und auf der HMI erscheint ein Fenster.</p>
 </li>
 <li>
-<p>Wenn die Schaltfläche <strong>Schließen</strong> im Fenster angeklickt wird, fährt die Maschine mit dem Schneiden der aktuellen Tafel fort. Bevor die nächste Tafel bearbeitet wird, wird eine Schutzglasmessung durchgeführt. Liegt die Qualität immer noch unter der Fehlerschwelle, wird das Fenster erneut angezeigt. Wenn Sie auf „Schließen“ klicken, kann die Maschine mit der Bearbeitung fortfahren, und das Fenster erscheint am Ende der Tafel erneut.</p>
+<p>Wenn Sie auf <strong>Close</strong> klicken, setzt die Maschine den Zuschnitt des aktuellen Bogens fort.
+Bevor das nächste Blatt verarbeitet wird, führt das Gerät eine Messung des Schutzglases durch. Liegt die Qualität weiterhin unterhalb der Fehlergrenze, wird das Fenster erneut angezeigt. Bei jedem Klick auf <strong>Close</strong> setzt die Maschine die Verarbeitung fort, und das Fenster erscheint am Ende des Blattes erneut.</p>
 </li>
 <li>
-<p>Wenn das Glas von Anfang an verschmutzt ist, stoppt die Maschine nach dem Schneiden der ersten Kontur und führt eine Schutzglasmessung durch. Liegt die Qualität unter der Fehlerschwelle, wird ein Fenster angezeigt. Wenn die Schaltfläche <strong>Schließen</strong> angeklickt wird, erlaubt das der Maschine die Fortsetzung des Schneidens der aktuellen Tafel.</p>
+<p>Ist das Glas von vornherein verunreinigt, stoppt die Maschine nach dem Schneiden der ersten Kontur und führt eine Schutzglasmessung durch. Liegt die Qualität unterhalb der Fehlergrenze, erscheint das Fenster. Klicken Sie auf <strong>Close</strong>, um mit dem Schneiden der aktuellen Scheibe fortzufahren.</p>
 </li>
 </ul>
 </div>
 <div class="paragraph">
-<p>Es ist sowohl eine Offline-Messung als auch eine Online-Messung möglich:</p>
+<p>Es stehen zwei Messarten zur Verfügung:</p>
 </div>
 <table class="tableblock frame-all grid-all fit-content">
 <colgroup>
@@ -192,142 +177,63 @@
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Messart</strong></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Feste Messbedingungen</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Feste Bedingungen für die Messung</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">In-situ-Messung</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Trigger</strong></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Relative Grenze zum sauberen Referenzwert</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Relative Grenze zum sauberen Referenzwert</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Auslöser</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Relative Abweichung vom Referenzwert</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Relative Abweichung vom Referenzwert</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Wirkung</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Wirksamkeit</strong></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Ergebnis in Prozent</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Reaktion am Konturende</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Zweck</strong></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Verhindert die Produktion von Materialschrott</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Löst Offline-Messung aus</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Verhindert die Entstehung von Materialabfällen</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Löst eine Offline-Messung aus</p></td>
 </tr>
 </tbody>
 </table>
 <div class="paragraph">
-<p><strong>Offline-Messung</strong>: Die Offline-Messung wird verwendet, um die Glasqualität unter stabilen Bedingungen zu überprüfen. Bei der Offline-Messung wird Laserleistung auf drei verschiedenen Stufen emittiert, jeweils für einen bestimmten Zeitraum – üblicherweise 500 ms. Das vom Glas reflektierte Licht wird bei jeder Leistungsstufe gemessen, und es wird die normierte Reflexionshelligkeit berechnet und mit einem Referenzwert verglichen, der mit der gleichen Methode ermittelt wird. In diese Berechnung wird auch ein Offline-Grenzwert einbezogen, um die Glasqualität zu bestimmen. Bei gleichem Reflexionshelligkeitswert deutet ein höherer Grenzwert auf bessere Glasqualität hin. Daher wird nur bei erheblicher Verschmutzung des Glases eine Warnung bzw. eine Fehlermeldung getriggert.</p>
+<p><strong>Bei der Offline-Messung</strong> wird die Glasqualität unter stabilen Bedingungen geprüft. Dabei werden drei verschiedene Laserleistungen jeweils für einen bestimmten Zeitraum – in der Regel 500 ms – emittiert. Das reflektierte Licht wird bei jeder Laserleistung gemessen, und die normierte Reflexionsleuchtdichte wird berechnet und mit einem Referenzwert verglichen, der mit derselben Methode ermittelt wurde. In diese Berechnung fließt ein Offline-Bruchfaktor ein, um die Qualität des Glases zu bestimmen. Bei gleichem Wert der Reflexionshelligkeit weist ein höherer Bruchfaktor auf eine bessere Qualität des Glases hin.
+Daher wird eine Warnung oder Fehlermeldung erst dann ausgelöst, wenn das Glas deutlich verschmutzt ist.</p>
 </div>
 <div class="paragraph">
-<p><strong>Online-Überwachung</strong>: Mit der Online-Messung wird die Glasqualität beim Schneiden überprüft. Immer wenn Laserleistung vorhanden ist, wird der Mittelwert des reflektierten Lichts über einen Zeitraum berechnet, und auf diesen Wert wird ein Tiefpassfilter angewendet. Aufgrund der Instabilität der Laserleistung und der Rückreflexion der geschnittenen Tafel liegt der Online-Grenzwert erheblich über dem Offline-Grenzwert.</p>
+<p><strong>Bei der Online-Überwachung</strong> wird die Glasqualität während des Schneidvorgangs überprüft. Bei jedem LLK-Abgang wird der Mittelwert der reflektierten Strahlung über einen bestimmten Zeitraum berechnet und ein Tiefpassfilter angewendet. Aufgrund der Instabilität des LLK-Abgangs und der Rückreflexion durch die zu schneidende Platte liegt der Online-Wert deutlich über dem Offline-Wert.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="img/LumiMeasure.png" alt="LumiMeasure" width="400">
+</div>
 </div>
 <div class="paragraph">
-<p>Die Parametrierung erfolgt auf der Einstellungsseite:</p>
-</div>
-<div class="paragraph">
-<p><span class="image"><img src="img/protective.png" alt="protective" width="500"></span></p>
-</div>
-</div>
-</div>
-<div class="sect1">
-<h2 id="_luminositätsmessung">Luminositätsmessung</h2>
-<div class="sectionbody">
-<div class="paragraph">
-<p>Die Schutzfenstermessung basiert auf einer Luminositätsmessung. Wenn der Zustand <strong>Sauber</strong> ist, erlaubt der Status des Schutzfensters das Fortsetzen des Schneidens im Hinblick auf gute Schneidergebnisse. Wenn der Zustand <strong>Kontaminiert</strong> ist, ist der Status des Schutzfensters unzureichend und es ist ratsam, das Schutzfenster auszuwechseln, um gute Schneidergebnisse zu erzielen.</p>
-</div>
-<div class="paragraph">
-<p><span class="image"><img src="img/lumi0.png" alt="lumi0" width="650"></span></p>
-</div>
-<div class="paragraph">
-<p>Reinigen oder ersetzen Sie das Schutzglas, je nach Prozentsatz des Qualitätswerts.</p>
+<p>Der Messmodus bietet zwei Optionen:</p>
 </div>
 <div class="ulist">
 <ul>
 <li>
-<p>80 % - 90 % &#8594; sauber<br></p>
+<p><strong>Offline</strong> – Starten Sie das Programm und überprüfen Sie den Zustand des Schutzglases.</p>
 </li>
 <li>
-<p>&lt; 80% &#8594; ersetzen</p>
+<p><strong>Reference</strong> – Überprüfen Sie die Werte für Qualität und Linearität und speichern Sie diese.
+Verwenden Sie diese Option für ein neues Schutzglas, um einen zuverlässigen Referenzwert zu erhalten.</p>
 </li>
 </ul>
-</div>
-<div class="imageblock">
-<div class="content">
-<img src="img/lumimeasure.png" alt="LumiMeasure" width="400">
-</div>
-</div>
-<div class="paragraph">
-<p>Mit den obigen Eingaben bewegen sich die X-Achse und die Y-Achse auf den positionierten Wert zu.</p>
-</div>
-<div class="imageblock">
-<div class="content">
-<img src="img/lumierror.png" alt="LumiError" width="400">
-</div>
-</div>
-<div class="paragraph">
-<p>Beim Ausführen des Programms werden die Daten von Frequenz und Tastverhältnis gemäß den Bedieneranforderungen befolgt. Der Leistungsparameter ist vordefiniert als aufsteigender Schritt von 500 W, 1000 W und 1500 W.</p>
-</div>
-<div class="paragraph">
-<p>Fokusdurchmesser, Fokusabstand und Verweilzeit können ebenfalls entsprechend den Bedieneranforderungen modifiziert werden. Eingegebene Werte können während des Programmablaufs überwacht werden.
-Das Programm hält an, bis die konfigurierte Verweilzeit abgelaufen ist, und wird dann abgebrochen.</p>
-</div>
-<div class="paragraph">
-<p>Der Messmodus verfügt über Offline- und Referenzdaten. In der Offline-Auswahl kann der Bediener das Programm ausführen und den Status des Schutzfensters überprüfen. In der Referenzauswahl kann der Bediener die Daten und Werte von Qualität und Linearität überprüfen und sie mit der Option Speichern speichern. Im Allgemeinen wird die Referenzauswahl ausgewählt, wenn das Schutzfenster neuer ist, was gute Ergebnisse liefert.</p>
-</div>
-<div class="paragraph">
-<p>Wenn das Luminositätsmessprogramm läuft, protokolliert es die Daten, die in <strong>LumiMeasurelog.txt</strong> über den Pfad <code>C:\ProgramData\Metamation{APPNAME}\Log\Currentyear\Currentmonth\Currentday</code> oder in der Bedienoberfläche gelesen werden können.</p>
-</div>
-<div class="paragraph">
-<p><span class="image"><img src="img/lumi1.png" alt="t" width="300"></span></p>
-</div>
-<div class="paragraph">
-<p><span class="image"><img src="img/lumi2.png" alt="lumi2" width="550"></span></p>
-</div>
-<div class="paragraph">
-<p>Bezüglich der obigen Berechnung werden zur Optimierung der Überwachungsfunktion in der MK-Datei die folgenden Parameter hinzugefügt:</p>
-</div>
-<div class="olist arabic">
-<ol class="arabic">
-<li>
-<p>Offline-Grenzwert Lumi-Messung</p>
-</li>
-<li>
-<p>Online-Grenzwert Lumi-Messung</p>
-</li>
-<li>
-<p>Warngrenze in Prozent</p>
-</li>
-<li>
-<p>Fehlergrenze in Prozent</p>
-</li>
-<li>
-<p>Zeitverzögerung für Warnmeldung in Sekunden</p>
-</li>
-</ol>
-</div>
-<div class="paragraph">
-<p><span class="image"><img src="img/lumi3.png" alt="lumi3" width="750"></span></p>
-</div>
-</div>
 </div>
 
                     </article>
                 </div>
                 <div id="site-toc-holder">
-                    <aside id="site-toc">
- <h3>Contents</h3>
- <ul>
-  <li level="1">
-   <a href="#_parametrierung">Parametrierung</a>
-  </li>
-  <li level="1">
-   <a href="#_luminositätsmessung">Luminositätsmessung</a>
-  </li>
- </ul>
-</aside>
-
+                    <aside id="site-toc"></aside>
+                    <button id="toc-toggle" type="button" onclick="sTocToggle()" title="Show contents" aria-controls="site-toc" aria-expanded="false"><i class="fa fa-angle-double-left"></i></button>
                 </div>
             </div>
             <nav class="pagination">
- <span class="prev"><a href="lubricationcycle.html">Schmierzyklus</a></span>
- <span class="next"><a href="scrapcut.html">Schrottschnitt</a></span>
+ <span class="prev"><a href="LubricationCycle.html">Schmierzyklus</a></span>
+ <span class="next"><a href="ScrapCut.html">Schrottschnitt</a></span>
 </nav>
 
         </div>

@@ -2,18 +2,20 @@
 <html>
 <head>
   <meta charset="utf-8">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../res/fonts/fonts.css">
   <link rel="stylesheet" href="../res/bento.css">
   <link rel="stylesheet" href="../res/site.css">
   <link rel="stylesheet" href="../res/tree.css">
   <link rel="stylesheet" href="../res/sibling.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
   <link rel="icon" type="image/x-icon" href="../img/flux-icon.png">
-  <title>Produktionsplan ausführen</title>
+  <title>Einen Produktionsplan ausführen</title>
 </head>
 <body id="site-body" onload="sLoaded()">
+    <script>
+        // Restore the TOC panel state before first paint (default: collapsed).
+        try { if (localStorage.getItem("bento-toc") == "open") document.body.classList.add("toc-open"); } catch (e) { }
+    </script>
     <header id="site-header">
         <div id="header-logo"><img src="../img/logo.png" width="100" height="37" /></div>
         <div><p>TJS Cut-90 reference manual</p></div>
@@ -22,111 +24,96 @@
         <nav id="site-nav">
             <div class="treesite">
  <ul>
-  <li><button class="tree blank"></button><a href="../index.html">Willkommen bei TJS Cut-90</a></li>
+  <li><button class="tree blank"></button><a href="../Index.html">Willkommen bei TJS Cut-90</a></li>
   <li>
    <button class="tree closed"></button>
-   <a href="../intro/index.html">Einführung</a>
+   <a href="../Intro/Index.html">Einleitung</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../intro/home.html">Bedienoberfläche</a></li>
-    <li><button class="tree blank"></button><a href="../intro/workflow.html">Workflow</a></li>
-    <li><button class="tree blank"></button><a href="../intro/jog.html">Maschinenbedienung</a></li>
-    <li><button class="tree blank"></button><a href="../intro/controlpanel.html">Bedienpult</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/Home.html">Bedienoberfläche</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/Workflow.html">Arbeitsablauf</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/Jog.html">Maschinenbetrieb</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/ControlPanel.html">Bedienfeld</a></li>
    </ul>
   </li>
   <li>
    <button class="tree closed"></button>
-   <a href="../workflow/index.html">Produktions-Workflow</a>
+   <a href="../Workflow/Index.html">Produktionsablauf</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../workflow/preparation.html">Vorbereitung</a></li>
-    <li><button class="tree blank"></button><a href="../workflow/create.html">Anlegen</a></li>
-    <li><button class="tree blank"></button><a href="../workflow/filemanager.html">Dateiverwaltung</a></li>
-    <li><button class="tree blank"></button><a href="../workflow/programs.html">Programm wählen</a></li>
-    <li><button class="tree blank"></button><a href="../workflow/edit.html">NC-Programm bearbeiten</a></li>
-    <li><button class="tree blank"></button><a href="../workflow/laserfunct.html">Lasertechnologie bearbeiten</a></li>
-    <li><button class="tree blank"></button><a href="../workflow/layout.html">Layout bearbeiten</a></li>
-    <li><button class="tree blank"></button><a href="../workflow/simulation.html">Simulationslauf</a></li>
-    <li><button class="tree blank"></button><a href="../workflow/offset.html">Arbeitsversatzmaße</a></li>
-    <li><button class="tree blank"></button><a href="../workflow/run.html">Ausführen</a></li>
-    <li><button class="tree blank"></button><a href="../workflow/reentry.html">Wiedereinstieg</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Preparation.html">Preparation</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Create.html">Erstellen</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/FileManager.html">Dateiverwaltung</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Programs.html">Programm wählen</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Edit.html">NC-Programm bearbeiten</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/LaserFunct.html">Laser-Technologie bearbeiten</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Layout.html">Layout bearbeiten</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Simulation.html">Simulationslauf</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Offset.html">Arbeitsausgleich</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Run.html">Laufen</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Reentry.html">Wiedereinstieg</a></li>
    </ul>
   </li>
   <li>
    <button class="tree closed"></button>
-   <a href="../ltt/index.html">Lasertechnologietabellen (LTT)</a>
+   <a href="../LTT/Index.html">Lasertechnologietabelle (LTT)</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../ltt/general.html">Terminologie</a></li>
     <li>
      <button class="tree closed"></button>
-     <a href="../ltt/laserdata/index.html">Laserdatenelemente</a>
+     <a href="../LTT/LaserData/Index.html">Laserdaten-Artikel</a>
      <ul class="hide">
-      <li><button class="tree blank"></button><a href="../ltt/laserdata/piercing.html">Einstechen</a></li>
-      <li><button class="tree blank"></button><a href="../ltt/laserdata/multistage.html">Mehrstufiges Einstechen</a></li>
-      <li><button class="tree blank"></button><a href="../ltt/laserdata/cutting.html">Schneiden</a></li>
-      <li><button class="tree blank"></button><a href="../ltt/laserdata/special.html">Spezielle Prozesse</a></li>
+      <li><button class="tree blank"></button><a href="../LTT/LaserData/Piercing.html">Piercing</a></li>
+      <li><button class="tree blank"></button><a href="../LTT/LaserData/Cutting.html">Schneiden</a></li>
+      <li><button class="tree blank"></button><a href="../LTT/LaserData/Special.html">Sonderverfahren</a></li>
      </ul>
     </li>
-    <li><button class="tree blank"></button><a href="../ltt/selection.html">Ändern von Laserdaten</a></li>
-    <li><button class="tree blank"></button><a href="../ltt/export.html">LTT-Verwaltung</a></li>
-    <li><button class="tree blank"></button><a href="../ltt/rampcycles.html">Rampenzyklen</a></li>
-    <li><button class="tree blank"></button><a href="../ltt/flyline.html">FlyLine</a></li>
-    <li><button class="tree blank"></button><a href="../ltt/dca.html">Beschleunigungssteuerung (DCA)</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/Selection.html">Laserdaten bearbeiten</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/Export.html">Lasertechnologietabelle zum Schneiden</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/Rampcycles.html">Rampenzyklus</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/DCA.html">Beschleunigungskontrolle (DCA)</a></li>
    </ul>
   </li>
   <li>
    <button class="tree closed"></button>
-   <a href="../technology/index.html">Technologiefunktionen</a>
+   <a href="../Controls/Index.html">Bedienelemente</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../technology/vaporize.html">Tafel abdampfen</a></li>
-    <li><button class="tree blank"></button><a href="../technology/nano.html">Nanojoints</a></li>
-    <li><button class="tree blank"></button><a href="../technology/pierceline.html">PierceLine-Sensor</a></li>
-    <li><button class="tree blank"></button><a href="../technology/frog.html">Springen</a></li>
-    <li><button class="tree blank"></button><a href="../technology/cuttingtools.html">Schneidwerkzeuge</a></li>
-   </ul>
-  </li>
-  <li>
-   <button class="tree closed"></button>
-   <a href="../controls/index.html">Steuerelemente</a>
-   <ul class="hide">
-    <li><button class="tree blank"></button><a href="../controls/lubricationcycle.html">Schmierzyklus</a></li>
-    <li><button class="tree blank"></button><a href="../controls/protective.html">Schutzglasüberwachung</a></li>
-    <li><button class="tree blank"></button><a href="../controls/scrapcut.html">Schrottschnitt</a></li>
-    <li><button class="tree blank"></button><a href="../controls/sheetorigin.html">Tafelursprungspunkt anfahren</a></li>
-    <li><button class="tree blank"></button><a href="../controls/heightsensorcal.html">Höhensensor-Kalibrierung</a></li>
-    <li><button class="tree blank"></button><a href="../controls/nozzlecentre.html">Düsenzentrierung</a></li>
-    <li><button class="tree blank"></button><a href="../controls/targetshot.html">Zielschuss</a></li>
-    <li><button class="tree blank"></button><a href="../controls/gaspurge.html">Gasspülung</a></li>
-    <li><button class="tree blank"></button><a href="../controls/hcmanualset.html">Manueller Sollwert für Höhenregelung</a></li>
-    <li><button class="tree blank"></button><a href="../controls/parkposition.html">In Parkposition fahren</a></li>
-    <li><button class="tree blank"></button><a href="../controls/nozzleclean.html">Düsenreinigung und Höhensensor-Kalibrierung</a></li>
-    <li><button class="tree blank"></button><a href="../controls/edgedetection.html">Kantenerkennung</a></li>
-    <li><button class="tree blank"></button><a href="../controls/focuscomb.html">Fokuskamm</a></li>
-    <li><button class="tree blank"></button><a href="../controls/focaldistance.html">Fokuslage</a></li>
-    <li><button class="tree blank"></button><a href="../controls/pilotdiodepos.html">Positionierung der Pilotdiode</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/LubricationCycle.html">Schmierzyklus</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/Protective.html">Schutzglasüberwachung</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/ScrapCut.html">Schrottschnitt</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/SheetOrigin.html">Zum Ursprungspunkt des Blattes wechseln</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/HeightSensorCal.html">Kalibrierung des Höhensensors</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/NozzleCentre.html">Düsenmitte</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/TargetShot.html">Zielschuss</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/GasPurge.html">Gasspülen</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/HCManualSet.html">HC-Manual-Sollwert</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/ParkPosition.html">In die Parkposition fahren</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/NozzleClean.html">Reinigung der Düse und Kalibrierung des Höhensensors</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/EdgeDetection.html">Kantenerkennung</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/FocusComb.html">Fokuskamm</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/FocalDistance.html">Fokuslage</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/PilotDiodePos.html">Positionierung der Pilotdiode</a></li>
    </ul>
   </li>
   <li>
    <button class="tree open"></button>
-   <a href="index.html">Produktionsplan</a>
+   <a href="Index.html">Produktionsplan</a>
    <ul>
-    <li><button class="tree blank"></button><a href="create.html">Produktionsplan erstellen</a></li>
-    <li><button class="tree blank"></button><a href="lock.html">Änderung</a></li>
-    <li><button class="tree blank"></button><a class="active" href="run.html">Produktionsplan ausführen</a></li>
-    <li><button class="tree blank"></button><a href="sequence.html">Ablaufsequenz</a></li>
-    <li><button class="tree blank"></button><a href="loading.html">Tafelbeladung</a></li>
-    <li><button class="tree blank"></button><a href="material.html">Materialbestand</a></li>
+    <li><button class="tree blank"></button><a href="Create.html">Einen Produktionsplan erstellen</a></li>
+    <li><button class="tree blank"></button><a href="Lock.html">Änderung</a></li>
+    <li><button class="tree blank"></button><a class="active" href="Run.html">Einen Produktionsplan ausführen</a></li>
+    <li><button class="tree blank"></button><a href="Loading.html">Einlegen von Blättern</a></li>
+    <li><button class="tree blank"></button><a href="Material.html">Materialbestand</a></li>
    </ul>
   </li>
-  <li><button class="tree blank"></button><a href="../dropncut/index.html">SmartRemnant</a></li>
+  <li><button class="tree blank"></button><a href="../DropnCut/Index.html">SmartRemnant</a></li>
   <li>
    <button class="tree closed"></button>
-   <a href="../troubleshooting/index.html">Fehlerbehebung</a>
+   <a href="../Troubleshooting/Index.html">Fehlerbehebung</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../troubleshooting/collisions.html">Häufige Kollisionen</a></li>
-    <li><button class="tree blank"></button><a href="../troubleshooting/workoffset.html">Arbeitsversatz</a></li>
-    <li><button class="tree blank"></button><a href="../troubleshooting/extreme.html">Extrem kleine Konturen</a></li>
+    <li><button class="tree blank"></button><a href="../Troubleshooting/Collisions.html">Häufige Zusammenstöße</a></li>
+    <li><button class="tree blank"></button><a href="../Troubleshooting/WorkOffset.html">Arbeitsversatz</a></li>
+    <li><button class="tree blank"></button><a href="../Troubleshooting/Extreme.html">Extrem kleine Konturen</a></li>
    </ul>
   </li>
-  <li><button class="tree blank"></button><a href="../impressum.html">Impressum</a></li>
+  <li><button class="tree blank"></button><a href="../Impressum.html">Unternehmensinformationen</a></li>
  </ul>
 </div>
 
@@ -139,24 +126,22 @@
   </button>
  </div>
  <div>
-  <a href="index.html">Produktionsplan</a>
+  <a href="Index.html">Produktionsplan</a>
  </div>
  <div>/</div>
  <div>
-  <a href="run.html">Produktionsplan ausführen</a>
+  <a href="Run.html">Einen Produktionsplan ausführen</a>
  </div>
 </nav>
 
             <div id="site-crumb-below">
                 <div id="site-toc-left">
                     <article id="article">
-                        <h1>Produktionsplan ausführen</h1>
+                        <h1>Einen Produktionsplan ausführen</h1>
 <div id="preamble">
 <div class="sectionbody">
 <div class="paragraph">
-<p>In der Produktionsplanliste können zahlreiche Programme angezeigt werden. Um
-eine klare Übersicht über den aktuellen Programmausführungsstatus zu erhalten, werden Symbole
-hinzugefügt, die den jeweiligen Status anzeigen.</p>
+<p>Wie in der Liste Production plan können zahlreiche Programme angezeigt werden. Um einen klaren Überblick über den aktuellen Programmablauf der Programme zu erhalten, sollten Sie erwägen, Symbole hinzuzufügen, die den jeweiligen Status anzeigen.</p>
 </div>
 <div class="paragraph">
 <p><span class="image"><img src="img/lrun.png" alt="lrun" width="500"></span></p>
@@ -167,58 +152,43 @@ hinzugefügt, die den jeweiligen Status anzeigen.</p>
 </div>
 </div>
 <div class="sect1">
-<h2 id="_programmauswahl_und_mengenänderung">Programmauswahl und Mengenänderung</h2>
+<h2 id="_programmanwahl_und_änderung_der_menge">Programmanwahl und Änderung der Menge</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Um einen Produktionsplan auszuwählen, klicken Sie auf den Namen des Produktionsplans.
-Das gesamte Produktionspaket wird in dunkler Farbe hervorgehoben.</p>
+<p>So wählen Sie einenProduction plan aus:
+Klicken Sie auf die Benennung des Produktionsplans &gt; Das gesamte Produktionspaket wird dunkel hervorgehoben.</p>
 </div>
 <div class="paragraph">
 <p><span class="image"><img src="img/p1.png" alt="p1" width="325"></span></p>
 </div>
 <div class="paragraph">
-<p>Menge ändern: Die Menge kann nur angepasst werden, wenn sich der Produktionsplan im
-gesperrten Zustand befindet. Dies dient zur Vermeidung unerwarteter Belade-/Entladereaktionen
-der Maschine.</p>
+<p>So ändern Sie die Stückzahl: Die Stückzahl kann nur justiert werden, solange sich der Production plan im Status „Gesperrt“ befindet. Damit soll das Risiko unerwarteter Be- und Entladereaktionen der Maschine vermieden werden.</p>
 </div>
 <div class="paragraph">
-<p>Bei der Anpassung der Istmenge ist der Maximalwert "Sollmenge - 1", um
-sicherzustellen, dass die vorgeladene Tafel ordnungsgemäß fertiggestellt wird.</p>
+<p>Bei der Justierung der aktuellen Menge beträgt deren Maximalwert „Nennwert – 1“; dies soll sicherstellen, dass das Vorlastblatt bestimmungsgemäß fertiggestellt wird.</p>
 </div>
 <div class="paragraph">
 <p><span class="image"><img src="img/p2.png" alt="p2"></span></p>
 </div>
 <div class="paragraph">
-<p>Die Menge wird für jeden Produktionsplan gespeichert: Es kann vorkommen, dass
-der Produktionsplan läuft, aber ein neuer Produktionsplan mit höherer
-Priorität bearbeitet werden muss. In diesem Fall bricht der Bediener den aktuellen
-Produktionsplan ab und bearbeitet den neuen Produktionsplan. Am Ende wird der
-ursprüngliche Produktionsplan fortgesetzt. Daher müssen alle aktuellen
-Mengenstatus für jeden Produktionsplan gespeichert werden. Die Daten werden im IPC gespeichert
-und werden auch bei einem Maschinenneustart nicht gelöscht.</p>
+<p>Für jedes Production plan sollte die Menge gespeichert werden: Es kann vorkommen, dass das Production plan gerade läuft, aber ein neues Production plan mit höherer Priorität abgearbeitet werden muss. In diesem Fall bricht der Bediener das aktuelle Production plan ab, bearbeitet das neue Production plan und kehrt schließlich zum ursprünglichen Production plan zurück, um fortzufahren. Daher ist es Voraussetzung, für jeden Produktionsplan die aktuellsten Mengenangaben zu speichern. Die Daten werden im IPC gespeichert und bleiben auch nach einem Neustart der Maschine erhalten.</p>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="_nach_aktueller_tafel_stoppen">Nach aktueller Tafel stoppen</h2>
+<h2 id="_nach_dem_aktuellen_blatt_anhalten">Nach dem aktuellen Blatt anhalten</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Schaltfläche "Stopp auf Tafel": Diese Funktion dient zum Stoppen des Produktionsplans, wenn die
-aktuelle Tafelbearbeitung abgeschlossen ist. In bestimmten Fällen möchte der Bediener den
-Produktionsplan stoppen und die weitere Bearbeitung der nächsten Tafel nicht fortsetzen. Er
-kann diese Funktion als Voreinstellung verwenden.</p>
+<p>Schaltfläche <strong>Stop on sheet</strong> Diese Funktion dient dazu, den Production plan anzuhalten, sobald die Bearbeitung des aktuellen Blechs abgeschlossen ist. In bestimmten Fällen möchte der Bediener den Production plan anhalten und die weitere Bearbeitung des nächsten Blechs nicht fortsetzen; in diesem Fall kann er diese Funktion als Voreinstellung nutzen.</p>
 </div>
 <div class="paragraph">
-<p>Aktivieren Sie diese Schaltfläche während der Bearbeitung. Wenn die aktuelle Tafel fertiggestellt ist,
-wird der Produktionsplan gestoppt und die nächste Tafel wird nicht weiter
-bearbeitet.</p>
+<p>Wenn Sie diesen Taster während der Bearbeitung aktivieren, wird der Production plan, sobald das aktuelle Blatt fertiggestellt ist, angehalten, und die Bearbeitung des nächsten Blattes wird nicht fortgesetzt.</p>
 </div>
 <div class="paragraph">
-<p><span class="image"><img src="img/stoponsheet.png" alt="Stoponsheet" width="300"></span></p>
+<p><span class="image"><img src="img/Stoponsheet.png" alt="Stoponsheet" width="300"></span></p>
 </div>
 <div class="paragraph">
-<p>Im Produktionsplan erfolgt die Materialbestätigung bei jedem Start
-des Einzelprogramms.</p>
+<p>Im Production plan wird bei jedem Programmstart des Einzelprogramms der Status „Materialbestätigung“ angezeigt.</p>
 </div>
 <div class="paragraph">
 <p><span class="image"><img src="img/matstatus.png" alt="matstatus" width="400"></span></p>
@@ -226,143 +196,40 @@ des Einzelprogramms.</p>
 </div>
 </div>
 <div class="sect1">
-<h2 id="_dauerbetriebsmodus">Dauerbetriebsmodus</h2>
+<h2 id="_ausdauer_modus">Ausdauer-Modus</h2>
 <div class="sectionbody">
 <div class="olist arabic">
 <ol class="arabic">
 <li>
-<p>Der Dauerbetriebsmodus dient zur Überprüfung folgender Punkte:</p>
+<p>Der Ausdauermodus dient dazu, Folgendes zu überprüfen:</p>
 <div class="olist loweralpha">
 <ol class="loweralpha" type="a">
 <li>
-<p>Zuverlässigkeit der mechanischen Installation der Maschine.</p>
+<p>Mechanische Zuverlässigkeit der Maschine.</p>
 </li>
 <li>
-<p>Gasdruckregler.</p>
+<p>Gasdruck-Druckregelventil.</p>
 </li>
 <li>
-<p>Höhensteuerungsfunktion.</p>
+<p>Steuerungsfunktion für die Höhe.</p>
 </li>
 <li>
-<p>Bei aktivierter Emission die Markierungsoption aktivieren.</p>
+<p>Wenn „Emission“ aktiviert ist, aktivieren Sie die Markierungsoption.</p>
 </li>
 <li>
-<p>Fokussteuerungsbewegung.</p>
+<p>Bewegung der Fokussteuerung.</p>
 </li>
 <li>
-<p>Fokusdurchmesseränderung usw.</p>
+<p>Änderung des Fokusdurchmessers usw.,</p>
 </li>
 </ol>
 </div>
 </li>
 <li>
-<p>Der Dauerbetriebsmodus kann nur im Produktionsplan verwendet werden und läuft auf derselben Palette. (Der Palettenwechsler wird deaktiviert.)</p>
+<p>Der Endurance-Modus kann nur im Production plan verwendet werden und läuft auf derselben Palette ab. (Der Palettenwechsler wird ausgeblendet.)</p>
 </li>
 <li>
-<p>Daher wird nur das pkg.lst-Dateiprogramm unterstützt. Wenn ein bestimmtes LST-Programm im Dauerbetriebsmodus getestet werden soll, konvertieren Sie es wie folgt in .pkg.lst:</p>
-<div class="olist loweralpha">
-<ol class="loweralpha" type="a">
-<li>
-<p>Nachfolgend finden Sie den Vergleich zur Konvertierung der normalen LST (linke Seite) für die Ausführung im
-Produktionsplan (rechte Seite). Definieren Sie die Sollmenge mindestens als 1.</p>
-<div class="paragraph">
-<p><span class="image"><img src="img/endurance1.png" alt="Endurance1" width="800"></span></p>
-</div>
-<div class="admonitionblock note">
-<table>
-<tr>
-<td class="icon">
-<i class="fa icon-note" title="Note"></i>
-</td>
-<td class="content">
-Der hervorgehobene Wert '1' ist die Sollmenge.
-</td>
-</tr>
-</table>
-</div>
-</li>
-<li>
-<p>Aktualisieren Sie außerdem den Auftragsnamen, den Produktionsauftragsnamen und den Programmnamen wie folgt:</p>
-<div class="paragraph">
-<p><span class="image"><img src="img/endurance2.png" alt="Endurance2" width="600"></span></p>
-</div>
-<div class="sidebarblock">
-<div class="content">
-<div class="paragraph">
-<p>DA,'Square','Square_1','0','SQUARE_1',1</p>
-</div>
-</div>
-</div>
-<div class="admonitionblock note">
-<table>
-<tr>
-<td class="icon">
-<i class="fa icon-note" title="Note"></i>
-</td>
-<td class="content">
-Dabei gilt:<br>
-'Square' ist der Auftragsname<br>
-'Square_1' ist der Produktionsauftragsname<br>
-'SQUARE_1' ist der Programmname
-</td>
-</tr>
-</table>
-</div>
-</li>
-<li>
-<p>Nachfolgend finden Sie den zusätzlichen Code, der für die Konvertierung in den PP-Modus erforderlich ist:</p>
-<div class="sidebarblock">
-<div class="content">
-<div class="paragraph">
-<p>BEGIN_FERTIGUNG_AUFTRAG_TMP<br>
-C<br>
-ZA,MM,5
-MM,AT,1, 10,1,1,,'Job Name'                            ,,'',T<br>
-MM,AT,1, 20,1,1,,'Production Order Name'               ,,'',T<br>
-MM,AT,1, 30,1,1,,'Production Status'                   ,,'',T<br>
-MM,AT,1, 40,1,1,,'Program Name'                        ,,'',T<br>
-MM,AT,1, 50,1,1,,'Target Number'                       ,,'',Z<br>
-C<br>
-ZA,DA,1<br>
-DA,'Square','Square_1','0','SQUARE_1',1<br>
-C<br>
-ENDE_FERTIGUNG_AUFTRAG_TMP<br>
-C<br>
-ED<br>
-BD<br>
-SET_METRIC<br>
-C</p>
-</div>
-</div>
-</div>
-</li>
-</ol>
-</div>
-</li>
-<li>
-<p>Wählen Sie das gewünschte Auftragsprogramm im Produktionsplan aus und geben Sie die Anzahl der Zyklen ein, die das Programm ausführen soll.</p>
-<div class="paragraph">
-<p><span class="image"><img src="img/endurance3.png" alt="Endurance3" width="700"></span></p>
-</div>
-</li>
-<li>
-<p>Aktivieren Sie die Schaltfläche Dauerbetriebsmodus. Der Hinweis erscheint auf der linken Seite. Im aktiven Zustand wird der Modus beim Wechsel in den Normalmodus deaktiviert und beim Zurückkehren in den PP-Modus automatisch wieder aktiviert, bis er über die Schaltfläche im PP-Modus deaktiviert wird.
-+<span class="image"><img src="img/endurance4.png" alt="Endurance4" width="300"></span></p>
-</li>
-<li>
-<p>Erfassen Sie den Arbeitsoffset beim ersten Mal. Wenn die Kantenerkennung ausgewählt wurde, wird diese bei jedem Programmstart ebenfalls ausgeführt.</p>
-<div class="paragraph">
-<p><span class="image"><img src="img/endurance5.png" alt="Endurance5" width="200"></span></p>
-</div>
-</li>
-<li>
-<p>Beim Programmstart erscheint ein Popup-Fenster. Geben Sie hier die Zyklusintervallzeit ein.</p>
-<div class="paragraph">
-<p><span class="image"><img src="img/endurance6.png" alt="Endurance6" width="700"></span></p>
-</div>
-</li>
-<li>
-<p>Das Programm läuft nun kontinuierlich, bis die vorgegebene Sollmenge erreicht ist.</p>
+<p>Daher wird ausschließlich das Programm „pkg.lst“ unterstützt. Wenn Sie ein bestimmtes LST-Programm im Endurance-Modus testen möchten, wandeln Sie es bitte in das Format „.pkg.lst“ um.</p>
 </li>
 </ol>
 </div>
@@ -376,22 +243,23 @@ C</p>
  <h3>Contents</h3>
  <ul>
   <li level="1">
-   <a href="#_programmauswahl_und_mengenänderung">Programmauswahl und Mengenänderung</a>
+   <a href="#_programmanwahl_und_änderung_der_menge">Programmanwahl und Änderung der Menge</a>
   </li>
   <li level="1">
-   <a href="#_nach_aktueller_tafel_stoppen">Nach aktueller Tafel stoppen</a>
+   <a href="#_nach_dem_aktuellen_blatt_anhalten">Nach dem aktuellen Blatt anhalten</a>
   </li>
   <li level="1">
-   <a href="#_dauerbetriebsmodus">Dauerbetriebsmodus</a>
+   <a href="#_ausdauer_modus">Ausdauer-Modus</a>
   </li>
  </ul>
 </aside>
 
+                    <button id="toc-toggle" type="button" onclick="sTocToggle()" title="Show contents" aria-controls="site-toc" aria-expanded="false"><i class="fa fa-angle-double-left"></i></button>
                 </div>
             </div>
             <nav class="pagination">
- <span class="prev"><a href="lock.html">Änderung</a></span>
- <span class="next"><a href="sequence.html">Ablaufsequenz</a></span>
+ <span class="prev"><a href="Lock.html">Änderung</a></span>
+ <span class="next"><a href="Loading.html">Einlegen von Blättern</a></span>
 </nav>
 
         </div>

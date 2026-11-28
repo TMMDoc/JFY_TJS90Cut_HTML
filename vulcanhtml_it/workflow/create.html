@@ -2,9 +2,7 @@
 <html>
 <head>
   <meta charset="utf-8">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../res/fonts/fonts.css">
   <link rel="stylesheet" href="../res/bento.css">
   <link rel="stylesheet" href="../res/site.css">
   <link rel="stylesheet" href="../res/tree.css">
@@ -14,118 +12,108 @@
   <title>Crea</title>
 </head>
 <body id="site-body" onload="sLoaded()">
+    <script>
+        // Restore the TOC panel state before first paint (default: collapsed).
+        try { if (localStorage.getItem("bento-toc") == "open") document.body.classList.add("toc-open"); } catch (e) { }
+    </script>
     <header id="site-header">
-        <div id="header-logo"><img src="../img/logo.png" width="200" height="78" /></div>
-        <div><p>Vulcan Reference Manual</p></div>
+        <div id="header-logo"><img src="../img/logo.png" width="100" height="37" /></div>
+        <div><p>TJS Cut-90 reference manual</p></div>
     </header>
     <div id="site-main">
         <nav id="site-nav">
             <div class="treesite">
  <ul>
-  <li><button class="tree blank"></button><a href="../index.html">Benvenuto in Vulcan Control</a></li>
+  <li><button class="tree blank"></button><a href="../Index.html">Benvenuto su TJS Cut-90</a></li>
   <li>
    <button class="tree closed"></button>
-   <a href="../intro/index.html">Introduzione</a>
+   <a href="../Intro/Index.html">Introduzione</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../intro/home.html">Interfaccia utente</a></li>
-    <li><button class="tree blank"></button><a href="../intro/workflow.html">Workflow</a></li>
-    <li><button class="tree blank"></button><a href="../intro/jog.html">Funzionamento della macchina</a></li>
-    <li><button class="tree blank"></button><a href="../intro/controlpanel.html">Pannello di comando</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/Home.html">Interfaccia utente</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/Workflow.html">Flusso di lavoro</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/Jog.html">Funzionamento della macchina</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/ControlPanel.html">Pannello di controllo</a></li>
    </ul>
   </li>
   <li>
    <button class="tree open"></button>
-   <a href="index.html">Workflow di produzione</a>
+   <a href="Index.html">Flusso di lavoro di produzione</a>
    <ul>
-    <li><button class="tree blank"></button><a href="preparation.html">Preparazione</a></li>
-    <li><button class="tree blank"></button><a class="active" href="create.html">Crea</a></li>
-    <li><button class="tree blank"></button><a href="filemanager.html">Gestione file</a></li>
-    <li><button class="tree blank"></button><a href="programs.html">Seleziona programma</a></li>
-    <li><button class="tree blank"></button><a href="edit.html">Modifica programma NC</a></li>
-    <li><button class="tree blank"></button><a href="laserfunct.html">Modifica tecnologia laser</a></li>
-    <li><button class="tree blank"></button><a href="layout.html">Modifica layout</a></li>
-    <li><button class="tree blank"></button><a href="simulation.html">Esegui simulazione</a></li>
-    <li><button class="tree blank"></button><a href="offset.html">Offset di lavoro</a></li>
-    <li><button class="tree blank"></button><a href="run.html">Esegui</a></li>
-    <li><button class="tree blank"></button><a href="reentry.html">Ripresa</a></li>
+    <li><button class="tree blank"></button><a href="Preparation.html">Preparation</a></li>
+    <li><button class="tree blank"></button><a class="active" href="Create.html">Crea</a></li>
+    <li><button class="tree blank"></button><a href="FileManager.html">Gestione file</a></li>
+    <li><button class="tree blank"></button><a href="Programs.html">Seleziona il programma</a></li>
+    <li><button class="tree blank"></button><a href="Edit.html">Modifica programma NC</a></li>
+    <li><button class="tree blank"></button><a href="LaserFunct.html">Modifica: Tecnologia laser</a></li>
+    <li><button class="tree blank"></button><a href="Layout.html">Modifica layout</a></li>
+    <li><button class="tree blank"></button><a href="Simulation.html">Corsa di simulazione</a></li>
+    <li><button class="tree blank"></button><a href="Offset.html">Compensazioni lavorative</a></li>
+    <li><button class="tree blank"></button><a href="Run.html">Esegui</a></li>
+    <li><button class="tree blank"></button><a href="Reentry.html">Rientro</a></li>
    </ul>
   </li>
   <li>
    <button class="tree closed"></button>
-   <a href="../ltt/index.html">Tabelle tecnologica laser (LTT)</a>
+   <a href="../LTT/Index.html">Tavole tecnologiche laser per il taglio (LTT)</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../ltt/general.html">Terminologia</a></li>
     <li>
      <button class="tree closed"></button>
-     <a href="../ltt/laserdata/index.html">Dati laser</a>
+     <a href="../LTT/LaserData/Index.html">Elementi dei dati laser</a>
      <ul class="hide">
-      <li><button class="tree blank"></button><a href="../ltt/laserdata/piercing.html">Incisione preliminare</a></li>
-      <li><button class="tree blank"></button><a href="../ltt/laserdata/multistage.html">Incisione preliminare multifase</a></li>
-      <li><button class="tree blank"></button><a href="../ltt/laserdata/cutting.html">Taglio</a></li>
-      <li><button class="tree blank"></button><a href="../ltt/laserdata/special.html">Processi speciali</a></li>
+      <li><button class="tree blank"></button><a href="../LTT/LaserData/Piercing.html">Piercing</a></li>
+      <li><button class="tree blank"></button><a href="../LTT/LaserData/Cutting.html">Taglio</a></li>
+      <li><button class="tree blank"></button><a href="../LTT/LaserData/Special.html">Processi speciali</a></li>
      </ul>
     </li>
-    <li><button class="tree blank"></button><a href="../ltt/selection.html">Modifica dei dati laser</a></li>
-    <li><button class="tree blank"></button><a href="../ltt/export.html">Gestione LTT</a></li>
-    <li><button class="tree blank"></button><a href="../ltt/rampcycles.html">Cicli a rampa</a></li>
-    <li><button class="tree blank"></button><a href="../ltt/flyline.html">FlyLine</a></li>
-    <li><button class="tree blank"></button><a href="../ltt/dca.html">Controllo dell'accelerazione (DCA)</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/Selection.html">Modifica dei dati laser</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/Export.html">Direzione della tabella tecnologica laser per il taglio</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/Rampcycles.html">Ciclo a rampa</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/DCA.html">Controllo dell'accelerazione (DCA)</a></li>
    </ul>
   </li>
   <li>
    <button class="tree closed"></button>
-   <a href="../technology/index.html">Funzioni tecnologiche</a>
+   <a href="../Controls/Index.html">Comandi</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../technology/vaporize.html">Vaporizzazione lamiera</a></li>
-    <li><button class="tree blank"></button><a href="../technology/nano.html">Nanogiunzioni</a></li>
-    <li><button class="tree blank"></button><a href="../technology/pierceline.html">Sensore PierceLine</a></li>
-    <li><button class="tree blank"></button><a href="../technology/frog.html">Salto</a></li>
-    <li><button class="tree blank"></button><a href="../technology/cuttingtools.html">Utensili da taglio</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/LubricationCycle.html">Ciclo di lubrificazione</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/Protective.html">Monitoraggio del vetro di protezione</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/ScrapCut.html">Taglio di scarti</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/SheetOrigin.html">Vai al punto di origine del foglio</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/HeightSensorCal.html">Calibrazione del sensore di altezza d'ingombro</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/NozzleCentre.html">Centro dell'ugello</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/TargetShot.html">Tiro al bersaglio</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/GasPurge.html">Lavaggio con gas</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/HCManualSet.html">Punto di regolazione manuale HC</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/ParkPosition.html">Vai alla posizione di parcheggio "Park"</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/NozzleClean.html">Pulizia degli ugelli e calibrazione del sensore di altezza d'ingombro</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/EdgeDetection.html">Riconoscimento dei bordi</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/FocusComb.html">Pettine di focalizzazione</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/FocalDistance.html">Distanza focale</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/PilotDiodePos.html">Posizionamento del diodo pilota</a></li>
    </ul>
   </li>
   <li>
    <button class="tree closed"></button>
-   <a href="../controls/index.html">Comandi</a>
+   <a href="../ProductionPlan/Index.html">Piano di produzione</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../controls/lubricationcycle.html">Ciclo di lubrificazione</a></li>
-    <li><button class="tree blank"></button><a href="../controls/protective.html">Monitoraggio del vetro di protezione</a></li>
-    <li><button class="tree blank"></button><a href="../controls/scrapcut.html">Taglio degli sfridi</a></li>
-    <li><button class="tree blank"></button><a href="../controls/sheetorigin.html">Vai al punto di origine lamiera</a></li>
-    <li><button class="tree blank"></button><a href="../controls/heightsensorcal.html">Calibratura sensore di altezza</a></li>
-    <li><button class="tree blank"></button><a href="../controls/nozzlecentre.html">Centro dell'ugello</a></li>
-    <li><button class="tree blank"></button><a href="../controls/targetshot.html">Colpo target</a></li>
-    <li><button class="tree blank"></button><a href="../controls/gaspurge.html">Lavaggio con gas</a></li>
-    <li><button class="tree blank"></button><a href="../controls/hcmanualset.html">Impostazione punto manuale HC</a></li>
-    <li><button class="tree blank"></button><a href="../controls/parkposition.html">Vai alla posizione di parcheggio</a></li>
-    <li><button class="tree blank"></button><a href="../controls/nozzleclean.html">Pulizia ugelli e calibratura sensore di altezza</a></li>
-    <li><button class="tree blank"></button><a href="../controls/edgedetection.html">Accertamento spigoli</a></li>
-    <li><button class="tree blank"></button><a href="../controls/focuscomb.html">Calibratura del fuoco mediante struttura a pettine</a></li>
-    <li><button class="tree blank"></button><a href="../controls/focaldistance.html">Distanza del fuoco</a></li>
-    <li><button class="tree blank"></button><a href="../controls/pilotdiodepos.html">Posizionamento diodo pilota</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Create.html">Creare un piano di produzione</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Lock.html">Modifica</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Run.html">Eseguire un piano di produzione</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Loading.html">Caricamento dei fogli</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Material.html">Scorte di materiale</a></li>
    </ul>
   </li>
+  <li><button class="tree blank"></button><a href="../DropnCut/Index.html">SmartRemnant</a></li>
   <li>
    <button class="tree closed"></button>
-   <a href="../productionplan/index.html">Piano di produzione</a>
+   <a href="../Troubleshooting/Index.html">Risoluzione dei problemi</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../productionplan/pp_activation.html">Attivazione/disattivazione</a></li>
-    <li><button class="tree blank"></button><a href="../productionplan/pp_buttons.html">Modifica</a></li>
-    <li><button class="tree blank"></button><a href="../productionplan/pp_stoponsheet.html">Arresto su lamiera</a></li>
-    <li><button class="tree blank"></button><a href="../productionplan/pp_machinesettings.html">Impostazioni della macchina</a></li>
-    <li><button class="tree blank"></button><a href="../productionplan/pp_materialstatusacknowledgement.html">Conferma stato materiale</a></li>
-    <li><button class="tree blank"></button><a href="../productionplan/pp_generalworkflow.html">Workflow</a></li>
+    <li><button class="tree blank"></button><a href="../Troubleshooting/Collisions.html">Incidenti frequenti</a></li>
+    <li><button class="tree blank"></button><a href="../Troubleshooting/WorkOffset.html">Compensazione del lavoro</a></li>
+    <li><button class="tree blank"></button><a href="../Troubleshooting/Extreme.html">Contorni estremamente piccoli</a></li>
    </ul>
   </li>
-  <li>
-   <button class="tree closed"></button>
-   <a href="../troubleshooting/index.html">Risoluzione dei problemi</a>
-   <ul class="hide">
-    <li><button class="tree blank"></button><a href="../troubleshooting/collisions.html">Collisioni frequenti</a></li>
-    <li><button class="tree blank"></button><a href="../troubleshooting/workoffset.html">Offset di lavoro</a></li>
-    <li><button class="tree blank"></button><a href="../troubleshooting/extreme.html">Contorni estremamente piccoli</a></li>
-   </ul>
-  </li>
-  <li><button class="tree blank"></button><a href="../impressum.html">Informazioni redazionali</a></li>
+  <li><button class="tree blank"></button><a href="../Impressum.html">Informazioni sull'azienda</a></li>
  </ul>
 </div>
 
@@ -138,11 +126,11 @@
   </button>
  </div>
  <div>
-  <a href="index.html">Workflow di produzione</a>
+  <a href="Index.html">Flusso di lavoro di produzione</a>
  </div>
  <div>/</div>
  <div>
-  <a href="create.html">Crea</a>
+  <a href="Create.html">Crea</a>
  </div>
 </nav>
 
@@ -153,7 +141,7 @@
 <div id="preamble">
 <div class="sectionbody">
 <div class="paragraph">
-<p>Questa pagina visualizza tutti i file DXF disponibili.</p>
+<p>Questa pagina mostra tutti i file DXF disponibili.</p>
 </div>
 <div class="imageblock">
 <div class="content">
@@ -163,38 +151,32 @@
 </div>
 </div>
 <div class="sect1">
-<h2 id="_crea_job">Crea job<a id="h000181"></a></h2>
+<h2 id="_crea_job">Crea job</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>L&#8217;utente deve selezionare uno qualsiasi dei file DXF o più file e quindi selezionare
-il pulsante Crea job. Dopo aver creato un job, verrà presentata un&#8217;interfaccia a schede
-come mostrato nello screenshot qui sotto. Ci sono quattro schede in questa finestra,
-come mostrato di seguito:</p>
+<p>L&#8217;utente deve selezionare uno o più file DXF e quindi fare clic sul pulsante <strong>create job</strong>. Una volta creato il job, verrà visualizzata un&#8217;interfaccia a schede come mostrato nel screenshot qui sotto. In questa finestra sono presenti quattro schede, come segue:</p>
 </div>
 <div class="olist arabic">
 <ol class="arabic">
 <li>
-<p>Scheda Pezzi</p>
+<p>Scheda <strong>Parts</strong></p>
 </li>
 <li>
-<p>Scheda Configurazione</p>
+<p>Scheda "<strong>Configuration</strong>e"</p>
 </li>
 <li>
-<p>Scheda Lamiere</p>
+<p>Scheda <strong>Sheets</strong></p>
 </li>
 <li>
-<p>Scheda Layout</p>
+<p>Scheda <strong>Layouts</strong></p>
 </li>
 </ol>
 </div>
 <div class="sect2">
-<h3 id="_scheda_pezzi">Scheda Pezzi<a id="h000182"></a></h3>
+<h3 id="_scheda_parts">Scheda <strong>Parts</strong></h3>
 <div class="paragraph">
-<p>In questo modo, l&#8217;utente può aggiungere tutti i pezzi che desidera. Deve selezionare tutti
-i file DXF e selezionare Crea job per aggiungere tutti i pezzi. Nella scheda Pezzi,
-l&#8217;utente può modificare la quantità massima, impostare la priorità, la direzione di laminazione, la rotazione del pezzo e
-il gruppo. In questa scheda viene gestito l&#8217;elenco dei pezzi (e la
-quantità richiesta) oggetto di nesting.</p>
+<p>In questo modo, l&#8217;utente può aggiungere tutte le parti che desidera. Deve selezionare tutti i file DXF e cliccare su <strong>create job</strong> per aggiungere tutte le parti.
+Nella scheda <strong>Parts</strong> l&#8217;utente può modificare la quantità massima, impostare la priorità, la direzione di laminazione, la rotazione del pezzo e il gruppo. In questa scheda è possibile gestire l&#8217;elenco dei pezzi (e delle relative quantità richieste) che devono essere impilati.</p>
 </div>
 <div class="imageblock">
 <div class="content">
@@ -203,9 +185,12 @@ quantità richiesta) oggetto di nesting.</p>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_scheda_configurazione">Scheda Configurazione<a id="h000183"></a></h3>
+<h3 id="_scheda_configuratione">Scheda "<strong>Configuration</strong>e"</h3>
 <div class="paragraph">
-<p>Consente di modificare i parametri come materiale, spessore, pellicola, trattamento e misura dell&#8217;interspazio tra i pezzi.</p>
+<p>Consente di modificare parametri quali il <strong>Material</strong>,
+<strong>Thickness</strong>, <strong>Film</strong>,
+<strong>Treatment</strong>e e
+<strong>Part gap</strong>.</p>
 </div>
 <div class="imageblock">
 <div class="content">
@@ -214,48 +199,35 @@ quantità richiesta) oggetto di nesting.</p>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_scheda_lamiere">Scheda Lamiere<a id="h000184"></a></h3>
+<h3 id="_scheda_sheets">Scheda <strong>Sheets</strong></h3>
 <div class="imageblock">
 <div class="content">
 <img src="img/image12b.png" alt="Sheets tab" width="750">
 </div>
 </div>
 <div class="paragraph">
-<p>È la scheda in cui si gestisce l&#8217;elenco delle lamiere da tenere in considerazione per il
-nesting. L&#8217;utente può aggiungere lamiere di diverse dimensioni. Aumentare o diminuire la
-quantità. È anche possibile modificare il fronte.</p>
+<p>Questa scheda consente di gestire l&#8217;elenco dei fogli da considerare per il nesting. L&#8217;utente può aggiungere fogli di diversi formati. È possibile effettuare un&#8217;aggiunta o una diminuzione della quantità. È inoltre possibile effettuare una modifica del margine.</p>
 </div>
 <div class="paragraph">
-<p>Usare <strong>TwinLine</strong> se si necessita di una lavorazione efficiente dei pezzi.</p>
+<p>Scegliete <strong>Twin line</strong> se avete bisogno di una lavorazione efficiente dei vostri pezzi.</p>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_scheda_layout">Scheda Layout<a id="h000185"></a></h3>
+<h3 id="_scheda_layouts">Scheda <strong>Layouts</strong></h3>
 <div class="paragraph">
 <p><span class="image"><img src="img/image13.jpeg" alt="layout tab" width="750"></span></p>
 </div>
 <div class="paragraph">
-<p>Quando si seleziona la scheda Layout, Vulcan Control inizia automaticamente il calcolo
-del nesting, se non ci sono layout. Al termine del calcolo,
-i layout calcolati vengono presentati come un elenco di icone. È possibile modificare uno qualsiasi di questi
-layout nella finestra principale Flux facendo clic sull&#8217;icona. Si ha
-un editor di layout completo in cui è possibile modificare la posizione/orientamento dei
-pezzi, modificare l&#8217;attrezzaggio e la sequenza, ecc.</p>
+<p>Quando selezioni la scheda <strong>Layouts</strong>, TJS Cut-90 avvierà automaticamente il calcolo del nesting, qualora non fossero presenti layout. Una volta completato il calcolo, i layout calcolati verranno visualizzati sotto forma di elenco di miniature. È possibile modificare qualsiasi layout nella finestra principale di Flux cliccando sulla relativa miniatura. Si accede così a un editor di layout completo, in cui è possibile modificare la posizione e il senso di rotazione dei componenti, modificare gli utensili, modificare la sequenza di lavorazione ecc.</p>
 </div>
 <div class="paragraph">
-<p>Premere il pulsante <strong>Ricalcola</strong> per eseguire il nesting di quanto rimane (pezzi non oggetto di nesting). Se si
-desidera effettuare un nuovo nesting dall&#8217;inizio, eliminare i layout esistenti e quindi premere questo pulsante.</p>
+<p>Premere il pulsante <strong>recompute</strong> per raggruppare le parti rimanenti (non ancora raggruppate). Se si desidera ricominciare il raggruppamento da zero, cancellare i layout esistenti e quindi premere questo pulsante.</p>
 </div>
 <div class="paragraph">
-<p>Selezionando il pulsante Modifica si apre la pagina di modifica del layout, che viene spiegata
-in dettaglio nella sezione 3.3. Selezionando il pulsante Annulla le modifiche qui apportate
-non vengono salvate.</p>
+<p>Selezionando il pulsante "Modifica" si aprirà la pagina di modifica del layout, descritta in dettaglio nella sezione 3.3; selezionando il pulsante "Annulla", invece, le modifiche apportate non verranno salvate.</p>
 </div>
 <div class="paragraph">
-<p>L&#8217;utente può salvare i layout utilizzando <strong>Salva layout</strong>. Inserire il nome e fare clic su</p>
-</div>
-<div id="h000186" class="paragraph">
-<p><strong>Ok</strong> per salvare i layout. Il layout salvato è disponibile nella pagina dei programmi.</p>
+<p>L&#8217;utente può salvare i layout utilizzando il pulsante <strong>save layouts</strong>. Inserire la designazione e fare clic su <strong>ok</strong> per salvare i layout. Il layout salvato sarà disponibile nella pagina dei programmi.</p>
 </div>
 </div>
 </div>
@@ -271,25 +243,26 @@ non vengono salvate.</p>
    <a href="#_crea_job">Crea job</a>
   </li>
   <li level="2">
-   <a href="#_scheda_pezzi">Scheda Pezzi</a>
+   <a href="#_scheda_parts">Scheda <strong>Parts</strong></a>
   </li>
   <li level="2">
-   <a href="#_scheda_configurazione">Scheda Configurazione</a>
+   <a href="#_scheda_configuratione">Scheda "<strong>Configuration</strong>e"</a>
   </li>
   <li level="2">
-   <a href="#_scheda_lamiere">Scheda Lamiere</a>
+   <a href="#_scheda_sheets">Scheda <strong>Sheets</strong></a>
   </li>
   <li level="2">
-   <a href="#_scheda_layout">Scheda Layout</a>
+   <a href="#_scheda_layouts">Scheda <strong>Layouts</strong></a>
   </li>
  </ul>
 </aside>
 
+                    <button id="toc-toggle" type="button" onclick="sTocToggle()" title="Show contents" aria-controls="site-toc" aria-expanded="false"><i class="fa fa-angle-double-left"></i></button>
                 </div>
             </div>
             <nav class="pagination">
- <span class="prev"><a href="preparation.html">Preparazione</a></span>
- <span class="next"><a href="filemanager.html">Gestione file</a></span>
+ <span class="prev"><a href="Preparation.html">Preparation</a></span>
+ <span class="next"><a href="FileManager.html">Gestione file</a></span>
 </nav>
 
         </div>
@@ -300,7 +273,7 @@ non vengono salvate.</p>
     </div>
     <footer id="site-footer">
         <div class="left">
-            <p>&nbsp;&nbsp;Copyright &copy; 2025 JFY International. All rights reserved.</p>
+            <p>&nbsp;&nbsp;Copyright &copy; 2026 JFY International. All rights reserved.</p>
         </div>
         <div class="middle"></div>
         <div class="right">

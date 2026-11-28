@@ -2,9 +2,7 @@
 <html>
 <head>
   <meta charset="utf-8">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../res/fonts/fonts.css">
   <link rel="stylesheet" href="../res/bento.css">
   <link rel="stylesheet" href="../res/site.css">
   <link rel="stylesheet" href="../res/tree.css">
@@ -14,6 +12,10 @@
   <title>文件管理</title>
 </head>
 <body id="site-body" onload="sLoaded()">
+    <script>
+        // Restore the TOC panel state before first paint (default: collapsed).
+        try { if (localStorage.getItem("bento-toc") == "open") document.body.classList.add("toc-open"); } catch (e) { }
+    </script>
     <header id="site-header">
         <div id="header-logo"><img src="../img/logo.png" width="100" height="37" /></div>
         <div><p>TJS Cut-90 reference manual</p></div>
@@ -22,111 +24,96 @@
         <nav id="site-nav">
             <div class="treesite">
  <ul>
-  <li><button class="tree blank"></button><a href="../index.html">欢迎来到 TJS Cut-90</a></li>
+  <li><button class="tree blank"></button><a href="../Index.html">欢迎使用TJS Cut-90</a></li>
   <li>
    <button class="tree closed"></button>
-   <a href="../intro/index.html">介绍</a>
+   <a href="../Intro/Index.html">導言</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../intro/home.html">用户界面</a></li>
-    <li><button class="tree blank"></button><a href="../intro/workflow.html">工作流程</a></li>
-    <li><button class="tree blank"></button><a href="../intro/jog.html">机床操作</a></li>
-    <li><button class="tree blank"></button><a href="../intro/controlpanel.html">控制面板</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/Home.html">介面</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/Workflow.html">工作流程</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/Jog.html">機台操作</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/ControlPanel.html">控制面板</a></li>
    </ul>
   </li>
   <li>
    <button class="tree open"></button>
-   <a href="index.html">生产工作流程</a>
+   <a href="Index.html">制作工作流程</a>
    <ul>
-    <li><button class="tree blank"></button><a href="preparation.html">准备</a></li>
-    <li><button class="tree blank"></button><a href="create.html">创建</a></li>
-    <li><button class="tree blank"></button><a class="active" href="filemanager.html">文件管理</a></li>
-    <li><button class="tree blank"></button><a href="programs.html">选择程序</a></li>
-    <li><button class="tree blank"></button><a href="edit.html">编辑NC代码</a></li>
-    <li><button class="tree blank"></button><a href="laserfunct.html">编辑激光工艺</a></li>
-    <li><button class="tree blank"></button><a href="layout.html">编辑布局</a></li>
-    <li><button class="tree blank"></button><a href="simulation.html">模拟运行</a></li>
-    <li><button class="tree blank"></button><a href="offset.html">工作偏移</a></li>
-    <li><button class="tree blank"></button><a href="run.html">运行</a></li>
-    <li><button class="tree blank"></button><a href="reentry.html">重入</a></li>
+    <li><button class="tree blank"></button><a href="Preparation.html">Preparation</a></li>
+    <li><button class="tree blank"></button><a href="Create.html">创建</a></li>
+    <li><button class="tree blank"></button><a class="active" href="FileManager.html">文件管理</a></li>
+    <li><button class="tree blank"></button><a href="Programs.html">选择项目</a></li>
+    <li><button class="tree blank"></button><a href="Edit.html">编辑數控程式</a></li>
+    <li><button class="tree blank"></button><a href="LaserFunct.html">编辑激光製程</a></li>
+    <li><button class="tree blank"></button><a href="Layout.html">编辑版式</a></li>
+    <li><button class="tree blank"></button><a href="Simulation.html">模擬運行</a></li>
+    <li><button class="tree blank"></button><a href="Offset.html">工作抵消</a></li>
+    <li><button class="tree blank"></button><a href="Run.html">运行</a></li>
+    <li><button class="tree blank"></button><a href="Reentry.html">重新進入</a></li>
    </ul>
   </li>
   <li>
    <button class="tree closed"></button>
-   <a href="../ltt/index.html">激光工艺表（LTT）</a>
+   <a href="../LTT/Index.html">雷射製程資料表（LTT）</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../ltt/general.html">术语</a></li>
     <li>
      <button class="tree closed"></button>
-     <a href="../ltt/laserdata/index.html">激光数据项目</a>
+     <a href="../LTT/LaserData/Index.html">激光数据项</a>
      <ul class="hide">
-      <li><button class="tree blank"></button><a href="../ltt/laserdata/piercing.html">穿刺</a></li>
-      <li><button class="tree blank"></button><a href="../ltt/laserdata/multistage.html">多级穿刺</a></li>
-      <li><button class="tree blank"></button><a href="../ltt/laserdata/cutting.html">切割</a></li>
-      <li><button class="tree blank"></button><a href="../ltt/laserdata/special.html">特殊流程</a></li>
+      <li><button class="tree blank"></button><a href="../LTT/LaserData/Piercing.html">穿孔</a></li>
+      <li><button class="tree blank"></button><a href="../LTT/LaserData/Cutting.html">切割</a></li>
+      <li><button class="tree blank"></button><a href="../LTT/LaserData/Special.html">特殊處理</a></li>
      </ul>
     </li>
-    <li><button class="tree blank"></button><a href="../ltt/selection.html">修改激光数据</a></li>
-    <li><button class="tree blank"></button><a href="../ltt/export.html">LTT管理</a></li>
-    <li><button class="tree blank"></button><a href="../ltt/rampcycles.html">斜坡循环</a></li>
-    <li><button class="tree blank"></button><a href="../ltt/flyline.html">FlyLine</a></li>
-    <li><button class="tree blank"></button><a href="../ltt/dca.html">加速度控制（DCA）</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/Selection.html">修改激光数据</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/Export.html">LTT管理层</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/Rampcycles.html">Ramp Cycles</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/DCA.html">加速度控制（DCA）</a></li>
    </ul>
   </li>
   <li>
    <button class="tree closed"></button>
-   <a href="../technology/index.html">工艺功能</a>
+   <a href="../Controls/Index.html">控制</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../technology/vaporize.html">蒸发板材</a></li>
-    <li><button class="tree blank"></button><a href="../technology/nano.html">纳米连接</a></li>
-    <li><button class="tree blank"></button><a href="../technology/pierceline.html">PierceLine探针</a></li>
-    <li><button class="tree blank"></button><a href="../technology/frog.html">蛙跳</a></li>
-    <li><button class="tree blank"></button><a href="../technology/cuttingtools.html">切割工具</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/LubricationCycle.html">潤滑週期</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/Protective.html">保護鏡片監控</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/ScrapCut.html">废料切割</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/SheetOrigin.html">转到工作表起始位置</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/HeightSensorCal.html">高度传感器校準</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/NozzleCentre.html">噴嘴中心</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/TargetShot.html">瞄准射击</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/GasPurge.html">氣體吹噴</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/HCManualSet.html">HC 手动设定点</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/ParkPosition.html">转至驻车位置</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/NozzleClean.html">噴嘴清潔與高度传感器校準</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/EdgeDetection.html">边缘辨識</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/FocusComb.html">梳形焦點</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/FocalDistance.html">焦點位置</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/PilotDiodePos.html">导向二極體定位</a></li>
    </ul>
   </li>
   <li>
    <button class="tree closed"></button>
-   <a href="../controls/index.html">控制</a>
+   <a href="../ProductionPlan/Index.html">生產計劃</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../controls/lubricationcycle.html">润滑循环</a></li>
-    <li><button class="tree blank"></button><a href="../controls/protective.html">玻璃保护片监控</a></li>
-    <li><button class="tree blank"></button><a href="../controls/scrapcut.html">废料切割</a></li>
-    <li><button class="tree blank"></button><a href="../controls/sheetorigin.html">转到板材原点</a></li>
-    <li><button class="tree blank"></button><a href="../controls/heightsensorcal.html">高度探针校准</a></li>
-    <li><button class="tree blank"></button><a href="../controls/nozzlecentre.html">喷嘴中心</a></li>
-    <li><button class="tree blank"></button><a href="../controls/targetshot.html">目标射击</a></li>
-    <li><button class="tree blank"></button><a href="../controls/gaspurge.html">冲刷气体</a></li>
-    <li><button class="tree blank"></button><a href="../controls/hcmanualset.html">HC手动设定点</a></li>
-    <li><button class="tree blank"></button><a href="../controls/parkposition.html">转到停机位置</a></li>
-    <li><button class="tree blank"></button><a href="../controls/nozzleclean.html">喷嘴清洁和高度探针校准</a></li>
-    <li><button class="tree blank"></button><a href="../controls/edgedetection.html">边缘检测</a></li>
-    <li><button class="tree blank"></button><a href="../controls/focuscomb.html">焦点梳</a></li>
-    <li><button class="tree blank"></button><a href="../controls/focaldistance.html">焦距</a></li>
-    <li><button class="tree blank"></button><a href="../controls/pilotdiodepos.html">引导二极管定位</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Create.html">制定生產計劃</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Lock.html">更改</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Run.html">運行生產規劃</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Loading.html">图纸加载</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Material.html">材料库存</a></li>
    </ul>
   </li>
+  <li><button class="tree blank"></button><a href="../DropnCut/Index.html">SmartRemnant</a></li>
   <li>
    <button class="tree closed"></button>
-   <a href="../productionplan/index.html">生产计划</a>
+   <a href="../Troubleshooting/Index.html">故障排除</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../productionplan/create.html">创建生产计划</a></li>
-    <li><button class="tree blank"></button><a href="../productionplan/lock.html">修改</a></li>
-    <li><button class="tree blank"></button><a href="../productionplan/run.html">运行生产计划</a></li>
-    <li><button class="tree blank"></button><a href="../productionplan/sequence.html">运行顺序</a></li>
-    <li><button class="tree blank"></button><a href="../productionplan/loading.html">板材装载</a></li>
-    <li><button class="tree blank"></button><a href="../productionplan/material.html">材料库存</a></li>
+    <li><button class="tree blank"></button><a href="../Troubleshooting/Collisions.html">频繁的碰撞</a></li>
+    <li><button class="tree blank"></button><a href="../Troubleshooting/WorkOffset.html">工作偏移量</a></li>
+    <li><button class="tree blank"></button><a href="../Troubleshooting/Extreme.html">极细微的轮廓</a></li>
    </ul>
   </li>
-  <li><button class="tree blank"></button><a href="../dropncut/index.html">SmartRemnant</a></li>
-  <li>
-   <button class="tree closed"></button>
-   <a href="../troubleshooting/index.html">故障排除</a>
-   <ul class="hide">
-    <li><button class="tree blank"></button><a href="../troubleshooting/collisions.html">频繁碰撞</a></li>
-    <li><button class="tree blank"></button><a href="../troubleshooting/workoffset.html">工作偏移</a></li>
-    <li><button class="tree blank"></button><a href="../troubleshooting/extreme.html">极小轮廓</a></li>
-   </ul>
-  </li>
-  <li><button class="tree blank"></button><a href="../impressum.html">版本说明</a></li>
+  <li><button class="tree blank"></button><a href="../Impressum.html">公司信息</a></li>
  </ul>
 </div>
 
@@ -139,11 +126,11 @@
   </button>
  </div>
  <div>
-  <a href="index.html">生产工作流程</a>
+  <a href="Index.html">制作工作流程</a>
  </div>
  <div>/</div>
  <div>
-  <a href="filemanager.html">文件管理</a>
+  <a href="FileManager.html">文件管理</a>
  </div>
 </nav>
 
@@ -155,7 +142,7 @@
 <h2 id="_导入">导入</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>要导入文件，您可以直接使用屏幕右上角的 <strong>导入</strong> 按钮。由此您只需少量点击即可导入。</p>
+<p>要import文件，您可以直接点击屏幕上緣右上角的<strong>import</strong>按鍵區。这样只需点击几下即可完成导入。</p>
 </div>
 <div class="paragraph">
 <p><span class="image"><img src="img/import.png" alt="import"></span></p>
@@ -163,35 +150,31 @@
 </div>
 </div>
 <div class="sect1">
-<h2 id="_文件管理器">文件管理器</h2>
+<h2 id="_file_manager">file manager</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>所有其他文件操作都使用文件管理器选项完成（在屏幕右侧提供）。
-以下功能可用于文件操作：</p>
+<p>所有其他文件操作均通过<strong>file manager</strong>選項（位于屏幕右侧）完成。</p>
+</div>
+<div class="paragraph">
+<p>文件操作中提供了以下功能：</p>
 </div>
 <div class="ulist">
 <ul>
 <li>
-<p><strong>重命名：</strong> 此命令允许您更改所选程序的名称。
-您可以在出现的对话框中键入新名称。</p>
+<p><strong>rename</strong>：此命令可让您更改所选程序的名稱。
+您可以在弹出的对话框中输入新名稱。</p>
 </li>
 <li>
-<p><strong>删除：</strong> 使用此开关删除所选程序。</p>
+<p><strong>delete</strong>：使用此选项刪除所选程序。</p>
 </li>
 <li>
-<p><strong>克隆：</strong> 此命令允许您创建所选程序的精确副本。
- 选择一个或多个程序，然后按此按钮
-创建所选程序的副本。克隆多个程序时，
-您会看到一个 <strong>克隆文件</strong> 对话框，询问您是否要克隆所选的文件数量。按下“确定”标记后，文件将被克隆。一般来说，克隆文件的名称将在零件名称后加上一个数字，并用波浪符分隔（例如，如果您克隆名为 P5 的零件，则克隆的零件为 P5~1。</p>
+<p><strong>clone</strong>该命令可让您对所选程序制作精确副本。选择一个或多个程序，然后点击此按钮即可创建所选程序的副本。当克隆多个程序时，系统会弹出<strong>克隆文件</strong>对话框，询问您是否要克隆所选数量的文件。 点击“确定”后，文件即被克隆。通常，克隆文件的名稱会在部件名稱后添加一个数字，并用波浪线分隔（例如，如果您克隆了一个名为 P5 的部件，则克隆后的部件名稱将为 P5~1）。</p>
 </li>
 <li>
-<p><strong>导出：</strong> 按下时，此命令会弹出 <strong>导出文件</strong> 对话框，从中可选择要导出所选文件的位置。</p>
+<p><strong>export</strong>：点击此命令后，将弹出<strong>Export File</strong>对话框，您可通过该对话框选择要导出所选文件的位置。</p>
 </li>
 <li>
-<p><strong>导入：</strong> 您可以使用此功能导入程序。此按钮会弹出“导入文件”对话框，
-由此您可选择导入一个或多个程序或直接程序文件。选择文件后，在对话框中按下确定标记以导入文件。如果您尝试导入的文件名已经存在，系统将
-显示如下图所示的警告信息，询问是否要替换
-现有文件。//此选项存在于文件管理器菜单外。</p>
+<p><strong>import</strong>：您可以使用此功能导入程序。点击此按钮将弹出“导入文件”对话框，您可通过该对话框选择一个或多个程序文件或Direct程序文件进行导入。 选定文件后，点击对话框中的“确定”按钮即可导入文件。如果您尝试导入的檔案名稱已存在，系统将显示如下图所示的警告訊息，询问是否要替换现有文件。//此選項位于文件管理器菜单之外。</p>
 </li>
 </ul>
 </div>
@@ -201,7 +184,7 @@
 <div class="ulist">
 <ul>
 <li>
-<p><strong>组织：</strong> 选择顶部的程序标题将打开此选项。当按下此按钮时，将出现下图所示的对话框。</p>
+<p><strong>组织：</strong>点击上緣的“程序”標頭即可打开此選項。点击此按钮后，将弹出如下图所示的对话框。</p>
 </li>
 </ul>
 </div>
@@ -209,24 +192,19 @@
 <p><span class="image"><img src="img/image49.jpeg" alt="Programs sorting window" width="450"></span></p>
 </div>
 <div class="paragraph">
-<p>编辑页面显示程序文件夹中的所有程序。您可以创建
-文件夹并构建此文件夹中的数据。您可以
-使用 <strong>新文件夹</strong> 命令创建新文件夹。这将在程序文件夹内创建一个新文件夹。在左侧，您可以看到 <strong>选择文件夹</strong> 部分，
-显示目录结构。您可以从树形结构中选择一个文件夹，
-在编辑页面中显示所选文件夹的内容。</p>
+<p>编辑页面会显示“Programs”文件夹中的所有程序。您可以在该文件夹内创建文件夹并整理数据。您可以使用<strong>new folder</strong>命令创建新文件夹。这将在“Programs”文件夹内创建一个新文件夹。在左侧，您可以看到<strong>Select Folder</strong>部分，其中显示了目錄結構。 您可以从树形结构中选择一个資料夾，编辑页面将显示所选資料夾的内容。</p>
 </div>
 <div class="paragraph">
-<p>您还可以使用 <strong>排序依据</strong> 部分下方提供的选项对文件夹中的文件进行排序。</p>
+<p>您还可以使用<strong>Sort By</strong>（按……排序）部分下提供的選項，对資料夾中的文件进行排序。</p>
 </div>
 <div class="paragraph">
-<p>要按名称升序排序，请选择 <strong>名称[A.. Z]</strong>；要按名称降序排序，请选择 <strong>名称[Z.. A]</strong>。</p>
+<p>若要按名稱升序排序，请选择<strong>Name [A..Z]</strong>；若要按名稱降序排序，请选择<strong>Name [Z..A]</strong>。</p>
 </div>
 <div class="paragraph">
-<p><strong>最新的为首</strong> 显示最近创建的所有程序，<strong>最旧的为首</strong> 显示按创建日期的升序排序的程序。</p>
+<p><strong>Newest first</strong>会显示所有最近创建的节目，而<strong>Oldest first</strong>则按创建日期升序排列节目。</p>
 </div>
 <div class="paragraph">
-<p>使用 <strong>显示缩略图</strong>，您可以打开或关闭
-编辑页面中程序的缩略图显示。使用 <strong>删除</strong> 按钮删除子目录。</p>
+<p>使用<strong>Show Thumbnails</strong>（顯示縮略圖）功能，您可以開啟或關斷編輯頁面中程序的縮略圖顯示。使用<strong>delete</strong>（刪除）按鍵可刪除子目錄。</p>
 </div>
 <div class="admonitionblock note">
 <table>
@@ -235,13 +213,13 @@
 <i class="fa icon-note" title="Note"></i>
 </td>
 <td class="content">
-只能删除空的子目录。
+只有空的子目錄才能被刪除。
 </td>
 </tr>
 </table>
 </div>
 <div class="paragraph">
-<p>按 <strong>完成</strong> 应用更改并退出。</p>
+<p>点击<strong>done</strong>以应用更改并退出。</p>
 </div>
 </div>
 </div>
@@ -256,16 +234,17 @@
    <a href="#_导入">导入</a>
   </li>
   <li level="1">
-   <a href="#_文件管理器">文件管理器</a>
+   <a href="#_file_manager">file manager</a>
   </li>
  </ul>
 </aside>
 
+                    <button id="toc-toggle" type="button" onclick="sTocToggle()" title="Show contents" aria-controls="site-toc" aria-expanded="false"><i class="fa fa-angle-double-left"></i></button>
                 </div>
             </div>
             <nav class="pagination">
- <span class="prev"><a href="create.html">创建</a></span>
- <span class="next"><a href="programs.html">选择程序</a></span>
+ <span class="prev"><a href="Create.html">创建</a></span>
+ <span class="next"><a href="Programs.html">选择项目</a></span>
 </nav>
 
         </div>

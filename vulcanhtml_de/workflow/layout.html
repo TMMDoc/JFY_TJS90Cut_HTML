@@ -2,9 +2,7 @@
 <html>
 <head>
   <meta charset="utf-8">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../res/fonts/fonts.css">
   <link rel="stylesheet" href="../res/bento.css">
   <link rel="stylesheet" href="../res/site.css">
   <link rel="stylesheet" href="../res/tree.css">
@@ -14,6 +12,10 @@
   <title>Layout bearbeiten</title>
 </head>
 <body id="site-body" onload="sLoaded()">
+    <script>
+        // Restore the TOC panel state before first paint (default: collapsed).
+        try { if (localStorage.getItem("bento-toc") == "open") document.body.classList.add("toc-open"); } catch (e) { }
+    </script>
     <header id="site-header">
         <div id="header-logo"><img src="../img/logo.png" width="100" height="37" /></div>
         <div><p>TJS Cut-90 reference manual</p></div>
@@ -22,111 +24,96 @@
         <nav id="site-nav">
             <div class="treesite">
  <ul>
-  <li><button class="tree blank"></button><a href="../index.html">Willkommen bei TJS Cut-90</a></li>
+  <li><button class="tree blank"></button><a href="../Index.html">Willkommen bei TJS Cut-90</a></li>
   <li>
    <button class="tree closed"></button>
-   <a href="../intro/index.html">Einführung</a>
+   <a href="../Intro/Index.html">Einleitung</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../intro/home.html">Bedienoberfläche</a></li>
-    <li><button class="tree blank"></button><a href="../intro/workflow.html">Workflow</a></li>
-    <li><button class="tree blank"></button><a href="../intro/jog.html">Maschinenbedienung</a></li>
-    <li><button class="tree blank"></button><a href="../intro/controlpanel.html">Bedienpult</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/Home.html">Bedienoberfläche</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/Workflow.html">Arbeitsablauf</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/Jog.html">Maschinenbetrieb</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/ControlPanel.html">Bedienfeld</a></li>
    </ul>
   </li>
   <li>
    <button class="tree open"></button>
-   <a href="index.html">Produktions-Workflow</a>
+   <a href="Index.html">Produktionsablauf</a>
    <ul>
-    <li><button class="tree blank"></button><a href="preparation.html">Vorbereitung</a></li>
-    <li><button class="tree blank"></button><a href="create.html">Anlegen</a></li>
-    <li><button class="tree blank"></button><a href="filemanager.html">Dateiverwaltung</a></li>
-    <li><button class="tree blank"></button><a href="programs.html">Programm wählen</a></li>
-    <li><button class="tree blank"></button><a href="edit.html">NC-Programm bearbeiten</a></li>
-    <li><button class="tree blank"></button><a href="laserfunct.html">Lasertechnologie bearbeiten</a></li>
-    <li><button class="tree blank"></button><a class="active" href="layout.html">Layout bearbeiten</a></li>
-    <li><button class="tree blank"></button><a href="simulation.html">Simulationslauf</a></li>
-    <li><button class="tree blank"></button><a href="offset.html">Arbeitsversatzmaße</a></li>
-    <li><button class="tree blank"></button><a href="run.html">Ausführen</a></li>
-    <li><button class="tree blank"></button><a href="reentry.html">Wiedereinstieg</a></li>
+    <li><button class="tree blank"></button><a href="Preparation.html">Preparation</a></li>
+    <li><button class="tree blank"></button><a href="Create.html">Erstellen</a></li>
+    <li><button class="tree blank"></button><a href="FileManager.html">Dateiverwaltung</a></li>
+    <li><button class="tree blank"></button><a href="Programs.html">Programm wählen</a></li>
+    <li><button class="tree blank"></button><a href="Edit.html">NC-Programm bearbeiten</a></li>
+    <li><button class="tree blank"></button><a href="LaserFunct.html">Laser-Technologie bearbeiten</a></li>
+    <li><button class="tree blank"></button><a class="active" href="Layout.html">Layout bearbeiten</a></li>
+    <li><button class="tree blank"></button><a href="Simulation.html">Simulationslauf</a></li>
+    <li><button class="tree blank"></button><a href="Offset.html">Arbeitsausgleich</a></li>
+    <li><button class="tree blank"></button><a href="Run.html">Laufen</a></li>
+    <li><button class="tree blank"></button><a href="Reentry.html">Wiedereinstieg</a></li>
    </ul>
   </li>
   <li>
    <button class="tree closed"></button>
-   <a href="../ltt/index.html">Lasertechnologietabellen (LTT)</a>
+   <a href="../LTT/Index.html">Lasertechnologietabelle (LTT)</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../ltt/general.html">Terminologie</a></li>
     <li>
      <button class="tree closed"></button>
-     <a href="../ltt/laserdata/index.html">Laserdatenelemente</a>
+     <a href="../LTT/LaserData/Index.html">Laserdaten-Artikel</a>
      <ul class="hide">
-      <li><button class="tree blank"></button><a href="../ltt/laserdata/piercing.html">Einstechen</a></li>
-      <li><button class="tree blank"></button><a href="../ltt/laserdata/multistage.html">Mehrstufiges Einstechen</a></li>
-      <li><button class="tree blank"></button><a href="../ltt/laserdata/cutting.html">Schneiden</a></li>
-      <li><button class="tree blank"></button><a href="../ltt/laserdata/special.html">Spezielle Prozesse</a></li>
+      <li><button class="tree blank"></button><a href="../LTT/LaserData/Piercing.html">Piercing</a></li>
+      <li><button class="tree blank"></button><a href="../LTT/LaserData/Cutting.html">Schneiden</a></li>
+      <li><button class="tree blank"></button><a href="../LTT/LaserData/Special.html">Sonderverfahren</a></li>
      </ul>
     </li>
-    <li><button class="tree blank"></button><a href="../ltt/selection.html">Ändern von Laserdaten</a></li>
-    <li><button class="tree blank"></button><a href="../ltt/export.html">LTT-Verwaltung</a></li>
-    <li><button class="tree blank"></button><a href="../ltt/rampcycles.html">Rampenzyklen</a></li>
-    <li><button class="tree blank"></button><a href="../ltt/flyline.html">FlyLine</a></li>
-    <li><button class="tree blank"></button><a href="../ltt/dca.html">Beschleunigungssteuerung (DCA)</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/Selection.html">Laserdaten bearbeiten</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/Export.html">Lasertechnologietabelle zum Schneiden</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/Rampcycles.html">Rampenzyklus</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/DCA.html">Beschleunigungskontrolle (DCA)</a></li>
    </ul>
   </li>
   <li>
    <button class="tree closed"></button>
-   <a href="../technology/index.html">Technologiefunktionen</a>
+   <a href="../Controls/Index.html">Bedienelemente</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../technology/vaporize.html">Tafel abdampfen</a></li>
-    <li><button class="tree blank"></button><a href="../technology/nano.html">Nanojoints</a></li>
-    <li><button class="tree blank"></button><a href="../technology/pierceline.html">PierceLine-Sensor</a></li>
-    <li><button class="tree blank"></button><a href="../technology/frog.html">Springen</a></li>
-    <li><button class="tree blank"></button><a href="../technology/cuttingtools.html">Schneidwerkzeuge</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/LubricationCycle.html">Schmierzyklus</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/Protective.html">Schutzglasüberwachung</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/ScrapCut.html">Schrottschnitt</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/SheetOrigin.html">Zum Ursprungspunkt des Blattes wechseln</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/HeightSensorCal.html">Kalibrierung des Höhensensors</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/NozzleCentre.html">Düsenmitte</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/TargetShot.html">Zielschuss</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/GasPurge.html">Gasspülen</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/HCManualSet.html">HC-Manual-Sollwert</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/ParkPosition.html">In die Parkposition fahren</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/NozzleClean.html">Reinigung der Düse und Kalibrierung des Höhensensors</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/EdgeDetection.html">Kantenerkennung</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/FocusComb.html">Fokuskamm</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/FocalDistance.html">Fokuslage</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/PilotDiodePos.html">Positionierung der Pilotdiode</a></li>
    </ul>
   </li>
   <li>
    <button class="tree closed"></button>
-   <a href="../controls/index.html">Steuerelemente</a>
+   <a href="../ProductionPlan/Index.html">Produktionsplan</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../controls/lubricationcycle.html">Schmierzyklus</a></li>
-    <li><button class="tree blank"></button><a href="../controls/protective.html">Schutzglasüberwachung</a></li>
-    <li><button class="tree blank"></button><a href="../controls/scrapcut.html">Schrottschnitt</a></li>
-    <li><button class="tree blank"></button><a href="../controls/sheetorigin.html">Tafelursprungspunkt anfahren</a></li>
-    <li><button class="tree blank"></button><a href="../controls/heightsensorcal.html">Höhensensor-Kalibrierung</a></li>
-    <li><button class="tree blank"></button><a href="../controls/nozzlecentre.html">Düsenzentrierung</a></li>
-    <li><button class="tree blank"></button><a href="../controls/targetshot.html">Zielschuss</a></li>
-    <li><button class="tree blank"></button><a href="../controls/gaspurge.html">Gasspülung</a></li>
-    <li><button class="tree blank"></button><a href="../controls/hcmanualset.html">Manueller Sollwert für Höhenregelung</a></li>
-    <li><button class="tree blank"></button><a href="../controls/parkposition.html">In Parkposition fahren</a></li>
-    <li><button class="tree blank"></button><a href="../controls/nozzleclean.html">Düsenreinigung und Höhensensor-Kalibrierung</a></li>
-    <li><button class="tree blank"></button><a href="../controls/edgedetection.html">Kantenerkennung</a></li>
-    <li><button class="tree blank"></button><a href="../controls/focuscomb.html">Fokuskamm</a></li>
-    <li><button class="tree blank"></button><a href="../controls/focaldistance.html">Fokuslage</a></li>
-    <li><button class="tree blank"></button><a href="../controls/pilotdiodepos.html">Positionierung der Pilotdiode</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Create.html">Einen Produktionsplan erstellen</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Lock.html">Änderung</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Run.html">Einen Produktionsplan ausführen</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Loading.html">Einlegen von Blättern</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Material.html">Materialbestand</a></li>
    </ul>
   </li>
+  <li><button class="tree blank"></button><a href="../DropnCut/Index.html">SmartRemnant</a></li>
   <li>
    <button class="tree closed"></button>
-   <a href="../productionplan/index.html">Produktionsplan</a>
+   <a href="../Troubleshooting/Index.html">Fehlerbehebung</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../productionplan/create.html">Produktionsplan erstellen</a></li>
-    <li><button class="tree blank"></button><a href="../productionplan/lock.html">Änderung</a></li>
-    <li><button class="tree blank"></button><a href="../productionplan/run.html">Produktionsplan ausführen</a></li>
-    <li><button class="tree blank"></button><a href="../productionplan/sequence.html">Ablaufsequenz</a></li>
-    <li><button class="tree blank"></button><a href="../productionplan/loading.html">Tafelbeladung</a></li>
-    <li><button class="tree blank"></button><a href="../productionplan/material.html">Materialbestand</a></li>
+    <li><button class="tree blank"></button><a href="../Troubleshooting/Collisions.html">Häufige Zusammenstöße</a></li>
+    <li><button class="tree blank"></button><a href="../Troubleshooting/WorkOffset.html">Arbeitsversatz</a></li>
+    <li><button class="tree blank"></button><a href="../Troubleshooting/Extreme.html">Extrem kleine Konturen</a></li>
    </ul>
   </li>
-  <li><button class="tree blank"></button><a href="../dropncut/index.html">SmartRemnant</a></li>
-  <li>
-   <button class="tree closed"></button>
-   <a href="../troubleshooting/index.html">Fehlerbehebung</a>
-   <ul class="hide">
-    <li><button class="tree blank"></button><a href="../troubleshooting/collisions.html">Häufige Kollisionen</a></li>
-    <li><button class="tree blank"></button><a href="../troubleshooting/workoffset.html">Arbeitsversatz</a></li>
-    <li><button class="tree blank"></button><a href="../troubleshooting/extreme.html">Extrem kleine Konturen</a></li>
-   </ul>
-  </li>
-  <li><button class="tree blank"></button><a href="../impressum.html">Impressum</a></li>
+  <li><button class="tree blank"></button><a href="../Impressum.html">Unternehmensinformationen</a></li>
  </ul>
 </div>
 
@@ -139,11 +126,11 @@
   </button>
  </div>
  <div>
-  <a href="index.html">Produktions-Workflow</a>
+  <a href="Index.html">Produktionsablauf</a>
  </div>
  <div>/</div>
  <div>
-  <a href="layout.html">Layout bearbeiten</a>
+  <a href="Layout.html">Layout bearbeiten</a>
  </div>
 </nav>
 
@@ -154,34 +141,34 @@
 <div id="preamble">
 <div class="sectionbody">
 <div class="paragraph">
-<p>TJS Cut-90 unterstützt das FXLYT-Format von Flux. Der Vorteil von FXLYT-Dateien besteht darin, dass sie flexibel sind und der Bediener mit solchen Dateien viel mehr machen kann als mit statischen DIN-Dateien.</p>
+<p>TJS Cut-90 unterstützt das FXLYT-Format von Flux. Der Vorteil der Verwendung von FXLYT-Dateien besteht darin, dass sie flexibel sind und der Bediener mit solchen Dateien weitaus mehr Möglichkeiten hat als mit gehärteten DIN-Dateien.</p>
 </div>
 <div class="paragraph">
-<p>Der Bediener muss eine Layout-Datei wählen und dann auf Bearbeiten drücken, um zur Seite Layout bearbeiten zu gelangen. Es gibt fünf Optionen wie folgt:</p>
+<p>Der Benutzer muss eine Layoutdatei wählen und anschließend auf „Bearbeiten“ klicken, um zur Seite „Layout bearbeiten“ zu gelangen. Dort stehen die folgenden fünf Optionen zur Verfügung:</p>
 </div>
 <div class="ulist">
 <ul>
 <li>
-<p>Teil</p>
+<p><strong>Part</strong></p>
 </li>
 <li>
-<p>Kontur</p>
+<p><strong>Contour</strong></p>
 </li>
 <li>
-<p>Werkzeuge</p>
+<p><strong>Tooling</strong></p>
 </li>
 <li>
-<p>Restgitter</p>
+<p><strong>Skeleton</strong></p>
 </li>
 <li>
-<p>Reihenfolge</p>
+<p><strong>Sequence</strong></p>
 </li>
 </ul>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="_teil">Teil</h2>
+<h2 id="_part">Part</h2>
 <div class="sectionbody">
 <div class="imageblock">
 <div class="content">
@@ -189,60 +176,60 @@
 </div>
 </div>
 <div class="paragraph">
-<p><span class="image right"><img src="img/image22.png" alt="Move dialog" width="85"></span></p>
+<p><strong>add</strong>: Der Benutzer kann DXF-Teile in das Layout einfügen.</p>
 </div>
 <div class="paragraph">
-<p><strong>Hinzufügen:</strong> Der Bediener kann dem Layout DXF-Teile hinzufügen.</p>
+<p><strong>Move</strong>: Mit dieser Option kann der im Layout gewählte Teil verschoben werden.</p>
 </div>
 <div class="paragraph">
-<p><strong>Verschieben:</strong> Mit dieser Option kann das gewählte Teil im Layout verschoben werden.</p>
+<p><span class="image"><img src="img/image22.png" alt="Move dialog" width="85"></span></p>
 </div>
 <div class="olist arabic">
 <ol class="arabic">
 <li>
-<p>Nach links verschieben: Das Teil bewegt sich nach links.</p>
+<p><strong>move left</strong>: Das Teil bewegt sich nach links.</p>
 </li>
 <li>
-<p>Nach rechts verschieben: Das Teil bewegt sich nach rechts.</p>
+<p><strong>move right</strong>: Das Teil bewegt sich nach rechts.</p>
 </li>
 <li>
-<p>Nach oben verschieben: Das Teil bewegt sich nach oben.</p>
+<p><strong>move up</strong>: Das Element wird an den Anfang verschoben.</p>
 </li>
 <li>
-<p>Nach unten verschieben: Das Teil bewegt sich nach unten.</p>
+<p><strong>move down</strong>: Der Teil wird nach unten verschoben.</p>
 </li>
 </ol>
 </div>
 <div class="paragraph">
-<p>Der Wert, um den das Teil verschoben wird, hängt von der ausgewählten Schrittweite ab.</p>
+<p>Um wie viel sich das Teil bewegt, hängt von der gewählten <strong>step size</strong> ab.</p>
 </div>
 <div class="paragraph">
-<p><span class="image right"><img src="img/image23.png" alt="Rotate dialog" width="85"></span></p>
+<p><strong>Rotate</strong>: Mit dieser Option kann das im Layout gewählte Element gedreht werden.</p>
 </div>
 <div class="paragraph">
-<p><strong>Drehen:</strong> Mit dieser Option kann das gewählte Teil im Layout gedreht werden.</p>
+<p><span class="image"><img src="img/image23.png" alt="Rotate dialog" width="85"></span></p>
 </div>
 <div class="olist arabic">
 <ol class="arabic">
 <li>
-<p>Um 90 Grad nach rechts drehen: Das Teil dreht sich um 90 Grad im Uhrzeigersinn.</p>
+<p><strong>rotate 90° right</strong>: Das Teil dreht sich um 90 Grad im Uhrzeigersinn.</p>
 </li>
 <li>
-<p>Um 90 Grad nach links drehen: Das Teil dreht sich um 90 Grad gegen den Uhrzeigersinn.</p>
+<p><strong>rotate 90° left</strong>: Das Teil dreht sich um 90 Grad gegen den Uhrzeigersinn.</p>
 </li>
 <li>
-<p>Nach rechts drehen: Das Teil dreht sich im Uhrzeigersinn.</p>
+<p><strong>rotate right</strong>: Das Teil dreht sich im Uhrzeigersinn.</p>
 </li>
 <li>
-<p>Nach links drehen: Das Teil dreht sich gegen den Uhrzeigersinn.</p>
+<p><strong>rotate left</strong>: Das Teil dreht sich gegen den Uhrzeigersinn.</p>
 </li>
 </ol>
 </div>
 <div class="paragraph">
-<p>Der Wert, um den das Teil gedreht wird, hängt von der ausgewählten Schrittweite ab.</p>
+<p>Der Winkel, um den sich das Teil dreht, hängt von der gewählten <strong>step size</strong> ab.</p>
 </div>
 <div class="paragraph">
-<p><strong>Schrittweite:</strong> Das Teil bewegt und dreht sich entsprechend dem Wert, der für Verschieben und Drehen für klein, mittel und groß festgelegt wurde. Der Bediener kann den Wert seinen Präferenzen entsprechend bearbeiten.</p>
+<p><strong>step size</strong>: Basierend auf den für „Verschieben“ und „Drehen“ angegebenen Werten „Klein“, „Medium“ und „Groß“ wird das Teil entsprechend verschoben und gedreht. Der Benutzer kann den Wert nach seinen Wünschen anpassen.</p>
 </div>
 <div class="imageblock">
 <div class="content">
@@ -250,8 +237,8 @@
 </div>
 </div>
 <div class="paragraph">
-<p><strong>Toggeln:</strong> Der Bediener kann ein beliebige Teil wählen und auf die Option Toggeln klicken, um die Gesamtheit der anderen Teile zu wählen. Die Anwahl mehrerer Teile ist durch Anklicken der jeweiligen Teile möglich. Die Abwahl ist durch Anklicken der gewählten Teile möglich.
-Dann können die Teile gemeinsam verschoben, gedreht oder gelöscht werden.</p>
+<p><strong>toggle</strong>: Der Benutzer kann ein beliebiges Teil wählen und auf die Option „Toggeln“ klicken, um alle übrigen Teile auszuwählen. Die Auswahl mehrerer Teile erfolgt durch Anklicken der entsprechenden Teile. Die Auswahl kann durch erneutes Anklicken der ausgewählten Teile aufgehoben werden.
+Dann können sie gemeinsam verschoben, gedreht oder gelöscht werden.</p>
 </div>
 <div class="imageblock">
 <div class="content">
@@ -259,7 +246,7 @@ Dann können die Teile gemeinsam verschoben, gedreht oder gelöscht werden.</p>
 </div>
 </div>
 <div class="paragraph">
-<p><strong>Löschen:</strong> Der Bediener kann ein gewähltes Teil löschen. Klicken Sie zum Löschen im Pop-up-Fenster auf JA.</p>
+<p><strong>Delete</strong>: Der Benutzer kann das Teil entsprechend der Wahl Delete. Klicken Sie im Pop-up-Fenster auf „Ja“, um es zu löschen.</p>
 </div>
 <div class="imageblock">
 <div class="content">
@@ -267,10 +254,12 @@ Dann können die Teile gemeinsam verschoben, gedreht oder gelöscht werden.</p>
 </div>
 </div>
 <div class="paragraph">
-<p><strong>Neu schachteln:</strong> Mit dieser Option kann der Bediener alle Teile im Layout schachteln.</p>
+<p><strong>Renest</strong>: Der Benutzer kann die Option Renest verwenden, um alle Teile im Layout zu verschachteln.</p>
 </div>
 <div class="paragraph">
-<p><strong>Teileeinstellungen:</strong> Der Bediener kann mit dieser Option die Tafelgröße, den Rand, die Walzrichtung und den Teilespalt ändern.</p>
+<p><strong>Part settings</strong>: Mit dieser Option kann der Benutzer eine Änderung an der
+<strong>Sheet size</strong>, <strong>Sheet margin</strong>,
+<strong>Rolling direction</strong> und <strong>Part gap</strong>.</p>
 </div>
 <div class="imageblock">
 <div class="content">
@@ -278,7 +267,54 @@ Dann können die Teile gemeinsam verschoben, gedreht oder gelöscht werden.</p>
 </div>
 </div>
 <div class="paragraph">
-<p><strong>Laserdatenbank:</strong> Der Bediener kann diese Option verwenden, um die Seite Laserdaten zu ändern, die Angaben zu Material, Dicke, Düsendurchmesser, Gasart, Behandlung und Folie enthält.</p>
+<p><strong>Vaporize</strong> entfernt die Folienschicht vor der Bearbeitung von folienbeschichtetem Blech. Dies kann direkt in TJS Cut-90, auf der Maschine erfolgen.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+Die Option „Vaporize“ gilt nur für <strong>das FXLYT</strong>-Format.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>Um die Option „Verdampfer“ zu aktivieren, rufen Sie die Bearbeitungsseite auf:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Wählen Sie <strong>Edit</strong> &#8594; <strong>part</strong> &#8594;
+<strong>settings</strong> &#8594; <strong>Vaporize</strong></p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Es gibt vier Modusarten:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>None</strong></p>
+</li>
+<li>
+<p><strong>Pierce</strong> (wobei nur die Einstichstellen als Verdampfer verwendet werden)</p>
+</li>
+<li>
+<p><strong>Pierce &amp; approach</strong> (Verdampfer-Einstechen &amp; Anfahren)</p>
+</li>
+<li>
+<p><strong>Full laser path</strong> (Verdampfer mit Full-Laserbahn)</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p><strong>Laser database</strong>: Mit dieser Option kann der Benutzer die Seite mit den Laserdaten aufrufen, die Angaben zu <strong>Material</strong>, <strong>Thickness</strong>,
+<strong>Nozzle Diameter</strong>, <strong>Gas type</strong>,
+<strong>Treatment</strong> und <strong>Film</strong>.</p>
 </div>
 <div class="paragraph">
 <p><span class="image"><img src="img/image28.jpg" alt="Laser database dialog" width="400"></span></p>
@@ -286,52 +322,49 @@ Dann können die Teile gemeinsam verschoben, gedreht oder gelöscht werden.</p>
 </div>
 </div>
 <div class="sect1">
-<h2 id="_kontur">Kontur</h2>
+<h2 id="_contour">Contour</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Auf dieser Seite kann der Bediener die Konturen auswählen und dann diese Optionen zum Bearbeiten verwenden.</p>
+<p>Auf dieser Seite kann der Benutzer die Konturen wählen und anschließend mithilfe dieser Optionen bearbeiten.</p>
 </div>
 <div class="paragraph">
 <p><span class="image"><img src="img/image29.png" alt="Contour Edit option" width="275"></span></p>
 </div>
-<div class="ulist">
-<ul>
-<li>
-<p><strong>Microjoint:</strong> Der Bediener muss zunächst die Kontur wählen, damit die folgenden Optionen verfügbar sind:</p>
+<div class="paragraph">
+<p><strong>Microjoint</strong>:
+Der Benutzer muss die Kontur wählen, bevor er eine der unten aufgeführten Optionen wählt:</p>
+</div>
 <div class="olist arabic">
 <ol class="arabic">
 <li>
-<p>Microjoint sicherstellen: Wenn eine gewählte Kontur bereits einen oder mehrere Microjoints aufweist, nichts tun, ansonsten einen Microjoint einfügen.</p>
+<p><strong>Ensure Microjoint</strong>: Wenn eine gewählte Kontur bereits eine oder mehrere Microjoints enthält, wird nichts unternommen; andernfalls wird ein Microjoint eingefügt.</p>
 </li>
 <li>
-<p>Microjoint hinzufügen: Diese Option fügt der gewählten Kontur mehrere Microjoints hinzu.</p>
+<p><strong>Add microjoint</strong>: Mit dieser Option werden der gewählten Kontur mehrere Microjoints hinzugefügt.</p>
 </li>
 <li>
-<p>Microjoint reduzieren: Diese Option reduziert den Microjoint für die gewählte Kontur.</p>
+<p><strong>Reduce microjoint</strong>: Diese Option verringert die Microjoint der gewählten Kontur.</p>
 </li>
 <li>
-<p>Microjoint hervorheben: Diese Option hebt die Microjoints im Layout hervor.</p>
+<p><strong>Highlight microjoint</strong>: Mit dieser Option werden die Microjoints im Layout hervorgehoben.</p>
 </li>
 </ol>
 </div>
-</li>
-<li>
-<p><strong>Abfallschnitt:</strong> Der Bediener muss die Innenkontur wählen, um die folgenden Optionen auszuführen:</p>
+<div class="paragraph">
+<p><strong>Scrap cut</strong>: Der Benutzer muss die Innenkontur wählen, um die folgenden Optionen ausführen zu können:</p>
+</div>
 <div class="olist arabic">
 <ol class="arabic">
 <li>
-<p>Abfallschnitt erstellen: Diese Option wird verwendet, um einen Abfallschnitt zu erstellen.</p>
+<p><strong>create scrap cut</strong>: Diese Option dient zum Erstellen eines Restzuschnitts.</p>
 </li>
 <li>
-<p>Abfallschnitt löschen: Diese Option löscht den gewählten Abfallschnitt.</p>
+<p><strong>Delete scrap cut</strong>: Mit dieser Option wird der gewählte Restzuschnitt gelöscht.</p>
 </li>
 </ol>
 </div>
-</li>
-<li>
-<p><strong>Kontureinstellungen</strong>: Diese Option wird verwendet, um die Microjoint-Breite, die Rastergröße des Abfallschnitts und die Anfahrlänge des Abfallschnitts zu ändern.</p>
-</li>
-</ul>
+<div class="paragraph">
+<p><strong>Contour settings</strong> (Kontureinstellungen): Mit dieser Option lassen sich die Breite der Mikroverbindungen, die Rastergröße für den Restzuschnitt und die Anfahrlänge für den Restzuschnitt ändern.</p>
 </div>
 <div class="imageblock">
 <div class="content">
@@ -341,29 +374,21 @@ Dann können die Teile gemeinsam verschoben, gedreht oder gelöscht werden.</p>
 </div>
 </div>
 <div class="sect1">
-<h2 id="_werkzeuge">Werkzeuge</h2>
+<h2 id="_tooling">Tooling</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Mit dieser Option kann der Bediener das Anfahren an den Zielpunkt verschieben und die Werkzeugparameter bearbeiten, indem er die Kontur wählt.</p>
+<p>Mit dieser Option kann der Benutzer den Anflug auf den Zielpunkt verschieben und die Werkzeugparameter bearbeiten, indem er die Kontur wählt.</p>
 </div>
-<div class="ulist">
-<ul>
-<li>
-<p><strong>Anfahren verschieben:</strong> Diese Option wird verwendet, um das Anfahren zu verschieben, indem Sie den Anfahrpunkt wählen und zum neuen Zielpunkt verschieben.</p>
-</li>
-</ul>
+<div class="paragraph">
+<p><strong>Move approach</strong>: Mit dieser Option können Sie den Anflug verschieben, indem Sie den Anfahrpunkt wählen und ihn auf den neuen Zielpunkt verschieben.</p>
 </div>
 <div class="imageblock">
 <div class="content">
 <img src="img/image33.jpg" alt="Move approach option" width="75">
 </div>
 </div>
-<div class="ulist">
-<ul>
-<li>
-<p><strong>Laserschneiden:</strong> Wenn das Werkzeug gewählt wird, öffnet sich ein Dialogfeld. Der Bediener kann Änderungen an den Laserwerkzeugen vornehmen.</p>
-</li>
-</ul>
+<div class="paragraph">
+<p><strong>Laser cut</strong> (Laserschneiden): Durch Auswahl der Werkzeugkonfiguration wird ein Dialogfeld geöffnet. Der Benutzer kann Änderungen an der Laserbearbeitung vornehmen.</p>
 </div>
 <div class="imageblock">
 <div class="content">
@@ -373,102 +398,97 @@ Dann können die Teile gemeinsam verschoben, gedreht oder gelöscht werden.</p>
 <div class="ulist">
 <ul>
 <li>
-<p>Der Bediener kann die Schnittrichtung von im Uhrzeigersinn auf gegen den Uhrzeigersinn umdrehen oder umgekehrt.</p>
+<p>Der Benutzer kann die Schneidrichtung von im Uhrzeigersinn auf gegen den Uhrzeigersinn oder umgekehrt spiegeln.</p>
 </li>
 <li>
-<p>Wählen Sie die Einstechart den Anforderungen entsprechend.</p>
+<p>Wählen Sie die Einstechart entsprechend den Voraussetzungen aus.</p>
 </li>
 <li>
-<p>Wählen Sie die Schneidbedingungen den Anforderungen entsprechend.</p>
+<p>Wählen Sie die Schnittbedingungen entsprechend den Voraussetzungen aus.</p>
 </li>
 <li>
-<p>Ändern Sie die Anfahrparameter - Länge, Radius und Winkel - den Anforderungen entsprechend.</p>
+<p>Passen Sie die Anfahrparameter – <strong>Length</strong>, <strong>Radius</strong> und <strong>Angle</strong> – entsprechend den Voraussetzungen an.</p>
 </li>
 <li>
-<p>Aktivieren/Deaktivieren Sie den Microjoint und ändern Sie seine Breite den Anforderungen entsprechend.</p>
+<p>Aktivieren/deaktivieren Sie das Microjoint und führen Sie eine Änderung der Breite je nach den vorliegenden Voraussetzungen durch.</p>
 </li>
 </ul>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="_restgitter">Restgitter</h2>
+<h2 id="_skeleton">Skeleton</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Auf dieser Seite kann der Bediener die Schnittlinie verschieben und löschen, sobald in den <strong>Einstellungen</strong> Tafelschnitt erstellen aktiviert wurde.</p>
+<p>Auf dieser Seite kann der Benutzer Schnittlinien verschieben und löschen, sobald die Option „Tafelschnitt erstellen“ in den <strong>Settings</strong> aktiviert ist.</p>
 </div>
 <div class="paragraph">
-<p><span class="image"><img src="img/image35.png" alt="Skeleton options" width="80"></span>
-<span class="image"><img src="img/image36.jpeg" alt="Move slice line dialog" width="175"></span></p>
+<p><span class="image"><img src="img/image35.png" alt="Skeleton options" width="80"></span> <span class="image"><img src="img/image36.jpeg" alt="Move slice line dialog" width="175"></span></p>
 </div>
-<div class="ulist">
-<ul>
-<li>
-<p><strong>Schnittlinie verschieben:</strong> Die Schnittlinie erstellen und dann die Schnittlinie auswählen, um sie gemäß dem in der Schrittweite angegebenen Abstand nach links oder rechts zu verschieben.</p>
-</li>
-<li>
-<p><strong>Schnittlinie löschen:</strong> Der Bediener muss die Schnittlinie wählen und anschließend löschen, indem er die Option Schnittlinie löschen verwendet.</p>
-</li>
-<li>
-<p><strong>Restgittereinstellungen:</strong></p>
-</li>
-</ul>
+<div class="paragraph">
+<p><strong>Move slice line</strong> (Schnittlinie verschieben): Erstellen Sie die Schnittlinie und wählen Sie diese anschließend aus, um sie entsprechend dem in der Schrittweite angegebenen Abstand nach links oder rechts zu verschieben.</p>
+</div>
+<div class="paragraph">
+<p><strong>Delete slice line</strong>: Der Benutzer muss die Schnittlinie wählen und sie dann mithilfe der Option „Delete slice line“ löschen.</p>
+</div>
+<div class="paragraph">
+<p><strong>Skeleton settings</strong>:</p>
 </div>
 <div class="imageblock">
 <div class="content">
 <img src="img/image37.jpg" alt="Skeleton settings dialog" width="400">
 </div>
 </div>
+<div class="paragraph">
+<p><strong>Create sheet cut</strong>: Legt fest, ob das Restgitter geschnitten werden soll oder nicht.</p>
+</div>
 <div class="ulist">
 <ul>
 <li>
-<p><strong>Tafelschnitt erstellen:</strong> Ob das Restgitter geschnitten werden muss oder nicht.</p>
+<p><strong>X- und Y-Abstand:</strong> Dies ist der Abstand zwischen den vertikalen bzw. horizontalen Linien.</p>
 </li>
 <li>
-<p><strong>X &amp; Y Freiraum</strong>: Dies ist der Freiraum zwischen den vertikalen bzw. horizontalen Schnittlinien.</p>
+<p><strong>Create remainder sheet</strong>: Aktivieren oder deaktivieren Sie diese Option, um eine Resttafel zu erstellen bzw. zu löschen.</p>
 </li>
 <li>
-<p><strong>Resttafel erstellen:</strong> Aktivieren oder deaktivieren Sie die Resttafel, um eine Resttafel zu erstellen bzw. zu löschen.</p>
+<p><strong>Minimum reminder sheet width</strong> (Mindestbreite des Restbogens): Selbst wenn das obige Kontrollkästchen aktiviert ist, wird ein abschließender Schnitt nur dann hinzugefügt, wenn die Breite des durch den Schnitt entstehenden Restbogens größer oder gleich diesem Wert ist.</p>
 </li>
 <li>
-<p><strong>Minimale Resttafelbreite</strong>: Selbst wenn die Punkte oben durchgeführt wurden, wird ein finaler Schnitt gesetzt, wenn die Breite der durch den Schnitt geschaffenen unbenutzten Tafel größer oder gleich diesem Wert ist.</p>
+<p><strong>Final cut X offset</strong>: Dies ist der Abstand vom äußersten rechten Rand der Werkzeuggestaltung bis zum letzten vertikalen Schnitt, durch den das Restblech entsteht.</p>
 </li>
 <li>
-<p><strong>X-Versatz finaler Schnitt</strong>: Das ist der Abstand zwischen der Teilebearbeitung am weitesten rechts und dem finalen vertikalen Schnitt, der die Resttafel erstellt.</p>
+<p><strong>Process slice lines after all parts</strong> (Schneidelinien erst nach allen Teilen): Wenn diese Option aktiviert ist, werden zuerst die Teile und anschließend die Platte geschnitten. Die folgenden Parameter beeinflussen die Programmierung der einzelnen Schnitte:</p>
 </li>
 <li>
-<p><strong>Schnittlinien nach allen Teilen bearbeiten:</strong> Wenn diese Option aktiviert wird, werden zuerst alle Teile geschnitten und anschließend die Tafel. Die folgenden Parameter beeinflussen, wie jeder einzelne Schnitt programmiert wird:</p>
+<p><strong>Microjoint gap at sheet edge</strong>: Stellen Sie hier einen Wert größer als Null ein, wenn an den Stellen, an denen der Schnitt die Blechkante berührt, ein schmaler Steg verbleiben soll.</p>
 </li>
 <li>
-<p><strong>Microjoint-Spalt an Tafelkante</strong>: Legen Sie einen Wert fest, der über Null liegt, wenn Sie möchten, dass ein kleines Netz an den Punkten bleibt, an denen die Schnitte die Tafelkante berühren.</p>
+<p><strong>Microjoint gap at part edge</strong> (Schnitt an der Teilekante): Stellen Sie hier einen Wert größer als Null ein, wenn an den Stellen, an denen der Schnitt die Teilekante berührt, ein kleiner Steg verbleiben soll.</p>
 </li>
 <li>
-<p><strong>Microjoint-Spalt an Teilkante</strong>: Legen Sie einen Wert fest, der über Null liegt, wenn Sie möchten, dass ein kleines Netz an den Punkten bleibt, an denen die Schnitte die Teilkante berühren.</p>
+<p><strong>Pierce distance from part edge</strong> (Abstand des Durchstichpunkts von der Teilkante): Dies ist der Abstand des Durchstichpunkts von der Teilkante.</p>
 </li>
 <li>
-<p><strong>Einstechabstand von der Teilkante:</strong> Das ist der Abstand des Einstechpunkts von der Teilkante.</p>
+<p><strong>Measure distance from sheet edge</strong> (Abstand von der Blechkante messen): Dieser Parameter legt den Abstand vor der Blechkante fest, an dem die Höhe des Laserkopfes arretiert und die Abstandsregelung deaktiviert wird.</p>
 </li>
 <li>
-<p><strong>Abstand von Tafelkante messen:</strong> Dieser Parameter ermittelt den Abstand von der Tafelkante, in dem die Laserkopfhöhe arretiert wird und die Abstandsregelung ausgeschaltet wird.</p>
-</li>
-<li>
-<p><strong>Nachlaufweg nach der Tafelkante</strong>: Das ist der Wert, um den sich der Maschinenkopf mit angeschaltetem Laser, aber ausgeschalteter Abstandsregelung über die Tafelkante hinaus bewegt.</p>
+<p><strong>Overtravel after sheet edge</strong> (Nachlauf über die Plattenkante hinaus): Dies ist der Weg, um den sich der Maschinenkopf bei eingeschaltetem Laser, aber ausgeschalteter Abstandsregelung über die Plattenkante hinaus bewegt.</p>
 </li>
 </ul>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="_reihenfolge">Reihenfolge</h2>
+<h2 id="_sequence">Sequence</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Die Schneidreihenfolge des Layouts wird angezeigt.</p>
+<p>Hier wird die SchnittSequence des Layouts dargestellt.</p>
 </div>
 <div class="paragraph">
-<p><strong>Abbrechen:</strong> Alle vorgenommenen Änderungen gehen verloren. Führt zurück zur Seite Programme.</p>
+<p><strong>Cancel</strong>: Alle vorgenommenen Änderungen gehen verloren. Sie gelangen zurück zur Seite „Programme“.</p>
 </div>
 <div class="paragraph">
-<p><strong>Speichern:</strong> Speichert alle Änderungen.</p>
+<p><strong>Save</strong>: Hiermit werden alle Änderungen gespeichert.</p>
 </div>
 <div class="imageblock">
 <div class="content">
@@ -485,28 +505,29 @@ Dann können die Teile gemeinsam verschoben, gedreht oder gelöscht werden.</p>
  <h3>Contents</h3>
  <ul>
   <li level="1">
-   <a href="#_teil">Teil</a>
+   <a href="#_part">Part</a>
   </li>
   <li level="1">
-   <a href="#_kontur">Kontur</a>
+   <a href="#_contour">Contour</a>
   </li>
   <li level="1">
-   <a href="#_werkzeuge">Werkzeuge</a>
+   <a href="#_tooling">Tooling</a>
   </li>
   <li level="1">
-   <a href="#_restgitter">Restgitter</a>
+   <a href="#_skeleton">Skeleton</a>
   </li>
   <li level="1">
-   <a href="#_reihenfolge">Reihenfolge</a>
+   <a href="#_sequence">Sequence</a>
   </li>
  </ul>
 </aside>
 
+                    <button id="toc-toggle" type="button" onclick="sTocToggle()" title="Show contents" aria-controls="site-toc" aria-expanded="false"><i class="fa fa-angle-double-left"></i></button>
                 </div>
             </div>
             <nav class="pagination">
- <span class="prev"><a href="laserfunct.html">Lasertechnologie bearbeiten</a></span>
- <span class="next"><a href="simulation.html">Simulationslauf</a></span>
+ <span class="prev"><a href="LaserFunct.html">Laser-Technologie bearbeiten</a></span>
+ <span class="next"><a href="Simulation.html">Simulationslauf</a></span>
 </nav>
 
         </div>

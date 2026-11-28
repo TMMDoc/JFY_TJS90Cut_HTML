@@ -1,0 +1,292 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="../res/fonts/fonts.css">
+  <link rel="stylesheet" href="../res/bento.css">
+  <link rel="stylesheet" href="../res/site.css">
+  <link rel="stylesheet" href="../res/tree.css">
+  <link rel="stylesheet" href="../res/sibling.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="icon" type="image/x-icon" href="../img/flux-icon.png">
+  <title>Kör en produktionsplan</title>
+</head>
+<body id="site-body" onload="sLoaded()">
+    <script>
+        // Restore the TOC panel state before first paint (default: collapsed).
+        try { if (localStorage.getItem("bento-toc") == "open") document.body.classList.add("toc-open"); } catch (e) { }
+    </script>
+    <header id="site-header">
+        <div id="header-logo"><img src="../img/logo.png" width="100" height="37" /></div>
+        <div><p>TJS Cut-90 reference manual</p></div>
+    </header>
+    <div id="site-main">
+        <nav id="site-nav">
+            <div class="treesite">
+ <ul>
+  <li><button class="tree blank"></button><a href="../Index.html">Välkommen till TJS Cut-90</a></li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../Intro/Index.html">Inledning</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../Intro/Home.html">Användarsnittställe</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/Workflow.html">Arbetsflöde</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/Jog.html">Maskinens drift</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/ControlPanel.html">Kontrollpanelen</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../Workflow/Index.html">Produktionsflöde</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../Workflow/Preparation.html">Preparation</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Create.html">Skapa</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/FileManager.html">Filhantering</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Programs.html">Välj program</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Edit.html">Redigera NC-program</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/LaserFunct.html">Redigera laserteknologi</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Layout.html">Redigera layout</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Simulation.html">Simuleringskörning</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Offset.html">Arbetsavräkningar</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Run.html">Kör</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Reentry.html">Återaktivering</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../LTT/Index.html">Laserteknologitabell för skärning (LTT)</a>
+   <ul class="hide">
+    <li>
+     <button class="tree closed"></button>
+     <a href="../LTT/LaserData/Index.html">Laserdata-artikel</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../LTT/LaserData/Piercing.html">Piercing</a></li>
+      <li><button class="tree blank"></button><a href="../LTT/LaserData/Cutting.html">Skärning</a></li>
+      <li><button class="tree blank"></button><a href="../LTT/LaserData/Special.html">Särskilda processer</a></li>
+     </ul>
+    </li>
+    <li><button class="tree blank"></button><a href="../LTT/Selection.html">Redigera laserdata</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/Export.html">Laserteknologitabell för skärning</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/Rampcycles.html">Rampcykel</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/DCA.html">Acceleration control (DCA)</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../Controls/Index.html">Reglage</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../Controls/LubricationCycle.html">Smörjcykel</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/Protective.html">Skyddsglasövervakning</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/ScrapCut.html">Skrotklipp</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/SheetOrigin.html">Gå till arket ”Origin”</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/HeightSensorCal.html">Kalibrering av höjdsensor</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/NozzleCentre.html">Munstyckscentrum</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/TargetShot.html">Målskott</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/GasPurge.html">Gasspolning</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/HCManualSet.html">HC-manuell börvärdesinställning</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/ParkPosition.html">Gå till parkeringsposition</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/NozzleClean.html">Rengöring av dysa och kalibrering av höjdsensorn</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/EdgeDetection.html">Kantidentifiering</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/FocusComb.html">Fokuskam</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/FocalDistance.html">Brännvidd</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/PilotDiodePos.html">Placering av pilotdioden</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree open"></button>
+   <a href="Index.html">Produktionsplan</a>
+   <ul>
+    <li><button class="tree blank"></button><a href="Create.html">Skapa en produktionsplan</a></li>
+    <li><button class="tree blank"></button><a href="Lock.html">Ändring</a></li>
+    <li><button class="tree blank"></button><a class="active" href="Run.html">Kör en produktionsplan</a></li>
+    <li><button class="tree blank"></button><a href="Loading.html">Inläsning av ark</a></li>
+    <li><button class="tree blank"></button><a href="Material.html">Materiallager</a></li>
+   </ul>
+  </li>
+  <li><button class="tree blank"></button><a href="../DropnCut/Index.html">SmartRemnant</a></li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../Troubleshooting/Index.html">Felsökning</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../Troubleshooting/Collisions.html">Ofta förekommande kollisioner</a></li>
+    <li><button class="tree blank"></button><a href="../Troubleshooting/WorkOffset.html">Arbetsförskjutning</a></li>
+    <li><button class="tree blank"></button><a href="../Troubleshooting/Extreme.html">Extremt små konturer</a></li>
+   </ul>
+  </li>
+  <li><button class="tree blank"></button><a href="../Impressum.html">Företagsinformation</a></li>
+ </ul>
+</div>
+
+        </nav>
+        <div id="site-nav-right">
+            <nav id="site-crumb">
+ <div>
+  <button>
+   <img src="../res/home.png">
+  </button>
+ </div>
+ <div>
+  <a href="Index.html">Produktionsplan</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="Run.html">Kör en produktionsplan</a>
+ </div>
+</nav>
+
+            <div id="site-crumb-below">
+                <div id="site-toc-left">
+                    <article id="article">
+                        <h1>Kör en produktionsplan</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>Precis som i listan över Production plan kan det finnas många program som visas. För att få en tydlig överblick över det aktuella programmets körstatus bör du överväga att lägga till symboler som anger dess status.</p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="img/lrun.png" alt="lrun" width="500"></span></p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="img/lrun2.png" alt="lrun2"></span></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_programval_och_ändring_av_antal">Programval och ändring av antal</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Så här väljer du enProduction plan:
+Klicka på produktionsplanens benämning &gt; Hela produktionspaketet framhävs då i mörk färg.</p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="img/p1.png" alt="p1" width="325"></span></p>
+</div>
+<div class="paragraph">
+<p>Så här gör du en ändring i antalet: Antalet kan endast justeras när Production planen är i låst läge. Detta för att undvika risken för oväntade reaktioner från maskinen vid lastning eller lossning.</p>
+</div>
+<div class="paragraph">
+<p>När du justerar den aktuella mängden är dess maximalwert ”Nominellt värde – 1”. Detta är för att säkerställa att förlastningsarket färdigställs på ändamålsenlig sätt.</p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="img/p2.png" alt="p2"></span></p>
+</div>
+<div class="paragraph">
+<p>Mängderna bör sparas för varje Production plan: Det kan hända att en Production plan är igång men att en ny Production plan med högre prioritet behöver bearbetas. I detta fall avbryter operatören den aktuella Production planen och bearbetar den nya Production planen, för att sedan återgå till den ursprungliga Production planen och fortsätta. Därför krävs det att den senaste kvantitetsstatusen sparas för varje produktionsplan. Uppgifterna lagras i industridatoren och raderas inte ens vid en omstart av maskinen.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_avsluta_efter_det_aktuella_arket">Avsluta efter det aktuella arket</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Knappen ”<strong>Stop on sheet</strong>” Denna funktion används för att avbryta Production plan när bearbetningen av det aktuella arket är klar. I vissa fall vill operatören avbryta Production plan och behöver inte fortsätta med bearbetningen av nästa ark; då kan han använda denna funktion som en förinställning.</p>
+</div>
+<div class="paragraph">
+<p>Om du aktiverar den här knappen under bearbetningen, medan det aktuella arket håller på att färdigställas, kommer Production planen att avbrytas och bearbetningen av nästa ark kommer inte att fortsätta.</p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="img/Stoponsheet.png" alt="Stoponsheet" width="300"></span></p>
+</div>
+<div class="paragraph">
+<p>I ”Production plan” uppstår statusen ”Materialbekräftelse” varje gång ett enstakt program startas.</p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="img/matstatus.png" alt="matstatus" width="400"></span></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_uthållighetsläge">Uthållighetsläge</h2>
+<div class="sectionbody">
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Syftet med uthållighetsläget är att kontrollera följande:</p>
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p>Maskinens tillförlitlighet vad gäller den mekaniska monteringen.</p>
+</li>
+<li>
+<p>Gastryckreglerventil.</p>
+</li>
+<li>
+<p>Höjdstyrfunktion.</p>
+</li>
+<li>
+<p>Om ”Emission ON” är aktiverat, aktiver då markeringsoptionen.</p>
+</li>
+<li>
+<p>Fokusera på rörelsen.</p>
+</li>
+<li>
+<p>Ändring av fokusdiameter m.m.,</p>
+</li>
+</ol>
+</div>
+</li>
+<li>
+<p>Uthållighetsläget kan endast användas i ”Production plan” och körs på samma pall. (Palettväxlaren kommer att vara avaktiverad).</p>
+</li>
+<li>
+<p>Därför stöds endast filformatet pkg.lst. Om du vill testa ett visst LST-program i uthållighetsläget måste du konvertera det till .pkg.lst.</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+
+                    </article>
+                </div>
+                <div id="site-toc-holder">
+                    <aside id="site-toc">
+ <h3>Contents</h3>
+ <ul>
+  <li level="1">
+   <a href="#_programval_och_ändring_av_antal">Programval och ändring av antal</a>
+  </li>
+  <li level="1">
+   <a href="#_avsluta_efter_det_aktuella_arket">Avsluta efter det aktuella arket</a>
+  </li>
+  <li level="1">
+   <a href="#_uthållighetsläge">Uthållighetsläge</a>
+  </li>
+ </ul>
+</aside>
+
+                    <button id="toc-toggle" type="button" onclick="sTocToggle()" title="Show contents" aria-controls="site-toc" aria-expanded="false"><i class="fa fa-angle-double-left"></i></button>
+                </div>
+            </div>
+            <nav class="pagination">
+ <span class="prev"><a href="Lock.html">Ändring</a></span>
+ <span class="next"><a href="Loading.html">Inläsning av ark</a></span>
+</nav>
+
+        </div>
+        <div id="searchbox">
+          <input id="searchinput" type="search" placeholder="Search... (Key: F)" autocomplete="false" size="30" />
+          <ul id="results"></ul>
+        </div>
+    </div>
+    <footer id="site-footer">
+        <div class="left">
+            <p>&nbsp;&nbsp;Copyright &copy; 2026 JFY International. All rights reserved.</p>
+        </div>
+        <div class="middle"></div>
+        <div class="right">
+            <p>Compiled by Bento</p>
+            <img src="../res/bento.png" />
+        </div>
+    </footer>
+    <script>
+        // The baseLevel is used to assign the search result pages.
+        var baseLevel = "../res".replace("res", "");
+    </script>
+    <script src="https://unpkg.com/lunr/lunr.js"></script>
+    <script src="../res/index.js"></script>
+    <script src="../res/files.js"></script>
+    <script src="../res/site.js"></script>
+
+    
+</body>
+</html>

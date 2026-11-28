@@ -2,18 +2,20 @@
 <html>
 <head>
   <meta charset="utf-8">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../res/fonts/fonts.css">
   <link rel="stylesheet" href="../res/bento.css">
   <link rel="stylesheet" href="../res/site.css">
   <link rel="stylesheet" href="../res/tree.css">
   <link rel="stylesheet" href="../res/sibling.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
   <link rel="icon" type="image/x-icon" href="../img/flux-icon.png">
-  <title>Ausführen</title>
+  <title>Laufen</title>
 </head>
 <body id="site-body" onload="sLoaded()">
+    <script>
+        // Restore the TOC panel state before first paint (default: collapsed).
+        try { if (localStorage.getItem("bento-toc") == "open") document.body.classList.add("toc-open"); } catch (e) { }
+    </script>
     <header id="site-header">
         <div id="header-logo"><img src="../img/logo.png" width="100" height="37" /></div>
         <div><p>TJS Cut-90 reference manual</p></div>
@@ -22,111 +24,96 @@
         <nav id="site-nav">
             <div class="treesite">
  <ul>
-  <li><button class="tree blank"></button><a href="../index.html">Willkommen bei TJS Cut-90</a></li>
+  <li><button class="tree blank"></button><a href="../Index.html">Willkommen bei TJS Cut-90</a></li>
   <li>
    <button class="tree closed"></button>
-   <a href="../intro/index.html">Einführung</a>
+   <a href="../Intro/Index.html">Einleitung</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../intro/home.html">Bedienoberfläche</a></li>
-    <li><button class="tree blank"></button><a href="../intro/workflow.html">Workflow</a></li>
-    <li><button class="tree blank"></button><a href="../intro/jog.html">Maschinenbedienung</a></li>
-    <li><button class="tree blank"></button><a href="../intro/controlpanel.html">Bedienpult</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/Home.html">Bedienoberfläche</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/Workflow.html">Arbeitsablauf</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/Jog.html">Maschinenbetrieb</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/ControlPanel.html">Bedienfeld</a></li>
    </ul>
   </li>
   <li>
    <button class="tree open"></button>
-   <a href="index.html">Produktions-Workflow</a>
+   <a href="Index.html">Produktionsablauf</a>
    <ul>
-    <li><button class="tree blank"></button><a href="preparation.html">Vorbereitung</a></li>
-    <li><button class="tree blank"></button><a href="create.html">Anlegen</a></li>
-    <li><button class="tree blank"></button><a href="filemanager.html">Dateiverwaltung</a></li>
-    <li><button class="tree blank"></button><a href="programs.html">Programm wählen</a></li>
-    <li><button class="tree blank"></button><a href="edit.html">NC-Programm bearbeiten</a></li>
-    <li><button class="tree blank"></button><a href="laserfunct.html">Lasertechnologie bearbeiten</a></li>
-    <li><button class="tree blank"></button><a href="layout.html">Layout bearbeiten</a></li>
-    <li><button class="tree blank"></button><a href="simulation.html">Simulationslauf</a></li>
-    <li><button class="tree blank"></button><a href="offset.html">Arbeitsversatzmaße</a></li>
-    <li><button class="tree blank"></button><a class="active" href="run.html">Ausführen</a></li>
-    <li><button class="tree blank"></button><a href="reentry.html">Wiedereinstieg</a></li>
+    <li><button class="tree blank"></button><a href="Preparation.html">Preparation</a></li>
+    <li><button class="tree blank"></button><a href="Create.html">Erstellen</a></li>
+    <li><button class="tree blank"></button><a href="FileManager.html">Dateiverwaltung</a></li>
+    <li><button class="tree blank"></button><a href="Programs.html">Programm wählen</a></li>
+    <li><button class="tree blank"></button><a href="Edit.html">NC-Programm bearbeiten</a></li>
+    <li><button class="tree blank"></button><a href="LaserFunct.html">Laser-Technologie bearbeiten</a></li>
+    <li><button class="tree blank"></button><a href="Layout.html">Layout bearbeiten</a></li>
+    <li><button class="tree blank"></button><a href="Simulation.html">Simulationslauf</a></li>
+    <li><button class="tree blank"></button><a href="Offset.html">Arbeitsausgleich</a></li>
+    <li><button class="tree blank"></button><a class="active" href="Run.html">Laufen</a></li>
+    <li><button class="tree blank"></button><a href="Reentry.html">Wiedereinstieg</a></li>
    </ul>
   </li>
   <li>
    <button class="tree closed"></button>
-   <a href="../ltt/index.html">Lasertechnologietabellen (LTT)</a>
+   <a href="../LTT/Index.html">Lasertechnologietabelle (LTT)</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../ltt/general.html">Terminologie</a></li>
     <li>
      <button class="tree closed"></button>
-     <a href="../ltt/laserdata/index.html">Laserdatenelemente</a>
+     <a href="../LTT/LaserData/Index.html">Laserdaten-Artikel</a>
      <ul class="hide">
-      <li><button class="tree blank"></button><a href="../ltt/laserdata/piercing.html">Einstechen</a></li>
-      <li><button class="tree blank"></button><a href="../ltt/laserdata/multistage.html">Mehrstufiges Einstechen</a></li>
-      <li><button class="tree blank"></button><a href="../ltt/laserdata/cutting.html">Schneiden</a></li>
-      <li><button class="tree blank"></button><a href="../ltt/laserdata/special.html">Spezielle Prozesse</a></li>
+      <li><button class="tree blank"></button><a href="../LTT/LaserData/Piercing.html">Piercing</a></li>
+      <li><button class="tree blank"></button><a href="../LTT/LaserData/Cutting.html">Schneiden</a></li>
+      <li><button class="tree blank"></button><a href="../LTT/LaserData/Special.html">Sonderverfahren</a></li>
      </ul>
     </li>
-    <li><button class="tree blank"></button><a href="../ltt/selection.html">Ändern von Laserdaten</a></li>
-    <li><button class="tree blank"></button><a href="../ltt/export.html">LTT-Verwaltung</a></li>
-    <li><button class="tree blank"></button><a href="../ltt/rampcycles.html">Rampenzyklen</a></li>
-    <li><button class="tree blank"></button><a href="../ltt/flyline.html">FlyLine</a></li>
-    <li><button class="tree blank"></button><a href="../ltt/dca.html">Beschleunigungssteuerung (DCA)</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/Selection.html">Laserdaten bearbeiten</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/Export.html">Lasertechnologietabelle zum Schneiden</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/Rampcycles.html">Rampenzyklus</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/DCA.html">Beschleunigungskontrolle (DCA)</a></li>
    </ul>
   </li>
   <li>
    <button class="tree closed"></button>
-   <a href="../technology/index.html">Technologiefunktionen</a>
+   <a href="../Controls/Index.html">Bedienelemente</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../technology/vaporize.html">Tafel abdampfen</a></li>
-    <li><button class="tree blank"></button><a href="../technology/nano.html">Nanojoints</a></li>
-    <li><button class="tree blank"></button><a href="../technology/pierceline.html">PierceLine-Sensor</a></li>
-    <li><button class="tree blank"></button><a href="../technology/frog.html">Springen</a></li>
-    <li><button class="tree blank"></button><a href="../technology/cuttingtools.html">Schneidwerkzeuge</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/LubricationCycle.html">Schmierzyklus</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/Protective.html">Schutzglasüberwachung</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/ScrapCut.html">Schrottschnitt</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/SheetOrigin.html">Zum Ursprungspunkt des Blattes wechseln</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/HeightSensorCal.html">Kalibrierung des Höhensensors</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/NozzleCentre.html">Düsenmitte</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/TargetShot.html">Zielschuss</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/GasPurge.html">Gasspülen</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/HCManualSet.html">HC-Manual-Sollwert</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/ParkPosition.html">In die Parkposition fahren</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/NozzleClean.html">Reinigung der Düse und Kalibrierung des Höhensensors</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/EdgeDetection.html">Kantenerkennung</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/FocusComb.html">Fokuskamm</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/FocalDistance.html">Fokuslage</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/PilotDiodePos.html">Positionierung der Pilotdiode</a></li>
    </ul>
   </li>
   <li>
    <button class="tree closed"></button>
-   <a href="../controls/index.html">Steuerelemente</a>
+   <a href="../ProductionPlan/Index.html">Produktionsplan</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../controls/lubricationcycle.html">Schmierzyklus</a></li>
-    <li><button class="tree blank"></button><a href="../controls/protective.html">Schutzglasüberwachung</a></li>
-    <li><button class="tree blank"></button><a href="../controls/scrapcut.html">Schrottschnitt</a></li>
-    <li><button class="tree blank"></button><a href="../controls/sheetorigin.html">Tafelursprungspunkt anfahren</a></li>
-    <li><button class="tree blank"></button><a href="../controls/heightsensorcal.html">Höhensensor-Kalibrierung</a></li>
-    <li><button class="tree blank"></button><a href="../controls/nozzlecentre.html">Düsenzentrierung</a></li>
-    <li><button class="tree blank"></button><a href="../controls/targetshot.html">Zielschuss</a></li>
-    <li><button class="tree blank"></button><a href="../controls/gaspurge.html">Gasspülung</a></li>
-    <li><button class="tree blank"></button><a href="../controls/hcmanualset.html">Manueller Sollwert für Höhenregelung</a></li>
-    <li><button class="tree blank"></button><a href="../controls/parkposition.html">In Parkposition fahren</a></li>
-    <li><button class="tree blank"></button><a href="../controls/nozzleclean.html">Düsenreinigung und Höhensensor-Kalibrierung</a></li>
-    <li><button class="tree blank"></button><a href="../controls/edgedetection.html">Kantenerkennung</a></li>
-    <li><button class="tree blank"></button><a href="../controls/focuscomb.html">Fokuskamm</a></li>
-    <li><button class="tree blank"></button><a href="../controls/focaldistance.html">Fokuslage</a></li>
-    <li><button class="tree blank"></button><a href="../controls/pilotdiodepos.html">Positionierung der Pilotdiode</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Create.html">Einen Produktionsplan erstellen</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Lock.html">Änderung</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Run.html">Einen Produktionsplan ausführen</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Loading.html">Einlegen von Blättern</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Material.html">Materialbestand</a></li>
    </ul>
   </li>
+  <li><button class="tree blank"></button><a href="../DropnCut/Index.html">SmartRemnant</a></li>
   <li>
    <button class="tree closed"></button>
-   <a href="../productionplan/index.html">Produktionsplan</a>
+   <a href="../Troubleshooting/Index.html">Fehlerbehebung</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="../productionplan/create.html">Produktionsplan erstellen</a></li>
-    <li><button class="tree blank"></button><a href="../productionplan/lock.html">Änderung</a></li>
-    <li><button class="tree blank"></button><a href="../productionplan/run.html">Produktionsplan ausführen</a></li>
-    <li><button class="tree blank"></button><a href="../productionplan/sequence.html">Ablaufsequenz</a></li>
-    <li><button class="tree blank"></button><a href="../productionplan/loading.html">Tafelbeladung</a></li>
-    <li><button class="tree blank"></button><a href="../productionplan/material.html">Materialbestand</a></li>
+    <li><button class="tree blank"></button><a href="../Troubleshooting/Collisions.html">Häufige Zusammenstöße</a></li>
+    <li><button class="tree blank"></button><a href="../Troubleshooting/WorkOffset.html">Arbeitsversatz</a></li>
+    <li><button class="tree blank"></button><a href="../Troubleshooting/Extreme.html">Extrem kleine Konturen</a></li>
    </ul>
   </li>
-  <li><button class="tree blank"></button><a href="../dropncut/index.html">SmartRemnant</a></li>
-  <li>
-   <button class="tree closed"></button>
-   <a href="../troubleshooting/index.html">Fehlerbehebung</a>
-   <ul class="hide">
-    <li><button class="tree blank"></button><a href="../troubleshooting/collisions.html">Häufige Kollisionen</a></li>
-    <li><button class="tree blank"></button><a href="../troubleshooting/workoffset.html">Arbeitsversatz</a></li>
-    <li><button class="tree blank"></button><a href="../troubleshooting/extreme.html">Extrem kleine Konturen</a></li>
-   </ul>
-  </li>
-  <li><button class="tree blank"></button><a href="../impressum.html">Impressum</a></li>
+  <li><button class="tree blank"></button><a href="../Impressum.html">Unternehmensinformationen</a></li>
  </ul>
 </div>
 
@@ -139,41 +126,40 @@
   </button>
  </div>
  <div>
-  <a href="index.html">Produktions-Workflow</a>
+  <a href="Index.html">Produktionsablauf</a>
  </div>
  <div>/</div>
  <div>
-  <a href="run.html">Ausführen</a>
+  <a href="Run.html">Laufen</a>
  </div>
 </nav>
 
             <div id="site-crumb-below">
                 <div id="site-toc-left">
                     <article id="article">
-                        <h1>Ausführen</h1>
+                        <h1>Laufen</h1>
 <div class="sect1">
-<h2 id="_programmwähler">Programmwähler</h2>
+<h2 id="_programmwahlschalter">Programmwahlschalter</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Durch Auswählen des Programms und Betätigen des Tastenfelds Ausführen wird der Bediener zum Tab Ausführen geleitet. Der Programmname, das Maß, der NCR-Status und die Laserparameter (Achsendetails, Geschwindigkeit, Gasdruck, Leistung, Gasart, Düsenhöhe, Fokuslage,
-aktuelles Arbeitskoordinatensystem, Werkzeugkoordinatensystem, verwendete M-Funktion) werden oben angezeigt.</p>
+<p>Durch Wahl des Programms und Betätigen der Schaltfläche <strong>Run</strong> auf dem Bedienfeld gelangt der Benutzer zur Registerkarte „Run“. Oben werden der Programmname, die Abmessungen, der NCR-Status und die Laserparameter (Achsenangaben, Geschwindigkeit, Gasdruck, Leistung, Gasart, Düsenhöhe, Brennpunktabstand, aktuelles Arbeitskoordinatensystem, Werkzeugkoordinatensystem, verwendete M-Funktion) angezeigt.</p>
 </div>
 <div class="ulist">
 <ul>
 <li>
-<p><strong>Start:</strong> Startet das Programm.</p>
+<p><strong>Start</strong>: Ingangsetzen des Programms.</p>
 </li>
 <li>
-<p><strong>Pause:</strong> Pausiert das Programm. Diese Option ist nur verfügbar, wenn der Bediener das Programm startet.</p>
+<p><strong>Pause</strong>: Das Programm anhalten. Diese Option ist nur verfügbar, wenn der Benutzer das Programm startet.</p>
 </li>
 <li>
-<p><strong>Weiter:</strong> Setzt das angehaltene Programm fort.</p>
+<p><strong>Continue</strong> (Weiter): Setzt das angehaltene Programm fort.</p>
 </li>
 <li>
-<p><strong>Stopp oder Abbruch:</strong> Stoppt das Programm.</p>
+<p><strong>Stop oder Abortieren</strong>: Beendet das Programm.</p>
 </li>
 <li>
-<p><strong>Bearbeiten:</strong> Bearbeitet das Programm. Navigiert zur bereits erwähnten Bearbeitungsseite des Programms.</p>
+<p><strong>Edit</strong>ieren: Bearbeitet das Programm. Es wird zur zuvor erwähnten Bearbeitungsseite des Programms weitergeleitet.</p>
 </li>
 </ul>
 </div>
@@ -183,51 +169,42 @@ aktuelles Arbeitskoordinatensystem, Werkzeugkoordinatensystem, verwendete M-Funk
 </div>
 </div>
 <div class="paragraph">
-<p>LST/Layout-Programm wird wie folgt angezeigt:</p>
+<p>Das LST-/Layout-Programm zeigt Folgendes an:</p>
 </div>
 <div class="paragraph">
-<p><span class="image"><img src="img/mainlst.png" alt="mainLst"></span></p>
-</div>
-<div class="paragraph">
-<p>DIN-Programm wird wie folgt angezeigt,</p>
-</div>
-<div class="paragraph">
-<p><span class="image"><img src="img/maindin.png" alt="mainDIN"></span></p>
-</div>
-<div class="paragraph">
-<p>Die meisten Informationen sind selbsterklärend. Der Parameter auf der rechten Seite des Bildschirms zeigt die folgenden Informationen an:</p>
+<p><span class="image"><img src="img/mainLst.png" alt="mainLst"></span></p>
 </div>
 <div class="paragraph">
 <p><strong>S:</strong> Arbeitsversatz</p>
 </div>
 <div class="paragraph">
-<p><strong>T:</strong> Wert der Unterwerkzeugverschiebung</p>
+<p><strong>T:</strong> Unterwerkzeugverschiebung</p>
 </div>
 <div class="paragraph">
 <p><strong>M:</strong> Aktive M-Funktion</p>
 </div>
 <div class="paragraph">
-<p>Falls die Offlineprogrammierung eine Programmlaufzeit ausgibt, wird diese im Hauptbildschirm zusätzlich angezeigt.</p>
+<p>Falls bei der Offlineprogrammierung eine Programmlaufzeit ausgegeben wird, wird diese zusätzlich auf dem Hauptbildschirm angezeigt.</p>
 </div>
 <div class="paragraph">
 <p><span class="image"><img src="img/main.png" alt="main" width="800"></span></p>
 </div>
 <div class="paragraph">
-<p>Laufzeit (NetProcessingTime).</p>
+<p><strong>Running time</strong> (NetProcessingTime).</p>
 </div>
 <div class="paragraph">
-<p>Zeit schätzen (siehe Daten aus der Offlineprogrammierung).</p>
+<p><strong>Estimate time</strong> (Siehe Daten aus der Offlineprogrammierung).</p>
 </div>
 <div class="paragraph">
-<p>Die Zeitinformationen werden für das aktuelle aktive Signalprogramm aktualisiert. Einmal pro Programm startet die Zeitberechnung. Wenn ein neues Programm startet, wird sie zurückgesetzt.</p>
+<p>Die Zeitangaben werden für das aktuell aktive Stromsignal aktualisiert. Sobald ein Programm startet, beginnt die Zeitberechnung; sie wird zurückgesetzt, sobald ein neues Programm startet.</p>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="_geschwindigkeits_override">Geschwindigkeits-Override</h2>
+<h2 id="_speed_override">Speed Override</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Mit Override + und Override - kann der Bediener die Geschwindigkeit von Achsenbewegungen beeinflussen (in Prozent).</p>
+<p>Der Benutzer kann über die Taster „<span class="icon"><i class="fa fa-plus"></i></span> Override“ und „<span class="icon"><i class="fa fa-minus"></i></span> Override“ im Tasterfeld die Geschwindigkeit der Achsbewegungen (in Prozent) beeinflussen.</p>
 </div>
 <div class="imageblock">
 <div class="content">
@@ -237,18 +214,18 @@ aktuelles Arbeitskoordinatensystem, Werkzeugkoordinatensystem, verwendete M-Funk
 <div class="ulist">
 <ul>
 <li>
-<p><strong>Override + :</strong> Erhöht den Override-Prozentsatz für die konfigurierte/eingestellte Achse oder Fahrbahngeschwindigkeit. Oberhalb von 10 % wird der Wert in Schritten von 10 % geändert, unterhalb von 10 % wird er in Schritten von 1 % geändert.</p>
+<p><strong><span class="icon"><i class="fa fa-plus"></i></span> überschreiben:</strong> Erhöhen Sie den Zuschlag für die konfigurierte/eingestellte Achsen- oder Weggeschwindigkeit. Oberhalb von 10 % wird der Wert in 10-Prozent-Schritten geändert, unterhalb von 10 % in 1-Prozent-Schritten.</p>
 </li>
 <li>
-<p><strong>Override -:</strong> Senkt den Override-Prozentsatz für die konfigurierte/eingestellte Achse oder Fahrbahngeschwindigkeit. Oberhalb von 10 % wird der Wert in Schritten von 10 % geändert, unterhalb von 10 % wird er in Schritten von 1 % geändert. Der Bediener kann zum Erhöhen oder Senken der Geschwindigkeit auch den Schieberegler verwenden.</p>
+<p><strong><span class="icon"><i class="fa fa-minus"></i></span> überschreiben:</strong> Verringern Sie den Überschreibungsprozentsatz für die konfigurierte bzw. eingestellte Achsen- oder Weggeschwindigkeit. Oberhalb von 10 % wird der Wert in 10-Prozent-Schritten geändert, unterhalb von 10 % in 1-Prozent-Schritten. Der Benutzer kann die Geschwindigkeit auch mithilfe des Schiebereglers erhöhen oder verringern.</p>
 </li>
 </ul>
 </div>
 <div class="paragraph">
-<p><strong>Der Bediener kann bei laufender Maschine zwischen verschiedenen Tabs navigieren:</strong></p>
+<p>Der Benutzer kann während des Betriebs der Maschine zwischen verschiedenen Registerkarten wechseln:</p>
 </div>
 <div class="paragraph">
-<p>Der Bediener kann die Seite <strong>Ausführen</strong> auch dann verlassen, wenn die Maschine gerade die Tafel schneidet. Das kann erforderlich sein, weil sich der Bediener während des Programmlaufs vielleicht mit dem nächsten Satz von Programmen für die Produktion beschäftigen möchte (Programme bearbeiten, Laserparameter ändern usw.). Wenn der Bediener während des Programmlaufs die Tabs wechselt, wird zusätzlich ein Mini-Player angezeigt, damit der Bediener über den Stand des Programms, das gerade geschnitten wird, informiert ist, ohne zum Tab <strong>Ausführen</strong> wechseln zu müssen.</p>
+<p>Der Benutzer kann die Seite <strong>Run</strong> verlassen, auch wenn die Maschine gerade mit dem Schneiden der Platte beschäftigt ist. Dies ist notwendig, da der Bediener während der Ausführung eines Programms möglicherweise bereits die nächsten Programme für die Produktion vorbereiten möchte (Programm bearbeiten, Laserparameter ändern usw.). Wenn der Benutzer während des Programmablaufs zwischen den Registerkarten wechselt, wird außerdem ein Mini-Player angezeigt, über den er den aktuellen Status des gerade geschnittenen Programms verfolgen kann, ohne zur Registerkarte <strong>Run</strong> wechseln zu müssen.</p>
 </div>
 <div class="imageblock">
 <div class="content">
@@ -261,7 +238,7 @@ aktuelles Arbeitskoordinatensystem, Werkzeugkoordinatensystem, verwendete M-Funk
 <h2 id="_anzeige">Anzeige</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Der Bediener kann die Tafel- oder Maschinen- und Verfahranzeige in der Zeichnung ein- oder ausschalten.</p>
+<p>Der Benutzer kann die Anzeige von Blech, Maschine und Verfahrweg in der Zeichnung ein- oder ausschalten.</p>
 </div>
 <div class="imageblock">
 <div class="content">
@@ -269,39 +246,31 @@ aktuelles Arbeitskoordinatensystem, Werkzeugkoordinatensystem, verwendete M-Funk
 </div>
 </div>
 <div class="paragraph">
-<p>Statische PLC-Meldungen werden in der linken unteren Ecke der Seite Ausführen angezeigt.</p>
+<p>Statische SPS-Meldungen werden an der Unterkante der linken oberen Ecke der RUN-Seite angezeigt.</p>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="_status">Status</h2>
+<h2 id="_status">status</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Der Bediener kann die Informationen zum Programm- und Maschinenzustand überprüfen. Diese Informationen sind schreibgeschützt.</p>
+<p>Der Benutzer kann die Informationen zum Programm und zum Maschinenstatus einsehen. Es handelt sich um einen schreibgeschützten Modus.</p>
 </div>
 <div class="imageblock">
 <div class="content">
-<img src="img/image57.jpeg" alt="Program information window" width="800">
+<img src="img/image57.png" alt="Program information window" width="800">
 </div>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="_programmsteuerungen">Programmsteuerungen</h2>
+<h2 id="_program_controls">Program controls</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Der Bediener kann das Programm steuern, indem er die gewünschte Option wählt, wenn sich das Programm im Status Ausführen befindet. Die in den Programmsteuerungen gewählten Optionen werden in der unteren linken Ecke angezeigt.</p>
-</div>
-<div class="imageblock">
-<div class="content">
-<img src="img/image58.jpeg" alt="program controls window" width="800">
-</div>
+<p>Der Benutzer kann das Programm steuern, indem er die gewünschte Option auswählt, während sich das Programm im RUN-Zustand befindet. Die unter Program controls ausgewählten Optionen werden in der unteren linken Ecke angezeigt.</p>
 </div>
 <div class="paragraph">
-<p>Im DIN-Programm werden alle Optionen in der Programmsteuerung angezeigt.</p>
-</div>
-<div class="paragraph">
-<p>Im LST/FXLYT-Programm werden nur drei Optionen angezeigt:</p>
+<p>Im Programm LST/FXLYT werden nur drei Optionen angezeigt:</p>
 </div>
 <div class="imageblock">
 <div class="content">
@@ -318,28 +287,29 @@ aktuelles Arbeitskoordinatensystem, Werkzeugkoordinatensystem, verwendete M-Funk
  <h3>Contents</h3>
  <ul>
   <li level="1">
-   <a href="#_programmwähler">Programmwähler</a>
+   <a href="#_programmwahlschalter">Programmwahlschalter</a>
   </li>
   <li level="1">
-   <a href="#_geschwindigkeits_override">Geschwindigkeits-Override</a>
+   <a href="#_speed_override">Speed Override</a>
   </li>
   <li level="1">
    <a href="#_anzeige">Anzeige</a>
   </li>
   <li level="1">
-   <a href="#_status">Status</a>
+   <a href="#_status">status</a>
   </li>
   <li level="1">
-   <a href="#_programmsteuerungen">Programmsteuerungen</a>
+   <a href="#_program_controls">Program controls</a>
   </li>
  </ul>
 </aside>
 
+                    <button id="toc-toggle" type="button" onclick="sTocToggle()" title="Show contents" aria-controls="site-toc" aria-expanded="false"><i class="fa fa-angle-double-left"></i></button>
                 </div>
             </div>
             <nav class="pagination">
- <span class="prev"><a href="offset.html">Arbeitsversatzmaße</a></span>
- <span class="next"><a href="reentry.html">Wiedereinstieg</a></span>
+ <span class="prev"><a href="Offset.html">Arbeitsausgleich</a></span>
+ <span class="next"><a href="Reentry.html">Wiedereinstieg</a></span>
 </nav>
 
         </div>

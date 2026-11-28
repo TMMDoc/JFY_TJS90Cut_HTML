@@ -1,0 +1,388 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="../../res/fonts/fonts.css">
+  <link rel="stylesheet" href="../../res/bento.css">
+  <link rel="stylesheet" href="../../res/site.css">
+  <link rel="stylesheet" href="../../res/tree.css">
+  <link rel="stylesheet" href="../../res/sibling.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="icon" type="image/x-icon" href="../../img/flux-icon.png">
+  <title>Skärning</title>
+</head>
+<body id="site-body" onload="sLoaded()">
+    <script>
+        // Restore the TOC panel state before first paint (default: collapsed).
+        try { if (localStorage.getItem("bento-toc") == "open") document.body.classList.add("toc-open"); } catch (e) { }
+    </script>
+    <header id="site-header">
+        <div id="header-logo"><img src="../../img/logo.png" width="100" height="37" /></div>
+        <div><p>TJS Cut-90 reference manual</p></div>
+    </header>
+    <div id="site-main">
+        <nav id="site-nav">
+            <div class="treesite">
+ <ul>
+  <li><button class="tree blank"></button><a href="../../Index.html">Välkommen till TJS Cut-90</a></li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../Intro/Index.html">Inledning</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../Intro/Home.html">Användarsnittställe</a></li>
+    <li><button class="tree blank"></button><a href="../../Intro/Workflow.html">Arbetsflöde</a></li>
+    <li><button class="tree blank"></button><a href="../../Intro/Jog.html">Maskinens drift</a></li>
+    <li><button class="tree blank"></button><a href="../../Intro/ControlPanel.html">Kontrollpanelen</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../Workflow/Index.html">Produktionsflöde</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../Workflow/Preparation.html">Preparation</a></li>
+    <li><button class="tree blank"></button><a href="../../Workflow/Create.html">Skapa</a></li>
+    <li><button class="tree blank"></button><a href="../../Workflow/FileManager.html">Filhantering</a></li>
+    <li><button class="tree blank"></button><a href="../../Workflow/Programs.html">Välj program</a></li>
+    <li><button class="tree blank"></button><a href="../../Workflow/Edit.html">Redigera NC-program</a></li>
+    <li><button class="tree blank"></button><a href="../../Workflow/LaserFunct.html">Redigera laserteknologi</a></li>
+    <li><button class="tree blank"></button><a href="../../Workflow/Layout.html">Redigera layout</a></li>
+    <li><button class="tree blank"></button><a href="../../Workflow/Simulation.html">Simuleringskörning</a></li>
+    <li><button class="tree blank"></button><a href="../../Workflow/Offset.html">Arbetsavräkningar</a></li>
+    <li><button class="tree blank"></button><a href="../../Workflow/Run.html">Kör</a></li>
+    <li><button class="tree blank"></button><a href="../../Workflow/Reentry.html">Återaktivering</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree open"></button>
+   <a href="../Index.html">Laserteknologitabell för skärning (LTT)</a>
+   <ul>
+    <li>
+     <button class="tree open"></button>
+     <a href="Index.html">Laserdata-artikel</a>
+     <ul>
+      <li><button class="tree blank"></button><a href="Piercing.html">Piercing</a></li>
+      <li><button class="tree blank"></button><a class="active" href="Cutting.html">Skärning</a></li>
+      <li><button class="tree blank"></button><a href="Special.html">Särskilda processer</a></li>
+     </ul>
+    </li>
+    <li><button class="tree blank"></button><a href="../Selection.html">Redigera laserdata</a></li>
+    <li><button class="tree blank"></button><a href="../Export.html">Laserteknologitabell för skärning</a></li>
+    <li><button class="tree blank"></button><a href="../Rampcycles.html">Rampcykel</a></li>
+    <li><button class="tree blank"></button><a href="../DCA.html">Acceleration control (DCA)</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../Controls/Index.html">Reglage</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../Controls/LubricationCycle.html">Smörjcykel</a></li>
+    <li><button class="tree blank"></button><a href="../../Controls/Protective.html">Skyddsglasövervakning</a></li>
+    <li><button class="tree blank"></button><a href="../../Controls/ScrapCut.html">Skrotklipp</a></li>
+    <li><button class="tree blank"></button><a href="../../Controls/SheetOrigin.html">Gå till arket ”Origin”</a></li>
+    <li><button class="tree blank"></button><a href="../../Controls/HeightSensorCal.html">Kalibrering av höjdsensor</a></li>
+    <li><button class="tree blank"></button><a href="../../Controls/NozzleCentre.html">Munstyckscentrum</a></li>
+    <li><button class="tree blank"></button><a href="../../Controls/TargetShot.html">Målskott</a></li>
+    <li><button class="tree blank"></button><a href="../../Controls/GasPurge.html">Gasspolning</a></li>
+    <li><button class="tree blank"></button><a href="../../Controls/HCManualSet.html">HC-manuell börvärdesinställning</a></li>
+    <li><button class="tree blank"></button><a href="../../Controls/ParkPosition.html">Gå till parkeringsposition</a></li>
+    <li><button class="tree blank"></button><a href="../../Controls/NozzleClean.html">Rengöring av dysa och kalibrering av höjdsensorn</a></li>
+    <li><button class="tree blank"></button><a href="../../Controls/EdgeDetection.html">Kantidentifiering</a></li>
+    <li><button class="tree blank"></button><a href="../../Controls/FocusComb.html">Fokuskam</a></li>
+    <li><button class="tree blank"></button><a href="../../Controls/FocalDistance.html">Brännvidd</a></li>
+    <li><button class="tree blank"></button><a href="../../Controls/PilotDiodePos.html">Placering av pilotdioden</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../ProductionPlan/Index.html">Produktionsplan</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../ProductionPlan/Create.html">Skapa en produktionsplan</a></li>
+    <li><button class="tree blank"></button><a href="../../ProductionPlan/Lock.html">Ändring</a></li>
+    <li><button class="tree blank"></button><a href="../../ProductionPlan/Run.html">Kör en produktionsplan</a></li>
+    <li><button class="tree blank"></button><a href="../../ProductionPlan/Loading.html">Inläsning av ark</a></li>
+    <li><button class="tree blank"></button><a href="../../ProductionPlan/Material.html">Materiallager</a></li>
+   </ul>
+  </li>
+  <li><button class="tree blank"></button><a href="../../DropnCut/Index.html">SmartRemnant</a></li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../Troubleshooting/Index.html">Felsökning</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../Troubleshooting/Collisions.html">Ofta förekommande kollisioner</a></li>
+    <li><button class="tree blank"></button><a href="../../Troubleshooting/WorkOffset.html">Arbetsförskjutning</a></li>
+    <li><button class="tree blank"></button><a href="../../Troubleshooting/Extreme.html">Extremt små konturer</a></li>
+   </ul>
+  </li>
+  <li><button class="tree blank"></button><a href="../../Impressum.html">Företagsinformation</a></li>
+ </ul>
+</div>
+
+        </nav>
+        <div id="site-nav-right">
+            <nav id="site-crumb">
+ <div>
+  <button>
+   <img src="../../res/home.png">
+  </button>
+ </div>
+ <div>
+  <a href="../Index.html">Laserteknologitabell för skärning (LTT)</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="Index.html">Laserdata-artikel</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="Cutting.html">Skärning</a>
+ </div>
+</nav>
+
+            <div id="site-crumb-below">
+                <div id="site-toc-left">
+                    <article id="article">
+                        <h1>Skärning</h1>
+<div class="sect1">
+<h2 id="_strategier_för_tillvägagångssätt">Strategier för tillvägagångssätt</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>För att undvika konturpåverkan vid genomborrningen borras materialet några millimeter åt sidan om konturen. Därefter närmar man sig konturen med hjälp av olika strategier beroende på material, materialtjocklek och konturens storlek.</p>
+</div>
+<div class="sect2">
+<h3 id="_vanligt_kör_till">Vanligt kör till</h3>
+<div class="paragraph">
+<p>Vid en vanlig bearbetning sker skärningen rakt från starthålet med skärparametrarna från den ändamålsenliga skärtabellen.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_reducerad_framkörning">Reducerad framkörning</h3>
+<div class="paragraph">
+<p>Man närmar sig konturen med minskad hastighet. Effekt, frekvens, dysavstånd.</p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="img/app1.png" alt="app1"></span></p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_kör_till_med_färdigskurna_bitar">Kör till med färdigskurna bitar</h3>
+<div class="paragraph">
+<p>Efter genomborrningen utförs ett snitt på några millimeter med reducerad hastighet, beroende på materialtjockleken. Skärhuvudet återgår sedan till starthålet med den senast aktiva positioneringshastigheten, varefter konturen närmas och skärs ut med parametrarna från ändamålsenliga skärtabeller.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_kylning_efter_kör_till">Kylning efter kör till</h3>
+<div class="paragraph">
+<p>För kylning efter inflygningen stängs laserstrålen av kortvarigt efter inflygningen innan själva är-konturen skärs ut. Skärgasen fortsätter dock att ha flöde och kyler bearbetningspunkten.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_märkning_och_punktmärkning">Märkning och punktmärkning</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Materialdelar markeras genom en färgändring på materialytan. Markeringen går normalt inte längre att känna efter emaljering eller målning, eftersom endast en minimal mängd material borttagas.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_skärmetod">Skärmetod</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_skärningskontur_i_stora_medium_och_små_konturer">Skärningskontur i stora, medium och små konturer</h3>
+<div class="paragraph">
+<p>Inom JFY:s CNC-programmering och laserskärning avser begreppen <strong>stora, medelstora och små konturer</strong> storleken och komplexiteten hos olika geometriska detaljer i en skär- eller bearbetningsprocess. Dessa distinktioner bidrar till att optimera verktygets rörelser, skärstrategier och bearbetningshastighet.</p>
+</div>
+<div class="sect3">
+<h4 id="_1_stora_konturer">1. Stora konturer</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Med ”stora konturer” avses <strong>långa, sammanhängande skärningar</strong> eller <strong>yttre profiler</strong> på en detalj.</p>
+</li>
+<li>
+<p>Dessa är vanligtvis <strong>primära</strong> skärbanor som definierar den yttre formen.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Egenskaper:</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Rak eller mjukt böjd.</p>
+</li>
+<li>
+<p>Färre avbrott.</p>
+</li>
+<li>
+<p>Kan skäras med <strong>högre hastigheter</strong> eftersom risken för värmeutveckling eller förlust av precision är mindre.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_2_medium_stora_konturer">2. Medium-stora konturer</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Medelstora detaljer inuti eller längs med delen, till exempel <strong>stora utskärningar, genombrott eller slitsar</strong>.</p>
+</li>
+<li>
+<p>Dessa är mer komplexa än stora konturer, men inte lika invecklade som små konturer.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Egenskaper:</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Det kan krävas justeringar av skärhastigheten på grund av måttlig detaljrikedom.</p>
+</li>
+<li>
+<p>Det krävs en viss grad av precisionsstyrning för att upprätthålla noggrannheten.</p>
+</li>
+<li>
+<p>Kan påverka värmeavledningen och materialets beteende.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_3_små_konturer">3. Små konturer</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Detta avser <strong>detaljerade, komplicerade snitt</strong>*,* såsom <strong>små genombrott, fina mönster eller skarpa hörn</strong>.</p>
+</li>
+<li>
+<p>Att skära ut små konturer kräver <strong>högre precision</strong> och <strong>lägre hastigheter</strong> för att upprätthålla noggrannheten och undvika fel.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Egenskaper:</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Det handlar ofta om <strong>snäva radier, komplicerade former eller tätt packade skärområden</strong>.</p>
+</li>
+<li>
+<p>Känslig för <strong>termiska effekter</strong> (smältning, grader, materialförvrängning).</p>
+</li>
+<li>
+<p>Det kan kräva <strong>anpassade strategier</strong>, såsom minskad effekt, finjustering av munstycket eller tekniker för mikrofogar.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_analoga_kalibreringskurvor">Analoga kalibreringskurvor</h3>
+<div class="paragraph">
+<p>JFY använder en 3-punkts kalibreringskurva för den analoga laserstyrningen.</p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="img/3ptLTT.png" alt="3ptLTT"></span></p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_flyline">FlyLine</h3>
+<div class="paragraph">
+<p>FlyLine är en bearbetningsstrategi som kan bidra till att spara betydligt mycket tid vid bearbetning av vissa typer av plåt. FlyLine är särskilt effektivt för hålmönster.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Laserstrålen slås på och av on the fly med hög positionsnoggrannhet.
+Axlarna stannar inte när laserstrålen slås på och av.</p>
+</li>
+<li>
+<p>Enskilda konturer som inte ligger på en och samma linje delas upp i axelparallella konturavsnitt. På så sätt kan man undvika hörnbearbetning.
+Hastigheten sänks endast vid de få ändringarna i riktning.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+
+                    </article>
+                </div>
+                <div id="site-toc-holder">
+                    <aside id="site-toc">
+ <h3>Contents</h3>
+ <ul>
+  <li level="1">
+   <a href="#_strategier_för_tillvägagångssätt">Strategier för tillvägagångssätt</a>
+  </li>
+  <li level="2">
+   <a href="#_vanligt_kör_till">Vanligt kör till</a>
+  </li>
+  <li level="2">
+   <a href="#_reducerad_framkörning">Reducerad framkörning</a>
+  </li>
+  <li level="2">
+   <a href="#_kör_till_med_färdigskurna_bitar">Kör till med färdigskurna bitar</a>
+  </li>
+  <li level="2">
+   <a href="#_kylning_efter_kör_till">Kylning efter kör till</a>
+  </li>
+  <li level="1">
+   <a href="#_märkning_och_punktmärkning">Märkning och punktmärkning</a>
+  </li>
+  <li level="1">
+   <a href="#_skärmetod">Skärmetod</a>
+  </li>
+  <li level="2">
+   <a href="#_skärningskontur_i_stora_medium_och_små_konturer">Skärningskontur i stora, medium och små konturer</a>
+  </li>
+  <li level="2">
+   <a href="#_analoga_kalibreringskurvor">Analoga kalibreringskurvor</a>
+  </li>
+  <li level="2">
+   <a href="#_flyline">FlyLine</a>
+  </li>
+ </ul>
+</aside>
+
+                    <button id="toc-toggle" type="button" onclick="sTocToggle()" title="Show contents" aria-controls="site-toc" aria-expanded="false"><i class="fa fa-angle-double-left"></i></button>
+                </div>
+            </div>
+            <nav class="pagination">
+ <span class="prev"><a href="Piercing.html">Piercing</a></span>
+ <span class="next"><a href="Special.html">Särskilda processer</a></span>
+</nav>
+
+        </div>
+        <div id="searchbox">
+          <input id="searchinput" type="search" placeholder="Search... (Key: F)" autocomplete="false" size="30" />
+          <ul id="results"></ul>
+        </div>
+    </div>
+    <footer id="site-footer">
+        <div class="left">
+            <p>&nbsp;&nbsp;Copyright &copy; 2026 JFY International. All rights reserved.</p>
+        </div>
+        <div class="middle"></div>
+        <div class="right">
+            <p>Compiled by Bento</p>
+            <img src="../../res/bento.png" />
+        </div>
+    </footer>
+    <script>
+        // The baseLevel is used to assign the search result pages.
+        var baseLevel = "../../res".replace("res", "");
+    </script>
+    <script src="https://unpkg.com/lunr/lunr.js"></script>
+    <script src="../../res/index.js"></script>
+    <script src="../../res/files.js"></script>
+    <script src="../../res/site.js"></script>
+
+    
+</body>
+</html>

@@ -5,6 +5,7 @@ function sLoaded () {
       if (btn.classList.contains("open") || btn.classList.contains("closed"))
          btn.onclick = function () { sNavToggle(this) };
    });
+   sTocUpdate ();
    searchBox = document.getElementById("searchinput");
    searchResult = document.getElementById("results");
    searchBox.focus({ preventScroll: true });
@@ -59,6 +60,21 @@ function sNavToggle (btn) {
     btn.classList.replace ("closed", "open");
     ul.classList.remove ("hide");
   }  
+}
+
+// Collapsible TOC panel (right side) ---
+function sTocToggle () {
+   const open = document.body.classList.toggle ("toc-open");
+   try { localStorage.setItem ("bento-toc", open ? "open" : "closed"); } catch (e) { }
+   sTocUpdate ();
+}
+
+function sTocUpdate () {
+   const btn = document.getElementById ("toc-toggle"); if (!btn) return;
+   const open = document.body.classList.contains ("toc-open");
+   btn.setAttribute ("aria-expanded", open);
+   btn.title = open ? "Hide contents" : "Show contents";
+   btn.firstChild.className = open ? "fa fa-angle-double-right" : "fa fa-angle-double-left";
 }
 
 // Search interface ---

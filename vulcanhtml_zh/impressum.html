@@ -2,18 +2,20 @@
 <html>
 <head>
   <meta charset="utf-8">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="res/fonts/fonts.css">
   <link rel="stylesheet" href="res/bento.css">
   <link rel="stylesheet" href="res/site.css">
   <link rel="stylesheet" href="res/tree.css">
   <link rel="stylesheet" href="res/sibling.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
   <link rel="icon" type="image/x-icon" href="img/flux-icon.png">
-  <title>版本说明</title>
+  <title>公司信息</title>
 </head>
 <body id="site-body" onload="sLoaded()">
+    <script>
+        // Restore the TOC panel state before first paint (default: collapsed).
+        try { if (localStorage.getItem("bento-toc") == "open") document.body.classList.add("toc-open"); } catch (e) { }
+    </script>
     <header id="site-header">
         <div id="header-logo"><img src="img/logo.png" width="100" height="37" /></div>
         <div><p>TJS Cut-90 reference manual</p></div>
@@ -22,111 +24,96 @@
         <nav id="site-nav">
             <div class="treesite">
  <ul>
-  <li><button class="tree blank"></button><a href="index.html">欢迎来到 TJS Cut-90</a></li>
+  <li><button class="tree blank"></button><a href="Index.html">欢迎使用TJS Cut-90</a></li>
   <li>
    <button class="tree closed"></button>
-   <a href="intro/index.html">介绍</a>
+   <a href="Intro/Index.html">導言</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="intro/home.html">用户界面</a></li>
-    <li><button class="tree blank"></button><a href="intro/workflow.html">工作流程</a></li>
-    <li><button class="tree blank"></button><a href="intro/jog.html">机床操作</a></li>
-    <li><button class="tree blank"></button><a href="intro/controlpanel.html">控制面板</a></li>
+    <li><button class="tree blank"></button><a href="Intro/Home.html">介面</a></li>
+    <li><button class="tree blank"></button><a href="Intro/Workflow.html">工作流程</a></li>
+    <li><button class="tree blank"></button><a href="Intro/Jog.html">機台操作</a></li>
+    <li><button class="tree blank"></button><a href="Intro/ControlPanel.html">控制面板</a></li>
    </ul>
   </li>
   <li>
    <button class="tree closed"></button>
-   <a href="workflow/index.html">生产工作流程</a>
+   <a href="Workflow/Index.html">制作工作流程</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="workflow/preparation.html">准备</a></li>
-    <li><button class="tree blank"></button><a href="workflow/create.html">创建</a></li>
-    <li><button class="tree blank"></button><a href="workflow/filemanager.html">文件管理</a></li>
-    <li><button class="tree blank"></button><a href="workflow/programs.html">选择程序</a></li>
-    <li><button class="tree blank"></button><a href="workflow/edit.html">编辑NC代码</a></li>
-    <li><button class="tree blank"></button><a href="workflow/laserfunct.html">编辑激光工艺</a></li>
-    <li><button class="tree blank"></button><a href="workflow/layout.html">编辑布局</a></li>
-    <li><button class="tree blank"></button><a href="workflow/simulation.html">模拟运行</a></li>
-    <li><button class="tree blank"></button><a href="workflow/offset.html">工作偏移</a></li>
-    <li><button class="tree blank"></button><a href="workflow/run.html">运行</a></li>
-    <li><button class="tree blank"></button><a href="workflow/reentry.html">重入</a></li>
+    <li><button class="tree blank"></button><a href="Workflow/Preparation.html">Preparation</a></li>
+    <li><button class="tree blank"></button><a href="Workflow/Create.html">创建</a></li>
+    <li><button class="tree blank"></button><a href="Workflow/FileManager.html">文件管理</a></li>
+    <li><button class="tree blank"></button><a href="Workflow/Programs.html">选择项目</a></li>
+    <li><button class="tree blank"></button><a href="Workflow/Edit.html">编辑數控程式</a></li>
+    <li><button class="tree blank"></button><a href="Workflow/LaserFunct.html">编辑激光製程</a></li>
+    <li><button class="tree blank"></button><a href="Workflow/Layout.html">编辑版式</a></li>
+    <li><button class="tree blank"></button><a href="Workflow/Simulation.html">模擬運行</a></li>
+    <li><button class="tree blank"></button><a href="Workflow/Offset.html">工作抵消</a></li>
+    <li><button class="tree blank"></button><a href="Workflow/Run.html">运行</a></li>
+    <li><button class="tree blank"></button><a href="Workflow/Reentry.html">重新進入</a></li>
    </ul>
   </li>
   <li>
    <button class="tree closed"></button>
-   <a href="ltt/index.html">激光工艺表（LTT）</a>
+   <a href="LTT/Index.html">雷射製程資料表（LTT）</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="ltt/general.html">术语</a></li>
     <li>
      <button class="tree closed"></button>
-     <a href="ltt/laserdata/index.html">激光数据项目</a>
+     <a href="LTT/LaserData/Index.html">激光数据项</a>
      <ul class="hide">
-      <li><button class="tree blank"></button><a href="ltt/laserdata/piercing.html">穿刺</a></li>
-      <li><button class="tree blank"></button><a href="ltt/laserdata/multistage.html">多级穿刺</a></li>
-      <li><button class="tree blank"></button><a href="ltt/laserdata/cutting.html">切割</a></li>
-      <li><button class="tree blank"></button><a href="ltt/laserdata/special.html">特殊流程</a></li>
+      <li><button class="tree blank"></button><a href="LTT/LaserData/Piercing.html">穿孔</a></li>
+      <li><button class="tree blank"></button><a href="LTT/LaserData/Cutting.html">切割</a></li>
+      <li><button class="tree blank"></button><a href="LTT/LaserData/Special.html">特殊處理</a></li>
      </ul>
     </li>
-    <li><button class="tree blank"></button><a href="ltt/selection.html">修改激光数据</a></li>
-    <li><button class="tree blank"></button><a href="ltt/export.html">LTT管理</a></li>
-    <li><button class="tree blank"></button><a href="ltt/rampcycles.html">斜坡循环</a></li>
-    <li><button class="tree blank"></button><a href="ltt/flyline.html">FlyLine</a></li>
-    <li><button class="tree blank"></button><a href="ltt/dca.html">加速度控制（DCA）</a></li>
+    <li><button class="tree blank"></button><a href="LTT/Selection.html">修改激光数据</a></li>
+    <li><button class="tree blank"></button><a href="LTT/Export.html">LTT管理层</a></li>
+    <li><button class="tree blank"></button><a href="LTT/Rampcycles.html">Ramp Cycles</a></li>
+    <li><button class="tree blank"></button><a href="LTT/DCA.html">加速度控制（DCA）</a></li>
    </ul>
   </li>
   <li>
    <button class="tree closed"></button>
-   <a href="technology/index.html">工艺功能</a>
+   <a href="Controls/Index.html">控制</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="technology/vaporize.html">蒸发板材</a></li>
-    <li><button class="tree blank"></button><a href="technology/nano.html">纳米连接</a></li>
-    <li><button class="tree blank"></button><a href="technology/pierceline.html">PierceLine探针</a></li>
-    <li><button class="tree blank"></button><a href="technology/frog.html">蛙跳</a></li>
-    <li><button class="tree blank"></button><a href="technology/cuttingtools.html">切割工具</a></li>
+    <li><button class="tree blank"></button><a href="Controls/LubricationCycle.html">潤滑週期</a></li>
+    <li><button class="tree blank"></button><a href="Controls/Protective.html">保護鏡片監控</a></li>
+    <li><button class="tree blank"></button><a href="Controls/ScrapCut.html">废料切割</a></li>
+    <li><button class="tree blank"></button><a href="Controls/SheetOrigin.html">转到工作表起始位置</a></li>
+    <li><button class="tree blank"></button><a href="Controls/HeightSensorCal.html">高度传感器校準</a></li>
+    <li><button class="tree blank"></button><a href="Controls/NozzleCentre.html">噴嘴中心</a></li>
+    <li><button class="tree blank"></button><a href="Controls/TargetShot.html">瞄准射击</a></li>
+    <li><button class="tree blank"></button><a href="Controls/GasPurge.html">氣體吹噴</a></li>
+    <li><button class="tree blank"></button><a href="Controls/HCManualSet.html">HC 手动设定点</a></li>
+    <li><button class="tree blank"></button><a href="Controls/ParkPosition.html">转至驻车位置</a></li>
+    <li><button class="tree blank"></button><a href="Controls/NozzleClean.html">噴嘴清潔與高度传感器校準</a></li>
+    <li><button class="tree blank"></button><a href="Controls/EdgeDetection.html">边缘辨識</a></li>
+    <li><button class="tree blank"></button><a href="Controls/FocusComb.html">梳形焦點</a></li>
+    <li><button class="tree blank"></button><a href="Controls/FocalDistance.html">焦點位置</a></li>
+    <li><button class="tree blank"></button><a href="Controls/PilotDiodePos.html">导向二極體定位</a></li>
    </ul>
   </li>
   <li>
    <button class="tree closed"></button>
-   <a href="controls/index.html">控制</a>
+   <a href="ProductionPlan/Index.html">生產計劃</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="controls/lubricationcycle.html">润滑循环</a></li>
-    <li><button class="tree blank"></button><a href="controls/protective.html">玻璃保护片监控</a></li>
-    <li><button class="tree blank"></button><a href="controls/scrapcut.html">废料切割</a></li>
-    <li><button class="tree blank"></button><a href="controls/sheetorigin.html">转到板材原点</a></li>
-    <li><button class="tree blank"></button><a href="controls/heightsensorcal.html">高度探针校准</a></li>
-    <li><button class="tree blank"></button><a href="controls/nozzlecentre.html">喷嘴中心</a></li>
-    <li><button class="tree blank"></button><a href="controls/targetshot.html">目标射击</a></li>
-    <li><button class="tree blank"></button><a href="controls/gaspurge.html">冲刷气体</a></li>
-    <li><button class="tree blank"></button><a href="controls/hcmanualset.html">HC手动设定点</a></li>
-    <li><button class="tree blank"></button><a href="controls/parkposition.html">转到停机位置</a></li>
-    <li><button class="tree blank"></button><a href="controls/nozzleclean.html">喷嘴清洁和高度探针校准</a></li>
-    <li><button class="tree blank"></button><a href="controls/edgedetection.html">边缘检测</a></li>
-    <li><button class="tree blank"></button><a href="controls/focuscomb.html">焦点梳</a></li>
-    <li><button class="tree blank"></button><a href="controls/focaldistance.html">焦距</a></li>
-    <li><button class="tree blank"></button><a href="controls/pilotdiodepos.html">引导二极管定位</a></li>
+    <li><button class="tree blank"></button><a href="ProductionPlan/Create.html">制定生產計劃</a></li>
+    <li><button class="tree blank"></button><a href="ProductionPlan/Lock.html">更改</a></li>
+    <li><button class="tree blank"></button><a href="ProductionPlan/Run.html">運行生產規劃</a></li>
+    <li><button class="tree blank"></button><a href="ProductionPlan/Loading.html">图纸加载</a></li>
+    <li><button class="tree blank"></button><a href="ProductionPlan/Material.html">材料库存</a></li>
    </ul>
   </li>
+  <li><button class="tree blank"></button><a href="DropnCut/Index.html">SmartRemnant</a></li>
   <li>
    <button class="tree closed"></button>
-   <a href="productionplan/index.html">生产计划</a>
+   <a href="Troubleshooting/Index.html">故障排除</a>
    <ul class="hide">
-    <li><button class="tree blank"></button><a href="productionplan/create.html">创建生产计划</a></li>
-    <li><button class="tree blank"></button><a href="productionplan/lock.html">修改</a></li>
-    <li><button class="tree blank"></button><a href="productionplan/run.html">运行生产计划</a></li>
-    <li><button class="tree blank"></button><a href="productionplan/sequence.html">运行顺序</a></li>
-    <li><button class="tree blank"></button><a href="productionplan/loading.html">板材装载</a></li>
-    <li><button class="tree blank"></button><a href="productionplan/material.html">材料库存</a></li>
+    <li><button class="tree blank"></button><a href="Troubleshooting/Collisions.html">频繁的碰撞</a></li>
+    <li><button class="tree blank"></button><a href="Troubleshooting/WorkOffset.html">工作偏移量</a></li>
+    <li><button class="tree blank"></button><a href="Troubleshooting/Extreme.html">极细微的轮廓</a></li>
    </ul>
   </li>
-  <li><button class="tree blank"></button><a href="dropncut/index.html">SmartRemnant</a></li>
-  <li>
-   <button class="tree closed"></button>
-   <a href="troubleshooting/index.html">故障排除</a>
-   <ul class="hide">
-    <li><button class="tree blank"></button><a href="troubleshooting/collisions.html">频繁碰撞</a></li>
-    <li><button class="tree blank"></button><a href="troubleshooting/workoffset.html">工作偏移</a></li>
-    <li><button class="tree blank"></button><a href="troubleshooting/extreme.html">极小轮廓</a></li>
-   </ul>
-  </li>
-  <li><button class="tree blank"></button><a class="active" href="impressum.html">版本说明</a></li>
+  <li><button class="tree blank"></button><a class="active" href="Impressum.html">公司信息</a></li>
  </ul>
 </div>
 
@@ -139,55 +126,58 @@
   </button>
  </div>
  <div>
-  <a href="impressum.html">版本说明</a>
+  <a href="Impressum.html">公司信息</a>
  </div>
 </nav>
 
             <div id="site-crumb-below">
                 <div id="site-toc-left">
                     <article id="article">
-                        <h1>版本说明</h1>
-<div class="sect1">
-<h2 id="_公司信息">公司信息</h2>
+                        <h1>公司信息</h1>
+<div id="preamble">
 <div class="sectionbody">
 <div class="paragraph">
-<p>网站供应商
-TRUMPF Werkzeugmaschinen SE + Co. KG
-Johann-Maus-Straße 2
-71254 Ditzingen
-Germany
-电话 +49 7156 303-0
-传真 +49 7156 303-930309
-电邮 <a href="mailto:info@trumpf.com">info@trumpf.com</a>
-管理“
-工程博士 Stephan Mayer
-工程博士 Thomas Schneider
-经济工程 工程 Till Küppers
-Marcella Montelatici</p>
+<p>JFY International GmbH Schulze-Delitzsch-Straße 41 70565 斯图加特，德国</p>
 </div>
 <div class="paragraph">
-<p>斯图加特地方法院（local court）HRA 202772
-增值税识别号 DE 813 103 015
-PhG TMT SE，总部位于迪琴根
-斯图加特地方法院（local court）HRB 778168</p>
+<p>电话：+49 7156 303 30576 电子邮件：<a href="mailto:sales@jfy-international.com">sales@jfy-international.com</a></p>
+</div>
+<div class="paragraph">
+<p>编辑责任：弗洛里安·舍德</p>
+</div>
+<div class="paragraph">
+<p>常务董事：安德烈亚斯·阿申布吕克博士</p>
+</div>
+<div class="paragraph">
+<p>斯图加特地区法院的HRB（商业登记号）：206070</p>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="_数据隐私声明">数据隐私声明</h2>
+<h2 id="_数据保护官">数据保护官</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>您可以在我们的主页上找到“根据 GDPR 第 13 条我们公司如何处理您的数据”的信息
-<a href="https://www.trumpf.com/en_int/meta/dataprivacynotice。" class="bare">https://www.trumpf.com/en_INT/meta/dataprivacynotice。</a></p>
+<p>任命的数据保护官是：</p>
+</div>
+<div class="paragraph">
+<p>凯文·科赫 电子邮箱：<a href="mailto:data-protection@jfy-international.com">data-protection@jfy-international.com</a></p>
+</div>
+<div class="paragraph">
+<p>数据保护官缺席时的代理人为：</p>
+</div>
+<div class="paragraph">
+<p>弗洛里安·舍德 电子邮箱：<a href="mailto:data-protection@jfy-international.com">data-protection@jfy-international.com</a></p>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="_版权和商标">版权和商标</h2>
+<h2 id="_版权与商标">版权与商标</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>本网站的所有文本、图片、图形、动画、视频、声音和任何其他内容及其布局均受版权和其他保护法的保护。未经 TRUMPF Werkzeugmaschinen SE + Co. KG 事先同意，不得复制、修改或在其他电子或印刷出版物中使用上述内容。
-除非另有说明，本网站上提供的所有专利、商标和受版权保护的作品均为 TRUMPF SE + Co. KG 的知识产权。这尤其适用于通快商标、标识、徽章和铭牌。</p>
+<p>本網站的所有文本、圖片、图形、动画、视频、音频以及任何其他内容及其版式均受版权法和其他相关法律的保护。未经JFY International GmbH事先同意，不得复制、修改上述内容，也不得将其用于其他電子設備或印刷出版物中。</p>
+</div>
+<div class="paragraph">
+<p>除非另有说明，本網站上展示的所有专利、商标及受版权保护的作品均为JFY International GmbH的知识产权。这尤其适用于JFY的商标、徽标、标志和銘牌。</p>
 </div>
 </div>
 </div>
@@ -199,21 +189,19 @@ PhG TMT SE，总部位于迪琴根
  <h3>Contents</h3>
  <ul>
   <li level="1">
-   <a href="#_公司信息">公司信息</a>
+   <a href="#_数据保护官">数据保护官</a>
   </li>
   <li level="1">
-   <a href="#_数据隐私声明">数据隐私声明</a>
-  </li>
-  <li level="1">
-   <a href="#_版权和商标">版权和商标</a>
+   <a href="#_版权与商标">版权与商标</a>
   </li>
  </ul>
 </aside>
 
+                    <button id="toc-toggle" type="button" onclick="sTocToggle()" title="Show contents" aria-controls="site-toc" aria-expanded="false"><i class="fa fa-angle-double-left"></i></button>
                 </div>
             </div>
             <nav class="pagination">
- <span class="prev"><a href="troubleshooting/extreme.html">极小轮廓</a></span>
+ <span class="prev"><a href="Troubleshooting/Extreme.html">极细微的轮廓</a></span>
 </nav>
 
         </div>

@@ -1,0 +1,548 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="../res/fonts/fonts.css">
+  <link rel="stylesheet" href="../res/bento.css">
+  <link rel="stylesheet" href="../res/site.css">
+  <link rel="stylesheet" href="../res/tree.css">
+  <link rel="stylesheet" href="../res/sibling.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="icon" type="image/x-icon" href="../img/flux-icon.png">
+  <title>Kontrollpanelen</title>
+</head>
+<body id="site-body" onload="sLoaded()">
+    <script>
+        // Restore the TOC panel state before first paint (default: collapsed).
+        try { if (localStorage.getItem("bento-toc") == "open") document.body.classList.add("toc-open"); } catch (e) { }
+    </script>
+    <header id="site-header">
+        <div id="header-logo"><img src="../img/logo.png" width="100" height="37" /></div>
+        <div><p>TJS Cut-90 reference manual</p></div>
+    </header>
+    <div id="site-main">
+        <nav id="site-nav">
+            <div class="treesite">
+ <ul>
+  <li><button class="tree blank"></button><a href="../Index.html">Välkommen till TJS Cut-90</a></li>
+  <li>
+   <button class="tree open"></button>
+   <a href="Index.html">Inledning</a>
+   <ul>
+    <li><button class="tree blank"></button><a href="Home.html">Användarsnittställe</a></li>
+    <li><button class="tree blank"></button><a href="Workflow.html">Arbetsflöde</a></li>
+    <li><button class="tree blank"></button><a href="Jog.html">Maskinens drift</a></li>
+    <li><button class="tree blank"></button><a class="active" href="ControlPanel.html">Kontrollpanelen</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../Workflow/Index.html">Produktionsflöde</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../Workflow/Preparation.html">Preparation</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Create.html">Skapa</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/FileManager.html">Filhantering</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Programs.html">Välj program</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Edit.html">Redigera NC-program</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/LaserFunct.html">Redigera laserteknologi</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Layout.html">Redigera layout</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Simulation.html">Simuleringskörning</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Offset.html">Arbetsavräkningar</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Run.html">Kör</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Reentry.html">Återaktivering</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../LTT/Index.html">Laserteknologitabell för skärning (LTT)</a>
+   <ul class="hide">
+    <li>
+     <button class="tree closed"></button>
+     <a href="../LTT/LaserData/Index.html">Laserdata-artikel</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../LTT/LaserData/Piercing.html">Piercing</a></li>
+      <li><button class="tree blank"></button><a href="../LTT/LaserData/Cutting.html">Skärning</a></li>
+      <li><button class="tree blank"></button><a href="../LTT/LaserData/Special.html">Särskilda processer</a></li>
+     </ul>
+    </li>
+    <li><button class="tree blank"></button><a href="../LTT/Selection.html">Redigera laserdata</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/Export.html">Laserteknologitabell för skärning</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/Rampcycles.html">Rampcykel</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/DCA.html">Acceleration control (DCA)</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../Controls/Index.html">Reglage</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../Controls/LubricationCycle.html">Smörjcykel</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/Protective.html">Skyddsglasövervakning</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/ScrapCut.html">Skrotklipp</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/SheetOrigin.html">Gå till arket ”Origin”</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/HeightSensorCal.html">Kalibrering av höjdsensor</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/NozzleCentre.html">Munstyckscentrum</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/TargetShot.html">Målskott</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/GasPurge.html">Gasspolning</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/HCManualSet.html">HC-manuell börvärdesinställning</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/ParkPosition.html">Gå till parkeringsposition</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/NozzleClean.html">Rengöring av dysa och kalibrering av höjdsensorn</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/EdgeDetection.html">Kantidentifiering</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/FocusComb.html">Fokuskam</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/FocalDistance.html">Brännvidd</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/PilotDiodePos.html">Placering av pilotdioden</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../ProductionPlan/Index.html">Produktionsplan</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Create.html">Skapa en produktionsplan</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Lock.html">Ändring</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Run.html">Kör en produktionsplan</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Loading.html">Inläsning av ark</a></li>
+    <li><button class="tree blank"></button><a href="../ProductionPlan/Material.html">Materiallager</a></li>
+   </ul>
+  </li>
+  <li><button class="tree blank"></button><a href="../DropnCut/Index.html">SmartRemnant</a></li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../Troubleshooting/Index.html">Felsökning</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../Troubleshooting/Collisions.html">Ofta förekommande kollisioner</a></li>
+    <li><button class="tree blank"></button><a href="../Troubleshooting/WorkOffset.html">Arbetsförskjutning</a></li>
+    <li><button class="tree blank"></button><a href="../Troubleshooting/Extreme.html">Extremt små konturer</a></li>
+   </ul>
+  </li>
+  <li><button class="tree blank"></button><a href="../Impressum.html">Företagsinformation</a></li>
+ </ul>
+</div>
+
+        </nav>
+        <div id="site-nav-right">
+            <nav id="site-crumb">
+ <div>
+  <button>
+   <img src="../res/home.png">
+  </button>
+ </div>
+ <div>
+  <a href="Index.html">Inledning</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="ControlPanel.html">Kontrollpanelen</a>
+ </div>
+</nav>
+
+            <div id="site-crumb-below">
+                <div id="site-toc-left">
+                    <article id="article">
+                        <h1>Kontrollpanelen</h1>
+<div class="paragraph">
+<p>Kontrollpanelen är en viktig del för att förbereda lasermaskinen för drift. Se bruksanvisningen för mer information.</p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="img/import1.png" alt="import1" width="850"></span></p>
+</div>
+<div class="paragraph">
+<p>Kontrollpanelen består av följande reglage:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Visning</p>
+</li>
+<li>
+<p>Nödstopp</p>
+</li>
+<li>
+<p>Lasertestläge</p>
+</li>
+<li>
+<p>Nyckel för köraktivering</p>
+</li>
+<li>
+<p>Laser aktiverad</p>
+</li>
+<li>
+<p>Dörrkontakt</p>
+</li>
+<li>
+<p>Override</p>
+</li>
+<li>
+<p>USB-snittställe</p>
+</li>
+</ol>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 11.1111%;">
+<col style="width: 11.1111%;">
+<col style="width: 22.2222%;">
+<col style="width: 55.5556%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Benämning</th>
+<th class="tableblock halign-left valign-top">Manöverelement</th>
+<th class="tableblock halign-left valign-top">Förutsättningar</th>
+<th class="tableblock halign-left valign-top">Beskrivning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">NÖDSTOPP (tryckknapp)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="img/w1.png" alt="w1"></span></p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="ulist">
+<ul>
+<li>
+<p>Strömförsörjningen till hela anläggningen kopplas bort (24 V-styrspänningen bibehålls).</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Alla axelrörelser stannar.<br></p>
+</li>
+<li>
+<p>Alla drivningar stängs av elektriskt.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Bearbetningen avbryts:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Laserstrålen är avstängd.<br></p>
+</li>
+<li>
+<p>Strålspärren är stängt.<br></p>
+</li>
+<li>
+<p>Skärgasförsörjningen har avbrutits.<br></p>
+</li>
+<li>
+<p>Ett bearbetningsprogram som är i gång avbryts och måste startas om vid behov.<br></p>
+</li>
+<li>
+<p>Man måste köra till maskinens utgångsläge.<br></p>
+</li>
+<li>
+<p>Axlarnas referenspunkter behålls.<br></p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Hydraulikaggregatet, den kompakta avdragaren samt sidotransportören stängs av.</p>
+</li>
+<li>
+<p>Alla pneumatiska rörelser stoppas eller överförs till ett riskfritt läge. Trycklufttillförseln påverkas inte.</p>
+</li>
+<li>
+<p>Vakuumet kvarstår.</p>
+</li>
+</ul>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Maskin till/från</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="img/w2.png" alt="w2"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">När man tillkopplar strömmen blinkar knappen.</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="ulist">
+<ul>
+<li>
+<p>Tillkopplar maskinen:<br></p>
+<div class="ulist">
+<ul>
+<li>
+<p>Lyser när maskinen är driftsklar.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Stänger av maskinen:<br></p>
+<div class="ulist">
+<ul>
+<li>
+<p>Släcks när maskinen stängs av.<br></p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>”Machine Off” aktiveras även av:<br></p>
+<div class="ulist">
+<ul>
+<li>
+<p>Tryckknappen ”Nödstopp”.<br></p>
+</li>
+<li>
+<p>Fel som utlöser ett ”nödstopp”</p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Lasertest</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="img/w3.png" alt="w3"></span></p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="ulist">
+<ul>
+<li>
+<p>Lyser om maskinen är i testdrift.<br></p>
+</li>
+<li>
+<p>Det valda bearbetningsprogrammet kommer att köras utan att laserstrålen aktiveras.</p>
+</li>
+</ul>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Laser till/från</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="img/w4.png" alt="w4"></span></p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="ulist">
+<ul>
+<li>
+<p>Startar laserens automatiska tillkopplingscykel:<br></p>
+<div class="ulist">
+<ul>
+<li>
+<p>Blinkar medan tillkopplingscykeln pågår.<br></p>
+</li>
+<li>
+<p>Lyser när lasern är driftsklar.<br></p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Startar laserens automatiska avstängningscykel:<br></p>
+<div class="ulist">
+<ul>
+<li>
+<p>Blinkar medan avstängningscykeln pågår.<br></p>
+</li>
+<li>
+<p>Släcks när maskinen stängs av.</p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Upplåsning av dörr</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="img/w5.png" alt="w5"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Skyddsdörren är olåst och kan öppnas.</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Statusindikering (Säkerhetsljusridåavbrott – option)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="img/w6.png" alt="w6"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">"Nödstopp" är inte aktiverat, och "Frammatningsstopp" är inte aktiverat.</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="ulist">
+<ul>
+<li>
+<p>Blinkar när säkerhetsljusridån som ger avskärmning för palettväxlaren bryts.</p>
+</li>
+<li>
+<p>Återaktivering av säkerhetsljusridån: Tryck på fotomkopplaren ”Bekräfta säkerhetsljusridån” på startpelaren. Tryck sedan på ”Start”-knappen på kontrollpanelen. Fortsätt de pausade rörelserna hos palettväxlaren: tryck på ”Start”</p>
+</li>
+</ul>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Matningshastighet</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="img/w7.png" alt="w7"></span></p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="ulist">
+<ul>
+<li>
+<p>Reglerar positioneringshastigheten för X- och Y-axlarna mellan 4 och
+120%:<br></p>
+</li>
+<li>
+<p>I kärnfunktionen Produktion är positioneringsregleringen 4–100 m/min.</p>
+</li>
+</ul>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Navigering-knappar</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="img/w8.png" alt="w8"></span></p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="ulist">
+<ul>
+<li>
+<p>Flyttar de väljda NC-axlarna i (+)- eller (-)-riktningen.<br></p>
+<div class="ulist">
+<ul>
+<li>
+<p>Flyttar axlarna i +/- riktning.<br></p>
+</li>
+<li>
+<p>Plus- och minusknappsatsarna ökar respektive minskar värdet för ”Manuella funktioner” med symbolen ±.<br></p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Återställ (Stopp)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="img/w9.png" alt="w9"></span></p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="ulist">
+<ul>
+<li>
+<p>Tar bort aktiva felmeddelanden.</p>
+</li>
+<li>
+<p>Avbryter ett pågående program.</p>
+</li>
+<li>
+<p>Referenspunkterna bibehålls.</p>
+</li>
+<li>
+<p>Utgångsläget kan gå förlorat.</p>
+</li>
+</ul>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Matningspaus (Paus)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="img/w10.png" alt="w10"></span></p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="ulist">
+<ul>
+<li>
+<p>Tänds om ”FEED HOLD” aktiveras.<br></p>
+<div class="ulist">
+<ul>
+<li>
+<p>Alla axelrörelser stannar.<br></p>
+</li>
+<li>
+<p>Bearbetningen avbryts:<br></p>
+<div class="ulist">
+<ul>
+<li>
+<p>Laserstrålen är avstängd.<br></p>
+</li>
+<li>
+<p>Strålspärren är stängt.<br></p>
+</li>
+<li>
+<p>Skärgasförsörjningen har avbrutits.<br></p>
+</li>
+<li>
+<p>Ett aktivt bearbetningsprogram har pausats och kan fortsätta köras genom att man kvitterar.<br></p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Hydraulikaggregatet, den kompakta avdragaren samt sidotransportören stängs av.<br></p>
+</li>
+<li>
+<p>Alla pneumatiska rörelser stoppas eller överförs till ett riskfritt läge. Trycklufttillförseln påverkas inte.<br></p>
+</li>
+<li>
+<p>Vakuumet kvarstår. För att kvittera ett eventuellt ”matningsstopp” trycker du på ”Kvittera matningsstopp”.</p>
+</li>
+</ul>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Kvittering för frammatningsstopp (Matningsstart)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="img/w11.png" alt="w11"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Inga fel förekommer. Säkerhetsljusridån har kvittats.</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="ulist">
+<ul>
+<li>
+<p>Blinkar om ett fel föreligger eller om ”FEED HOLD” har aktiverats</p>
+</li>
+<li>
+<p>Till exempel genom att avbryta säkerhetsljusridån, kvittera aktivt fel, kvittera ”FEED HOLD”.</p>
+</li>
+</ul>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Start (Programstart)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="image"><img src="img/w12.png" alt="w12"></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Inga fel har konstaterats. Maskinen är driftsklar.</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="ulist">
+<ul>
+<li>
+<p>”Start”-knappen har följande funktioner beroende på vilken kärnfunktion som väljts:<br></p>
+<div class="ulist">
+<ul>
+<li>
+<p>Om kärnfunktionen ”Setup” väljs: maskinen förflyttar sig till utgångsläget utan att påbörja utförandet av jobblistan eller det valda bearbetningsprogrammet.<br></p>
+</li>
+<li>
+<p>I alla övriga kärnfunktioner: maskinen förflyttar sig till utgångsläget och börjar utföra jobblistan.<br></p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div></div></td>
+</tr>
+</tbody>
+</table>
+
+                    </article>
+                </div>
+                <div id="site-toc-holder">
+                    <aside id="site-toc"></aside>
+                    <button id="toc-toggle" type="button" onclick="sTocToggle()" title="Show contents" aria-controls="site-toc" aria-expanded="false"><i class="fa fa-angle-double-left"></i></button>
+                </div>
+            </div>
+            <nav class="pagination">
+ <span class="prev"><a href="Jog.html">Maskinens drift</a></span>
+ <span class="next"><a href="../Workflow/Index.html">Produktionsflöde</a></span>
+</nav>
+
+        </div>
+        <div id="searchbox">
+          <input id="searchinput" type="search" placeholder="Search... (Key: F)" autocomplete="false" size="30" />
+          <ul id="results"></ul>
+        </div>
+    </div>
+    <footer id="site-footer">
+        <div class="left">
+            <p>&nbsp;&nbsp;Copyright &copy; 2026 JFY International. All rights reserved.</p>
+        </div>
+        <div class="middle"></div>
+        <div class="right">
+            <p>Compiled by Bento</p>
+            <img src="../res/bento.png" />
+        </div>
+    </footer>
+    <script>
+        // The baseLevel is used to assign the search result pages.
+        var baseLevel = "../res".replace("res", "");
+    </script>
+    <script src="https://unpkg.com/lunr/lunr.js"></script>
+    <script src="../res/index.js"></script>
+    <script src="../res/files.js"></script>
+    <script src="../res/site.js"></script>
+
+    
+</body>
+</html>

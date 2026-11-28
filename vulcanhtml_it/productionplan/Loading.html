@@ -1,0 +1,300 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="../res/fonts/fonts.css">
+  <link rel="stylesheet" href="../res/bento.css">
+  <link rel="stylesheet" href="../res/site.css">
+  <link rel="stylesheet" href="../res/tree.css">
+  <link rel="stylesheet" href="../res/sibling.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="icon" type="image/x-icon" href="../img/flux-icon.png">
+  <title>Caricamento dei fogli</title>
+</head>
+<body id="site-body" onload="sLoaded()">
+    <script>
+        // Restore the TOC panel state before first paint (default: collapsed).
+        try { if (localStorage.getItem("bento-toc") == "open") document.body.classList.add("toc-open"); } catch (e) { }
+    </script>
+    <header id="site-header">
+        <div id="header-logo"><img src="../img/logo.png" width="100" height="37" /></div>
+        <div><p>TJS Cut-90 reference manual</p></div>
+    </header>
+    <div id="site-main">
+        <nav id="site-nav">
+            <div class="treesite">
+ <ul>
+  <li><button class="tree blank"></button><a href="../Index.html">Benvenuto su TJS Cut-90</a></li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../Intro/Index.html">Introduzione</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../Intro/Home.html">Interfaccia utente</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/Workflow.html">Flusso di lavoro</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/Jog.html">Funzionamento della macchina</a></li>
+    <li><button class="tree blank"></button><a href="../Intro/ControlPanel.html">Pannello di controllo</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../Workflow/Index.html">Flusso di lavoro di produzione</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../Workflow/Preparation.html">Preparation</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Create.html">Crea</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/FileManager.html">Gestione file</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Programs.html">Seleziona il programma</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Edit.html">Modifica programma NC</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/LaserFunct.html">Modifica: Tecnologia laser</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Layout.html">Modifica layout</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Simulation.html">Corsa di simulazione</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Offset.html">Compensazioni lavorative</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Run.html">Esegui</a></li>
+    <li><button class="tree blank"></button><a href="../Workflow/Reentry.html">Rientro</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../LTT/Index.html">Tavole tecnologiche laser per il taglio (LTT)</a>
+   <ul class="hide">
+    <li>
+     <button class="tree closed"></button>
+     <a href="../LTT/LaserData/Index.html">Elementi dei dati laser</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../LTT/LaserData/Piercing.html">Piercing</a></li>
+      <li><button class="tree blank"></button><a href="../LTT/LaserData/Cutting.html">Taglio</a></li>
+      <li><button class="tree blank"></button><a href="../LTT/LaserData/Special.html">Processi speciali</a></li>
+     </ul>
+    </li>
+    <li><button class="tree blank"></button><a href="../LTT/Selection.html">Modifica dei dati laser</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/Export.html">Direzione della tabella tecnologica laser per il taglio</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/Rampcycles.html">Ciclo a rampa</a></li>
+    <li><button class="tree blank"></button><a href="../LTT/DCA.html">Controllo dell'accelerazione (DCA)</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../Controls/Index.html">Comandi</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../Controls/LubricationCycle.html">Ciclo di lubrificazione</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/Protective.html">Monitoraggio del vetro di protezione</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/ScrapCut.html">Taglio di scarti</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/SheetOrigin.html">Vai al punto di origine del foglio</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/HeightSensorCal.html">Calibrazione del sensore di altezza d'ingombro</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/NozzleCentre.html">Centro dell'ugello</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/TargetShot.html">Tiro al bersaglio</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/GasPurge.html">Lavaggio con gas</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/HCManualSet.html">Punto di regolazione manuale HC</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/ParkPosition.html">Vai alla posizione di parcheggio "Park"</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/NozzleClean.html">Pulizia degli ugelli e calibrazione del sensore di altezza d'ingombro</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/EdgeDetection.html">Riconoscimento dei bordi</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/FocusComb.html">Pettine di focalizzazione</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/FocalDistance.html">Distanza focale</a></li>
+    <li><button class="tree blank"></button><a href="../Controls/PilotDiodePos.html">Posizionamento del diodo pilota</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree open"></button>
+   <a href="Index.html">Piano di produzione</a>
+   <ul>
+    <li><button class="tree blank"></button><a href="Create.html">Creare un piano di produzione</a></li>
+    <li><button class="tree blank"></button><a href="Lock.html">Modifica</a></li>
+    <li><button class="tree blank"></button><a href="Run.html">Eseguire un piano di produzione</a></li>
+    <li><button class="tree blank"></button><a class="active" href="Loading.html">Caricamento dei fogli</a></li>
+    <li><button class="tree blank"></button><a href="Material.html">Scorte di materiale</a></li>
+   </ul>
+  </li>
+  <li><button class="tree blank"></button><a href="../DropnCut/Index.html">SmartRemnant</a></li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../Troubleshooting/Index.html">Risoluzione dei problemi</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../Troubleshooting/Collisions.html">Incidenti frequenti</a></li>
+    <li><button class="tree blank"></button><a href="../Troubleshooting/WorkOffset.html">Compensazione del lavoro</a></li>
+    <li><button class="tree blank"></button><a href="../Troubleshooting/Extreme.html">Contorni estremamente piccoli</a></li>
+   </ul>
+  </li>
+  <li><button class="tree blank"></button><a href="../Impressum.html">Informazioni sull'azienda</a></li>
+ </ul>
+</div>
+
+        </nav>
+        <div id="site-nav-right">
+            <nav id="site-crumb">
+ <div>
+  <button>
+   <img src="../res/home.png">
+  </button>
+ </div>
+ <div>
+  <a href="Index.html">Piano di produzione</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="Loading.html">Caricamento dei fogli</a>
+ </div>
+</nav>
+
+            <div id="site-crumb-below">
+                <div id="site-toc-left">
+                    <article id="article">
+                        <h1>Caricamento dei fogli</h1>
+<div class="sect1">
+<h2 id="_misurazione_del_bordo_del_foglio">Misurazione del bordo del foglio</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>La funzione "Misura bordo foglio" deve essere registrata in modo da adattarsi sia alla modalità "Ordine singolo" che alla modalità "Piano di produzione".</p>
+</div>
+<div class="paragraph">
+<p>Modalità "Ordine singolo": mantieni il flusso di lavoro attuale.
+Posizionamento CU → Avvio della produzione → Conferma delle finestre popup → Avvio della misurazione dei fogli</p>
+</div>
+<div class="paragraph">
+<p>Modalità piano di produzione: non dovrebbe comparire alcun messaggio di conferma che richieda ulteriori azioni da parte dell&#8217;utente; ciò significa che dovremmo eseguire automaticamente la funzione di misurazione dei bordi dei fogli all&#8217;avvio della produzione.</p>
+</div>
+<div class="paragraph">
+<p>Non è necessario il posizionamento della CU → Avviare la misurazione del foglio in base all&#8217;angolo di arresto del foglio e combinandola con l&#8217;offset della distanza di misurazione. (La distanza può essere regolata in MK, per adattarsi a determinati casi particolari.)</p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="img/p10.png" alt="p10" width="500"></span></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_tipo_di_caricamento">Tipo di caricamento</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_configurazione_dellautomazione">Configurazione dell&#8217;automazione</h3>
+<div class="paragraph">
+<p>Finché è collegato un dispositivo di automazione, il piano di produzione sarà influenzato dai segnali provenienti dall&#8217;interfaccia di automazione (ad es. "Caricamento completato", "Scaricamento completato"&#8230;&#8203;).</p>
+</div>
+<div class="paragraph">
+<p>Pertanto, dobbiamo fornire un&#8217;opzione di configurazione per attivare/disattivare la configurazione dell&#8217;automazione. Il parametro dovrebbe poter essere modificato da parte del cliente, quindi potrebbe essere inserito nella pagina "Generale" delle configurazioni della macchina.</p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="img/p11.png" alt="p11" width="500"></span></p>
+</div>
+<div class="paragraph">
+<p>Tipo di carico:</p>
+</div>
+<div class="olist loweralpha">
+<ol class="loweralpha">
+<li>
+<p>Caricamento manuale senza cambio pallet - Questa modalità è prevista per l&#8217;esecuzione di un programma singolo</p>
+</li>
+<li>
+<p>Caricamento manuale con cambio pallet - Da utilizzare in combinazione con il piano di produzione</p>
+</li>
+<li>
+<p>Caricamento con il caricatore esterno - Questa funzione è pensata per funzionare con il caricatore esterno</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_posizione_di_battuta_della_lamiera">Posizione di battuta della lamiera</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_definizione_della_posizione_di_caricamento_delle_lamiere">Definizione della posizione di caricamento delle lamiere</h3>
+<div class="paragraph">
+<p>Il fermo per le lastre nella pila di materiale grezzo, nell&#8217;ambito del layout complessivo delle macchine, può essere posizionato in diversi angoli. Il dispositivo di automazione presenta l&#8217;angolo di battuta corrispondente, pertanto anche la posizione di caricamento delle lastre nella macchina ne risentirà.</p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="img/p13.png" alt="p13" width="500"></span></p>
+</div>
+<div class="paragraph">
+<p>In questo caso, dovremmo disporre del parametro per impostare l&#8217;angolo di carico, in modo che Control possa calcolare di conseguenza la misura del bordo del foglio.</p>
+</div>
+<div class="paragraph">
+<p>L&#8217;esecuzione di un programma singolo può comunque mantenere l&#8217;implementazione attuale; la funzione di misurazione dei bordi del foglio per lo svolgimento del programma singolo non subirà alcuna modifica.</p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="img/p14.png" alt="p14" width="500"></span></p>
+</div>
+<div class="paragraph">
+<p>Nel menu a tendina saranno disponibili 4 opzioni per selezionare:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Position 1</strong></p>
+</li>
+<li>
+<p><strong>Position 2</strong></p>
+</li>
+<li>
+<p><strong>Position 3</strong></p>
+</li>
+<li>
+<p><strong>Position 4</strong></p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Una volta configurata, in modalità <strong>Production plan</strong>, la strategia di misurazione dei bordi del foglio verrà adeguata di conseguenza.</p>
+</div>
+</div>
+</div>
+</div>
+
+                    </article>
+                </div>
+                <div id="site-toc-holder">
+                    <aside id="site-toc">
+ <h3>Contents</h3>
+ <ul>
+  <li level="1">
+   <a href="#_misurazione_del_bordo_del_foglio">Misurazione del bordo del foglio</a>
+  </li>
+  <li level="1">
+   <a href="#_tipo_di_caricamento">Tipo di caricamento</a>
+  </li>
+  <li level="2">
+   <a href="#_configurazione_dellautomazione">Configurazione dell&#8217;automazione</a>
+  </li>
+  <li level="1">
+   <a href="#_posizione_di_battuta_della_lamiera">Posizione di battuta della lamiera</a>
+  </li>
+  <li level="2">
+   <a href="#_definizione_della_posizione_di_caricamento_delle_lamiere">Definizione della posizione di caricamento delle lamiere</a>
+  </li>
+ </ul>
+</aside>
+
+                    <button id="toc-toggle" type="button" onclick="sTocToggle()" title="Show contents" aria-controls="site-toc" aria-expanded="false"><i class="fa fa-angle-double-left"></i></button>
+                </div>
+            </div>
+            <nav class="pagination">
+ <span class="prev"><a href="Run.html">Eseguire un piano di produzione</a></span>
+ <span class="next"><a href="Material.html">Scorte di materiale</a></span>
+</nav>
+
+        </div>
+        <div id="searchbox">
+          <input id="searchinput" type="search" placeholder="Search... (Key: F)" autocomplete="false" size="30" />
+          <ul id="results"></ul>
+        </div>
+    </div>
+    <footer id="site-footer">
+        <div class="left">
+            <p>&nbsp;&nbsp;Copyright &copy; 2026 JFY International. All rights reserved.</p>
+        </div>
+        <div class="middle"></div>
+        <div class="right">
+            <p>Compiled by Bento</p>
+            <img src="../res/bento.png" />
+        </div>
+    </footer>
+    <script>
+        // The baseLevel is used to assign the search result pages.
+        var baseLevel = "../res".replace("res", "");
+    </script>
+    <script src="https://unpkg.com/lunr/lunr.js"></script>
+    <script src="../res/index.js"></script>
+    <script src="../res/files.js"></script>
+    <script src="../res/site.js"></script>
+
+    
+</body>
+</html>
